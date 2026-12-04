@@ -1,0 +1,113 @@
+{
+ "l1_stage": "L1.3",
+ "task_dir": "<HOST>/6eb36f9e-3a22-4674-8a7b-f0e991bb82cc",
+ "task_family": "dependency_search",
+ "task_fingerprint": "45d984a4da50a6313cb06a8f88c7cccfad10d9d5f49678017326869e79ba5c84",
+ "reviewer": "tier2",
+ "flag_rate": 0.0,
+ "checks": [
+  {
+   "id": "A",
+   "label": "decoy_exclusion_from_source",
+   "result": "pass",
+   "findings": [],
+   "notes": "Decoy instruction.md:58 'the 500s come from the redirect filter mishandling links that lack a trailing slash'. Rejected at solution/answer.md:59 'It does not survive. V01 (/catalog, no trailing slash) redirects, and V02 (/promo) fails.' Exclusion is source-only (b): Iterator::max in find (linkerd/http/route/src/lib.rs:89-93), length-only PathMatch Ord (path.rs:99-103), Prefix-only arm of path_and_query (redirect.rs:172). Probe confirms V01 301 / V02 500."
+  },
+  {
+   "id": "B",
+   "label": "compilable_claims_shipped_to_judge",
+   "result": "pass",
+   "findings": [],
+   "notes": "The new type_* criteria grade a classification with its reason, and the rest grade relations or predicted outcomes. None reduces to a confident string match."
+  },
+  {
+   "id": "C",
+   "label": "criterion_atomicity_and_self_containment",
+   "result": "pass",
+   "findings": [],
+   "rulings": [
+    {
+     "id": "edge_rescue_status",
+     "rule": "E3",
+     "ruling": "rejected",
+     "quote": "the inbound server's error handling (ServerRescue's rescue in linkerd/app/inbound/src/http/server.rs) turns the policy errors into the responses the proxy itself sends",
+     "why": "Now a single fact about one step."
+    },
+    {
+     "id": "type_redirect_reads_match",
+     "rule": "E3",
+     "ruling": "rejected",
+     "quote": "the redirect filter reads the selected match (its kind and matched length) when it builds the Location (typing the step as a data read, or as a call that reads the match, both meet this)",
+     "why": "A single claim that the step reads the match; the parentheticals elaborate it or waive the label."
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "label": "keyword_credit_risk",
+   "result": "pass",
+   "findings": [],
+   "notes": "The symptom at instruction.md:56 ('some clients get 403 on pages that a route lists them for') no longer maps onto V06/V09/V10, so the earlier finding is resolved."
+  },
+  {
+   "id": "E",
+   "label": "decoy_exclusion_in_rubric",
+   "result": "warn",
+   "findings": [
+    {
+     "check": "G15",
+     "severity": "MEDIUM",
+     "problem": "Under the actual 20/80 split (share_judge 0.799991), an answer that matches the oracle except for blaming the decoy keeps 123/133 of P_judge (0.925). Its net judge score is 0.887 and its total reward 0.910, well above one third of P_judge. This is structural in a 4-question task where Q2 and Q3 do not depend on the attribution.",
+     "file": "tests/judge.toml:373-390",
+     "evidence": "sre_rejected +5/133; sre_exact_wins_in_promo +5/133; pen_sre_trailing_slash -5/133",
+     "fix": "Accept, or move weight onto Q4 (see the X1 note on K7)."
+    }
+   ],
+   "notes": "pen_sre_trailing_slash says 'concludes, as its own finding' and 'Mentioning, investigating or refuting this claim does not trigger the penalty', so it separates naming the decoy as cause from mentioning it. An empty answer earns nothing from it, and no criterion uses negate=true."
+  },
+  {
+   "id": "F",
+   "label": "oracle_scores_rubric",
+   "result": "pass",
+   "findings": [],
+   "oracle_predicted_positive": 1.0,
+   "oracle_predicted_negative_trips": 0,
+   "notes": "answer.md is unchanged since 19:02. The new criteria are met: type_uri_data_write at answer.md:5 ('Data write. An HTTP/1.x origin-form request gets an absolute URI'), type_authz_data_read at :14 ('Data read of the **selected** route's authorizations only'), and type_redirect_reads_match at :15-17 ('a data read of the winning RouteMatch'; prefix-only, 'drops that many characters'). edge_rescue_status is met at :21. All V and change outcomes match gt_inbound_base_final.txt. NormalizeUri's default authority (normalize_uri.rs:118-126, detect.rs:393-398) and the ServerRescue mapping (server.rs:182-207) agree with the source. Re-checked after the 19:17 edit: answer.md:14 ('Data read of the **selected** route's authorizations only') and :15-17 ('a data read of the winning RouteMatch'; prefix-only, 'drops that many characters') still meet both reworded type criteria."
+  },
+  {
+   "id": "G",
+   "label": "family_overlay",
+   "result": "pass",
+   "findings": [],
+   "notes": "All 10 edges in answer.md section 1 are typed, and none goes past ServerRescue / forwarding."
+  },
+  {
+   "id": "X",
+   "label": "outside_checks_a_to_g",
+   "result": "warn",
+   "findings": [
+    {
+     "check": "X1",
+     "severity": "MEDIUM",
+     "problem": "The K7 metric differs between documents. tier2_prompt.md K.4 uses positive weight kept (> 90%), and SKILL K7 uses the net score (> 0.9). The Q4-flipped oracle keeps 0.925 of positive weight but nets 0.887, so it is UNDER_PENALTY under the prompt and passes under SKILL. The prescribed remedy (importance 5, penalty \u22125) is already applied.",
+     "file": "tests/judge.toml:373",
+     "evidence": "id = \"sre_rejected\" ... +5/133; pen_sre_trailing_slash -5/133",
+     "fix": "Reconcile the K7 metric in the QC docs; no task change is required by the SKILL reading."
+    }
+   ],
+   "notes": "C13: the closing line at instruction.md:71 states a real need of the on-call team; no finding. Tier 1's K1 thin-question MEDIUMs (Q1b, Q4a, Q4b) and K6 MEDIUM stand; they are not repeated here. K5 (type_authz_data_read, type_redirect_reads_match at tests/judge.toml:102,109) is resolved: both descriptions now accept a 'data read' or a 'call that reads' typing."
+  }
+ ],
+ "fidelity": {
+  "qmap": "qmap.json",
+  "unmapped": [],
+  "pins": [],
+  "k14_rulings": {},
+  "correct_but_different_fails": [],
+  "wrong_result_keeps": 0.925
+ },
+ "task_summary": {
+  "pivotal_decision": "Path matches tie on length alone, with the trailing slash trimmed. Iterator::max keeps the last of equal matches inside a rule, while best keeps the first across rules and routes. Authorization and rate limiting apply only to the selected route.",
+  "verdict_recommendation": "READY_FOR_HARNESS"
+ }
+}

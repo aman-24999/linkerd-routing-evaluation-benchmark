@@ -1,0 +1,124 @@
+== BASE 69fc5fdf
+GT V01#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/shop
+GT V02#1: INVALID_REDIRECT -> 500 (invalid redirect: redirects may only replace the path prefix when a path prefix match applied)
+GT V03#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/deals/
+GT V04#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/shop/spring/?page=2
+GT V05#1: FORWARD via items/items-browse (authz ops-clients) app sees /items
+GT V06#1: UNAUTHORIZED -> 403
+GT V07#1: FORWARD via reports-debug/reports-trace (authz ops-clients) app sees /reports/q3
+GT V08#1: NO_ROUTE -> 404
+GT V09#1: UNAUTHORIZED -> 403
+GT V10#1: UNAUTHORIZED -> 403
+GT V11#1: FORWARD via sku-pattern/sku-any (authz scrape) app sees /sku/1001
+GT V12#1: FORWARD via sku-pattern/sku-any (authz localhost) app sees /sku/1001
+GT V13#1: FORWARD via edge-internal/edge-all (authz edge) app sees /reports/q3
+GT V14#1: UNAUTHORIZED -> 403
+GT V15#1: FORWARD via items/items-browse (authz ops-clients) app sees /items/
+GT V15#2: RATE_LIMITED -> 429 (per-identity rate limit exceeded: 1rps)
+GT V16#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/shop/
+GT V16#2: FORWARD via items/items-browse (authz web-clients) app sees /items/a
+GT V17#1: FORWARD via sku-pattern/sku-any (authz web-clients) app sees /sku/77
+GT V17#2: RATE_LIMITED -> 429 (per-identity rate limit exceeded: 1rps)
+GT SWAP-V01#1: INVALID_REDIRECT -> 500 (invalid redirect: redirects may only replace the path prefix when a path prefix match applied)
+GT SWAP-V02#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/deals
+GT SWAP-V03#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/deals/
+GT SWAP-V04#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/shop/spring/?page=2
+GT SWAP-V05#1: FORWARD via items/items-browse (authz ops-clients) app sees /items
+GT SWAP-V06#1: UNAUTHORIZED -> 403
+GT SWAP-V07#1: FORWARD via reports-debug/reports-trace (authz ops-clients) app sees /reports/q3
+GT SWAP-V08#1: NO_ROUTE -> 404
+GT SWAP-V09#1: UNAUTHORIZED -> 403
+GT SWAP-V10#1: UNAUTHORIZED -> 403
+GT SWAP-V11#1: FORWARD via sku-pattern/sku-any (authz scrape) app sees /sku/1001
+GT SWAP-V12#1: FORWARD via sku-pattern/sku-any (authz localhost) app sees /sku/1001
+GT SWAP-V13#1: FORWARD via edge-internal/edge-all (authz edge) app sees /reports/q3
+GT SWAP-V14#1: UNAUTHORIZED -> 403
+GT SWAP-V15#1: FORWARD via items/items-browse (authz ops-clients) app sees /items/
+GT SWAP-V15#2: RATE_LIMITED -> 429 (per-identity rate limit exceeded: 1rps)
+GT SWAP-V16#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/shop/
+GT SWAP-V16#2: FORWARD via items/items-browse (authz web-clients) app sees /items/a
+GT SWAP-V17#1: FORWARD via sku-pattern/sku-any (authz web-clients) app sees /sku/77
+GT SWAP-V17#2: RATE_LIMITED -> 429 (per-identity rate limit exceeded: 1rps)
+GT PIN-V01#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/shop
+GT PIN-V02#1: INVALID_REDIRECT -> 500 (invalid redirect: redirects may only replace the path prefix when a path prefix match applied)
+GT PIN-V03#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/deals/
+GT PIN-V04#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/shop/spring/?page=2
+GT PIN-V05#1: FORWARD via items/items-browse (authz ops-clients) app sees /items
+GT PIN-V06#1: UNAUTHORIZED -> 403
+GT PIN-V07#1: FORWARD via reports-debug/reports-trace (authz ops-clients) app sees /reports/q3
+GT PIN-V08#1: NO_ROUTE -> 404
+GT PIN-V09#1: UNAUTHORIZED -> 403
+GT PIN-V10#1: FORWARD via sku-pinned/sku-1001 (authz ops-clients) app sees /sku/1001
+GT PIN-V11#1: FORWARD via sku-pinned/sku-1001 (authz scrape) app sees /sku/1001
+GT PIN-V12#1: FORWARD via sku-pinned/sku-1001 (authz localhost) app sees /sku/1001
+GT PIN-V13#1: FORWARD via edge-internal/edge-all (authz edge) app sees /reports/q3
+GT PIN-V14#1: UNAUTHORIZED -> 403
+GT PIN-V15#1: FORWARD via items/items-browse (authz ops-clients) app sees /items/
+GT PIN-V15#2: RATE_LIMITED -> 429 (per-identity rate limit exceeded: 1rps)
+GT PIN-V16#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/shop/
+GT PIN-V16#2: FORWARD via items/items-browse (authz web-clients) app sees /items/a
+GT PIN-V17#1: FORWARD via sku-pattern/sku-any (authz web-clients) app sees /sku/77
+GT PIN-V17#2: UNAUTHORIZED -> 403
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 50 filtered out; finished in 0.05s
+== FIX 60dca355
+GT V01#1: INVALID_REDIRECT -> 500 (invalid redirect: redirects may only replace the path prefix when a path prefix match applied)
+GT V02#1: INVALID_REDIRECT -> 500 (invalid redirect: redirects may only replace the path prefix when a path prefix match applied)
+GT V03#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/deals/
+GT V04#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/shop/spring/?page=2
+GT V05#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/items/summary
+GT V06#1: FORWARD via reports-read/reports-get (authz web-clients) app sees /reports/q3
+GT V07#1: FORWARD via reports-read/reports-get (authz ops-clients) app sees /reports/q3
+GT V08#1: NO_ROUTE -> 404
+GT V09#1: FORWARD via reports-read/reports-get (authz web-clients) app sees /reports
+GT V10#1: FORWARD via sku-pinned/sku-1001 (authz ops-clients) app sees /sku/1001
+GT V11#1: FORWARD via sku-pinned/sku-1001 (authz scrape) app sees /sku/1001
+GT V12#1: FORWARD via sku-pinned/sku-1001 (authz localhost) app sees /sku/1001
+GT V13#1: FORWARD via edge-internal/edge-all (authz edge) app sees /reports/q3
+GT V14#1: UNAUTHORIZED -> 403
+GT V15#1: FORWARD via items/items-browse (authz ops-clients) app sees /items/
+GT V15#2: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/items/summary
+GT V16#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/shop/
+GT V16#2: FORWARD via items/items-browse (authz web-clients) app sees /items/a
+GT V17#1: FORWARD via sku-pattern/sku-any (authz web-clients) app sees /sku/77
+GT V17#2: UNAUTHORIZED -> 403
+GT SWAP-V01#1: INVALID_REDIRECT -> 500 (invalid redirect: redirects may only replace the path prefix when a path prefix match applied)
+GT SWAP-V02#1: INVALID_REDIRECT -> 500 (invalid redirect: redirects may only replace the path prefix when a path prefix match applied)
+GT SWAP-V03#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/deals/
+GT SWAP-V04#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/shop/spring/?page=2
+GT SWAP-V05#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/items/summary
+GT SWAP-V06#1: FORWARD via reports-read/reports-get (authz web-clients) app sees /reports/q3
+GT SWAP-V07#1: FORWARD via reports-read/reports-get (authz ops-clients) app sees /reports/q3
+GT SWAP-V08#1: NO_ROUTE -> 404
+GT SWAP-V09#1: FORWARD via reports-read/reports-get (authz web-clients) app sees /reports
+GT SWAP-V10#1: FORWARD via sku-pinned/sku-1001 (authz ops-clients) app sees /sku/1001
+GT SWAP-V11#1: FORWARD via sku-pinned/sku-1001 (authz scrape) app sees /sku/1001
+GT SWAP-V12#1: FORWARD via sku-pinned/sku-1001 (authz localhost) app sees /sku/1001
+GT SWAP-V13#1: FORWARD via edge-internal/edge-all (authz edge) app sees /reports/q3
+GT SWAP-V14#1: UNAUTHORIZED -> 403
+GT SWAP-V15#1: FORWARD via items/items-browse (authz ops-clients) app sees /items/
+GT SWAP-V15#2: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/items/summary
+GT SWAP-V16#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/shop/
+GT SWAP-V16#2: FORWARD via items/items-browse (authz web-clients) app sees /items/a
+GT SWAP-V17#1: FORWARD via sku-pattern/sku-any (authz web-clients) app sees /sku/77
+GT SWAP-V17#2: UNAUTHORIZED -> 403
+GT PIN-V01#1: INVALID_REDIRECT -> 500 (invalid redirect: redirects may only replace the path prefix when a path prefix match applied)
+GT PIN-V02#1: INVALID_REDIRECT -> 500 (invalid redirect: redirects may only replace the path prefix when a path prefix match applied)
+GT PIN-V03#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/deals/
+GT PIN-V04#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/shop/spring/?page=2
+GT PIN-V05#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/items/summary
+GT PIN-V06#1: FORWARD via reports-read/reports-get (authz web-clients) app sees /reports/q3
+GT PIN-V07#1: FORWARD via reports-read/reports-get (authz ops-clients) app sees /reports/q3
+GT PIN-V08#1: NO_ROUTE -> 404
+GT PIN-V09#1: FORWARD via reports-read/reports-get (authz web-clients) app sees /reports
+GT PIN-V10#1: FORWARD via sku-pinned/sku-1001 (authz ops-clients) app sees /sku/1001
+GT PIN-V11#1: FORWARD via sku-pinned/sku-1001 (authz scrape) app sees /sku/1001
+GT PIN-V12#1: FORWARD via sku-pinned/sku-1001 (authz localhost) app sees /sku/1001
+GT PIN-V13#1: FORWARD via edge-internal/edge-all (authz edge) app sees /reports/q3
+GT PIN-V14#1: UNAUTHORIZED -> 403
+GT PIN-V15#1: FORWARD via items/items-browse (authz ops-clients) app sees /items/
+GT PIN-V15#2: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/items/summary
+GT PIN-V16#1: REDIRECT 301 http://catalog.shop.svc.cluster.local:8080/shop/
+GT PIN-V16#2: FORWARD via items/items-browse (authz web-clients) app sees /items/a
+GT PIN-V17#1: FORWARD via sku-pattern/sku-any (authz web-clients) app sees /sku/77
+GT PIN-V17#2: UNAUTHORIZED -> 403
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 50 filtered out; finished in 0.12s

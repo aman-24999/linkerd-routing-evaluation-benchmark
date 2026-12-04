@@ -1,0 +1,1 @@
+The claim that find is the cause is wrong. find plays no part in the behaviour.

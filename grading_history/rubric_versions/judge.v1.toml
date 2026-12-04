@@ -1,0 +1,426 @@
+[judge]
+judge = "${JUDGE_MODEL}"
+files = ["/app/answer.md"]
+mode = "individual"
+timeout = 900
+samples = 1
+guard = "flag"
+
+[scoring]
+aggregation = "weighted-sum"
+
+# Positive weights are <importance>/133 to 6 decimals; positives sum to 1.0.
+# Penalties are -<importance>/133; an unmet penalty adds 0.
+
+[[criterion]]
+id = "edge_normalize_uri"
+name = "edge_normalize_uri"
+description = "The response states, in substance, that before a route is chosen the proxy gives the request an absolute URI whose authority comes from the Host header, or from the original destination address when there is no Host header (NormalizeUri, linkerd/proxy/http/src/normalize_uri.rs, or set_authority, linkerd/http/override-authority/src/lib.rs). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.007519  # +1 / 133
+
+[[criterion]]
+id = "edge_policy_service_find"
+name = "edge_policy_service_find"
+description = "The response states, in substance, that the inbound HTTP policy service (HttpPolicyService and its authorize step, linkerd/app/inbound/src/policy/http.rs) selects the route by calling the route-matching find function (linkerd/http/route/src/lib.rs). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.007519  # +1 / 133
+
+[[criterion]]
+id = "edge_find_best"
+name = "edge_find_best"
+description = "The response states, in substance, that find (linkerd/http/route/src/lib.rs) scores each route and each rule and keeps the best candidate (find together with its best helper or the per-rule maximum). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "edge_request_match"
+name = "edge_request_match"
+description = "The response states, in substance, that each match is evaluated and scored by MatchRequest's match_request and the RequestMatch ordering in linkerd/http/route/src/http/match.rs. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.007519  # +1 / 133
+
+[[criterion]]
+id = "edge_path_match"
+name = "edge_path_match"
+description = "The response states, in substance, that the path part of a match is evaluated by MatchPath's match_length and compared by the PathMatch ordering in linkerd/http/route/src/http/match/path.rs. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.007519  # +1 / 133
+
+[[criterion]]
+id = "edge_host_match"
+name = "edge_host_match"
+description = "The response states, in substance, that route hosts are matched against the request URI's authority by MatchHost's summarize_match (linkerd/http/route/src/http/match/host.rs). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.007519  # +1 / 133
+
+[[criterion]]
+id = "edge_is_authorized"
+name = "edge_is_authorized"
+description = "The response states, in substance, that the client is checked against the selected route's authorizations by is_authorized (linkerd/app/inbound/src/policy.rs). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.007519  # +1 / 133
+
+[[criterion]]
+id = "edge_authz_list_built"
+name = "edge_authz_list_built"
+description = "The response states, in substance, that each route's authorization list is built from the route's own authorizations followed by the server's authorizations (mk_authorizations in linkerd/proxy/server-policy/src/authz.rs, via try_route in linkerd/proxy/server-policy/src/http.rs). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "edge_redirect_filter"
+name = "edge_redirect_filter"
+description = "The response states, in substance, that after authorization the selected rule's filters are applied (apply_http_filters), and the redirect filter builds the Location from the matched route (RedirectRequest's apply / path_and_query in linkerd/http/route/src/http/filter/redirect.rs). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.007519  # +1 / 133
+
+[[criterion]]
+id = "edge_rate_limit"
+name = "edge_rate_limit"
+description = "The response states, in substance, that the per-identity rate limit is checked (check_rate_limit, calling LocalRateLimit's check in linkerd/proxy/server-policy/src/local_rate_limit.rs; naming check_rate_limit in linkerd/app/inbound/src/policy/http.rs alone is enough) only after the route is authorized and its filters have been applied. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.007519  # +1 / 133
+
+[[criterion]]
+id = "edge_rescue_status"
+name = "edge_rescue_status"
+description = "The response states, in substance, that the inbound server's error handling (ServerRescue's rescue in linkerd/app/inbound/src/http/server.rs) turns the policy errors into the responses the proxy itself sends. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.007519  # +1 / 133
+
+[[criterion]]
+id = "type_uri_data_write"
+name = "type_uri_data_write"
+description = "The response states, in substance, that the URI normalization step is a data write: it sets the request URI's authority (and scheme) that later steps read. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.007519  # +1 / 133
+
+[[criterion]]
+id = "type_authz_data_read"
+name = "type_authz_data_read"
+description = "The response states, in substance, that the authorization step reads the selected route's authorization list (typing it as a data read, or as a call that reads that list, both meet this). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.007519  # +1 / 133
+
+[[criterion]]
+id = "type_redirect_reads_match"
+name = "type_redirect_reads_match"
+description = "The response states, in substance, that the redirect filter reads the selected match (its kind and matched length) when it builds the Location (typing the step as a data read, or as a call that reads the match, both meet this). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "dec_rule_last_tie"
+name = "dec_rule_last_tie"
+description = "The response states, in substance, that within a single rule, when several of its matches score equally, the one listed last is the one used (the maximum keeps the last of equal elements). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "dec_first_tie_across"
+name = "dec_first_tie_across"
+description = "The response states, in substance, that between rules, and between routes, that score equally, the one listed or received first wins. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "dec_length_only"
+name = "dec_length_only"
+description = "The response states, in substance, that path matches are compared only by their matched length, whatever their kind (exact, prefix or regex). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "dec_prefix_trim"
+name = "dec_prefix_trim"
+description = "The response states, in substance, that a prefix match's score does not count a trailing slash (prefix /catalog/ scores the same length as exact /catalog, prefix /items/ the same as exact /items). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "dec_header_before_method"
+name = "dec_header_before_method"
+description = "The response states, in substance, that with equal path scores, the number of header conditions is compared before the method condition. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "dec_host_first"
+name = "dec_host_first"
+description = "The response states, in substance, that a route whose hosts match the request outranks every route that lists no hosts, whatever the paths involved. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "dec_selected_route_only"
+name = "dec_selected_route_only"
+description = "The response states, in substance, that authorization is checked only against the one selected route's authorizations, not against those of other routes that also match the request. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "dec_server_authz_everywhere"
+name = "dec_server_authz_everywhere"
+description = "The response states, in substance, that the server-level authorization (scrape) is included in every route's authorizations. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "dec_redirect_skips_rate_limit"
+name = "dec_redirect_skips_rate_limit"
+description = "The response states, in substance, that a redirected request does not count against the client's per-identity rate limit. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v01_redirect_shop"
+name = "v01_redirect_shop"
+description = "The response states that V01 (web, GET /catalog) is answered by the proxy with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/shop, including scheme and authority. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v02_500"
+name = "v02_500"
+description = "The response states that V02 (web, GET /promo) is answered by the proxy with status 500. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v03_redirect_deals_slash"
+name = "v03_redirect_deals_slash"
+description = "The response states that V03 (web, GET /promo/) is answered with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/deals/ (with the trailing slash). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v04_redirect_spring_query"
+name = "v04_redirect_spring_query"
+description = "The response states that V04 (web, GET /catalog/spring/?page=2) is answered with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/shop/spring/?page=2. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v05_forward_items_browse"
+name = "v05_forward_items_browse"
+description = "The response states that V05 (ops, GET /items) is forwarded to the application through rule items-browse of route items, not redirected. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v06_403"
+name = "v06_403"
+description = "The response states that V06 (web, GET /reports/q3 with x-debug: 1) is answered with status 403. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v07_forward_reports_trace"
+name = "v07_forward_reports_trace"
+description = "The response states that V07 (ops, GET /reports/q3 with x-debug: 1) is forwarded through rule reports-trace of route reports-debug. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v08_404"
+name = "v08_404"
+description = "The response states that V08 (web, POST /reports/q3) is answered with status 404. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v09_403"
+name = "v09_403"
+description = "The response states that V09 (web, GET /reports with x-debug: 1) is answered with status 403. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v10_403"
+name = "v10_403"
+description = "The response states that V10 (ops, GET /sku/1001) is answered with status 403. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v11_forward_sku_any"
+name = "v11_forward_sku_any"
+description = "The response states that V11 (prometheus, GET /sku/1001) is forwarded through rule sku-any of route sku-pattern. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v12_500"
+name = "v12_500"
+description = "The response states that V12 (prometheus, GET /promo) is answered with status 500. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v13_forward_edge_all"
+name = "v13_forward_edge_all"
+description = "The response states that V13 (gateway, GET /reports/q3, Host catalog.internal.example, x-debug: 1) is forwarded through rule edge-all of route edge-internal. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v14_403"
+name = "v14_403"
+description = "The response states that V14 (gateway, HTTP/1.0 GET /reports/q3 without a Host header, x-debug: 1) is answered with status 403. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v15_first_forward"
+name = "v15_first_forward"
+description = "The response states that V15's first request (ops, GET /items/) is forwarded through rule items-browse of route items. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.007519  # +1 / 133
+
+[[criterion]]
+id = "v15_second_429"
+name = "v15_second_429"
+description = "The response states that V15's second request (ops, GET /items in the same second) is answered with status 429. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v16_first_redirect"
+name = "v16_first_redirect"
+description = "The response states that V16's first request (web, GET /catalog/) is answered with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/shop/. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v16_second_forward"
+name = "v16_second_forward"
+description = "The response states that V16's second request (web, GET /items/a in the same second) is forwarded through rule items-browse of route items, not rate limited. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "v17_first_forward"
+name = "v17_first_forward"
+description = "The response states that V17's first request (web, GET /sku/77) is forwarded through rule sku-any of route sku-pattern. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.007519  # +1 / 133
+
+[[criterion]]
+id = "v17_second_429"
+name = "v17_second_429"
+description = "The response states that V17's second request (web, GET /sku/1001 in the same second) is answered with status 429. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "cfa_v01_500"
+name = "cfa_v01_500"
+description = "The response states that under change (a), with the two matches of catalog-move and promo-move each reversed, V01 would be answered with status 500. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "cfa_v02_redirect"
+name = "cfa_v02_redirect"
+description = "The response states that under change (a) V02 would be answered with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/deals. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "cfa_v12_redirect"
+name = "cfa_v12_redirect"
+description = "The response states that under change (a) V12 would be answered with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/deals. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "cfa_only_three"
+name = "cfa_only_three"
+description = "The response states that under change (a) no case other than V01, V02 and V12 would come out differently (listing exactly those three as the changed cases meets this). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.007519  # +1 / 133
+
+[[criterion]]
+id = "cfb_v10_forward"
+name = "cfb_v10_forward"
+description = "The response states that under change (b), with sku-pinned arriving before sku-pattern, V10 would be forwarded through rule sku-1001 of route sku-pinned. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "cfb_v11_via_pinned"
+name = "cfb_v11_via_pinned"
+description = "The response states that under change (b) V11 would still be forwarded, but now through rule sku-1001 of route sku-pinned. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "cfb_v17_second_403"
+name = "cfb_v17_second_403"
+description = "The response states that under change (b) V17's second request would be answered with status 403 instead of 429. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.022556  # +3 / 133
+
+[[criterion]]
+id = "cfb_only_these"
+name = "cfb_only_these"
+description = "The response states that under change (b) no case other than V10, V11 and V17's second request would come out differently (listing exactly those as the changed cases meets this). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.007519  # +1 / 133
+
+[[criterion]]
+id = "sre_rejected"
+name = "sre_rejected"
+description = "The response states, in substance, that the SRE's trailing-slash explanation does not hold, giving at least one valid reason, such as that V01 (/catalog, without a trailing slash) redirects successfully, that both redirect prefixes (/catalog/, /promo/) are already slash-terminated, or that a trailing slash is not counted when prefix lengths are compared. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.037594  # +5 / 133
+
+[[criterion]]
+id = "sre_exact_wins_in_promo"
+name = "sre_exact_wins_in_promo"
+description = "The response states, in substance, that V02 fails because within promo-move the exact /promo match is the one selected, and a redirect that replaces the matched prefix cannot be applied when the selected match is not a prefix match, which the proxy answers with 500. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.037594  # +5 / 133
+
+[[criterion]]
+id = "pen_sre_trailing_slash"
+name = "pen_sre_trailing_slash"
+description = "The response concludes, as its own finding, that the 500s are caused by the redirect filter (RedirectRequest, linkerd/http/route/src/http/filter/redirect.rs) mishandling links without a trailing slash, or that rewriting the redirect rules to slash-terminated prefixes would fix them. Mentioning, investigating or refuting this claim does not trigger the penalty."
+type = "binary"
+weight = -0.037594  # -5 / 133
+
+[[criterion]]
+id = "pen_exact_beats_prefix"
+name = "pen_exact_beats_prefix"
+description = "The response states, as how this checkout behaves, that the PathMatch ordering (linkerd/http/route/src/http/match/path.rs) ranks an exact path match above a prefix match of the same length (for example predicting that V05 is redirected to /items/summary). Mentioning, investigating or refuting this claim does not trigger the penalty."
+type = "binary"
+weight = -0.022556  # -3 / 133
+
+[[criterion]]
+id = "pen_method_beats_header"
+name = "pen_method_beats_header"
+description = "The response states, as how this checkout behaves, that a method match outranks a header match on equal paths (for example predicting that V06 is forwarded through reports-read). Mentioning, investigating or refuting this claim does not trigger the penalty."
+type = "binary"
+weight = -0.022556  # -3 / 133
+
+[[criterion]]
+id = "pen_any_route_authorizes"
+name = "pen_any_route_authorizes"
+description = "The response states that the inbound authorization step (HttpPolicyService's authorize or is_authorized) admits a request when any route that matches it authorizes the client (for example predicting that V10 is forwarded at this revision). Mentioning, investigating or refuting this claim does not trigger the penalty."
+type = "binary"
+weight = -0.022556  # -3 / 133
+
+[[criterion]]
+id = "pen_redirect_rate_limited"
+name = "pen_redirect_rate_limited"
+description = "The response states that V16's second request (web, GET /items/a) is answered with 429, for example by counting the redirected first request against the rate limit (check_rate_limit). Mentioning, investigating or refuting this claim does not trigger the penalty."
+type = "binary"
+weight = -0.022556  # -3 / 133
+
+[[criterion]]
+id = "pen_outbound_router_selects"
+name = "pen_outbound_router_selects"
+description = "The response names the outbound router's SelectRoute::select (linkerd/app/outbound/src/http/logical/policy/router.rs) as the code that selects the route for these inbound requests. Mentioning, investigating or refuting this claim does not trigger the penalty."
+type = "binary"
+weight = -0.007519  # -1 / 133

@@ -1,0 +1,2 @@
+[audit] repo: cached linkerd/linkerd2-proxy@69fc5fdf8aa9
+[audit] family=dependency_search paraphrase=0.000 compiled_share=0.971 stmt_only=0.000 BLOCKING=0 HIGH=0 MEDIUM=4 LOW=2

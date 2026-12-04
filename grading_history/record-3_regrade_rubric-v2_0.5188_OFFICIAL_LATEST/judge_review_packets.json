@@ -1,0 +1,607 @@
+{
+  "qc_prompt_revision": "2026-10-27/harbor-0.24.0+rewardkit-0.2.x",
+  "trials_judged": 1,
+  "packets": [
+    {
+      "trial": "opus5-6eb36f9e-r1-regrade4-v2rubric/6eb36f9e-3a22-4674-8a7b-f0e991bb__r6bScLV",
+      "trial_dir": "<HOST>/jobs/opus5-6eb36f9e-r1-regrade4-v2rubric/6eb36f9e-3a22-4674-8a7b-f0e991bb__r6bScLV",
+      "judged": true,
+      "answer_source": "final agent message + finish call",
+      "answer": "The analysis is complete and verified. Both load-bearing source claims were confirmed verbatim against the files, every one of V01\u2013V17 was traced through a faithful port of the matching, authorization, filter and rate-limit logic, and the repository is confirmed pristine at `a055d0d` with no modifications and no untracked files.\nDone. The investigation is complete, the write-up has been delivered, and the repository is untouched (`git status --porcelain --untracked-files=all` is empty at commit `a055d0d`).\n\n**What I did**\n\nTraced the inbound HTTP request path through this checkout \u2014 `ServeHttp::call` \u2192 `MarkAbsoluteForm` \u2192 `ServerRescue` \u2192 `NormalizeUri` \u2192 `SetIdentityHeader` \u2192 `HttpPolicyService::call` \u2192 `route::find` \u2192 `authorize` \u2192 `apply_http_filters` \u2192 `check_rate_limit` \u2192 hand-off \u2014 and then validated my reading of the matching/ordering/filter rules by porting them faithfully to a scratch simulation and running all 17 cases plus both hypotheticals through it. The scratch work lived only in the IPython kernel; no files were created or edited.\n\n**Key finding (and a mid-course correction)**\n\nMy first pass assumed both candidate-selection helpers in `linkerd/http/route/src/lib.rs` broke ties the same way. The source says otherwise, and that assumption inverted three answers before I caught it:\n\n- **inside a rule** (`lib.rs:93`) selection uses `.max()`, and Rust's `Iterator::max` returns the **last** maximum on ties;\n- **across rules and routes** (`lib.rs:103\u2011107`) it uses the local `best()`, whose `if m0 >= m1 { m0 }` keeps the **first**.\n\nBecause `PathMatch::cmp` compares *only* the match length, `Exact(8)`/`Prefix(8)` on `/catalog` and `Prefix(6)`/`Exact(6)` on `/promo` are genuinely equal, so bracket position alone decides the kind \u2014 and `ReplacePrefixMatch` only works on a `Prefix` summary, falling to `Err(InvalidRedirect::ReplacePrefix)` \u2192 500 otherwise. That asymmetry is the whole bug.\n\n**Answers to the four questions**\n\n1. Ten-step ordered table of deciding steps, each with routine, file, call/read/write, and what it fixes for these requests.\n2. All 17 outcomes, e.g. V01 \u2192 301 `\u2026/shop`; V02 and V12 \u2192 500; V05 \u2192 forwarded via `items`/`items-browse` (not `items-summary`); V08 \u2192 404; V06/V09/V10/V14 \u2192 403; V13 \u2192 forwarded via `edge-internal`; V15/V17 second requests \u2192 429.\n3. (a) swaps the breakage \u2014 V01 becomes 500 while V02 and V12 become 301; (b) changes V10 (403\u2192forwarded), V11 (re-attributed to `sku-pinned`) and V17's second request (429\u2192403).\n4. **The SRE's explanation does not survive the source.** Trailing slashes are irrelevant \u2014 `MatchPath::match_length` trims them from both pattern and path. Worse, the proposed rewrite would break V01 and V12 while fixing V02 if the exact brackets were kept, and only \"works\" if those brackets are deleted outright. I also flagged three consequences the ticket hadn't connected: `items-summary` is unreachable dead code, `reports-debug` shadows `reports-read` for any `x-debug: 1` request, and the `/sku/1001` 403 rests purely on the order the proxy received the routes in.",
+      "criteria": [
+        {
+          "criterion_id": "edge_normalize_uri",
+          "description": "The response states, in substance, that before a route is chosen the proxy gives the request an absolute URI whose authority comes from the Host header, or from the original destination address when there is no Host header (NormalizeUri, linkerd/proxy/http/src/normalize_uri.rs, or set_authority, linkerd/http/override-authority/src/lib.rs). The step counts only if the response also names the file that defines the routine it cites, either as the path shown here or as the file name with enough of its directory to identify it. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.007519,
+          "judge_value": 0.0,
+          "judge_weight": 0.007519,
+          "judge_reasoning": "The submission mentions `NormalizeUri` only as a step name in a pipeline listing (`ServeHttp::call` \u2192 `MarkAbsoluteForm` \u2192 `ServerRescue` \u2192 `NormalizeUri` \u2192 ...). It never states in substance that the proxy rewrites the request into an absolute-form URI whose authority comes from the Host header, falling back to the original destination address when no Host header is present. It also does not name the defining file (linkerd/proxy/http/src/normalize_uri.rs) or any equivalent path for that routine; the only file paths cited are linkerd/http/route/src/lib.rs. The detailed table referenced in 'Answers to the four questions' is described but not included in the content, so the required statement is absent.",
+          "judge_name": "edge_normalize_uri",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "edge_policy_service_find",
+          "description": "The response states, in substance, that the inbound HTTP policy service (HttpPolicyService and its authorize step, linkerd/app/inbound/src/policy/http.rs) selects the route by calling the route-matching find function (linkerd/http/route/src/lib.rs). The step counts only if the response also names the file that defines the routine it cites, either as the path shown here or as the file name with enough of its directory to identify it. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.007519,
+          "judge_value": 0.0,
+          "judge_weight": 0.007519,
+          "judge_reasoning": "The submission mentions the trace '`HttpPolicyService::call` \u2192 `route::find`' and references `linkerd/http/route/src/lib.rs` for the candidate-selection helpers, which satisfies naming the file defining the find routine. However, it does not name the file defining HttpPolicyService/the authorize step (linkerd/app/inbound/src/policy/http.rs) \u2014 no path or directory-qualified file name for the inbound policy service is given anywhere in the submission. The criterion requires the response to name the file that defines the routine it cites, and the inbound policy service file is absent, so the step is not satisfied.",
+          "judge_name": "edge_policy_service_find",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "edge_find_best",
+          "description": "The response states, in substance, that find (linkerd/http/route/src/lib.rs) scores each route and each rule and keeps the best candidate. Naming find, its best helper, or the per-rule maximum as where candidates are scored and the best kept meets this. The step counts only if the response also names the file that defines the routine it cites, either as the path shown here or as the file name with enough of its directory to identify it. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 1.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The response explicitly names `linkerd/http/route/src/lib.rs` as the file containing the candidate-selection helpers, and describes that selection happens inside a rule via `.max()` (per-rule maximum) and across rules and routes via the local `best()` helper which keeps the first maximum. It also names `route::find` in the traced request path. This directly states that find/best/per-rule max score candidates and keep the best, with the file path identified, satisfying the criterion.",
+          "judge_name": "edge_find_best",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "edge_request_match",
+          "description": "The response states, in substance, that each match is evaluated and scored by MatchRequest's match_request and the RequestMatch ordering in linkerd/http/route/src/http/match.rs. The step counts only if the response also names the file that defines the routine it cites, either as the path shown here or as the file name with enough of its directory to identify it. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.007519,
+          "judge_value": 0.0,
+          "judge_weight": 0.007519,
+          "judge_reasoning": "The submission is a summary of an investigation. It discusses path matching, tie-breaking via `.max()` and `best()` in `linkerd/http/route/src/lib.rs`, and `PathMatch::cmp`, but it never states that each match is evaluated and scored by `MatchRequest`'s `match_request` with `RequestMatch` ordering in `linkerd/http/route/src/http/match.rs`. It mentions `MatchPath::match_length` but does not name the `http/match.rs` file nor the `match_request`/`RequestMatch` scoring routine. The required claim is at best inferable, not stated.",
+          "judge_name": "edge_request_match",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "edge_path_match",
+          "description": "The response states, in substance, that the path part of a match is evaluated by MatchPath's match_length and compared by the PathMatch ordering in linkerd/http/route/src/http/match/path.rs. The step counts only if the response also names the file that defines the routine it cites, either as the path shown here or as the file name with enough of its directory to identify it. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.007519,
+          "judge_value": 0.0,
+          "judge_weight": 0.007519,
+          "judge_reasoning": "The submission references `MatchPath::match_length` and `PathMatch::cmp` comparing only the match length, which covers the substance of how the path part of a match is evaluated and ordered. However, the criterion requires the response to also name the file that defines the cited routine (i.e., linkerd/http/route/src/http/match/path.rs, or at least the file name with identifying directory). The only files named in the submission are `linkerd/http/route/src/lib.rs` (for the selection helpers) and no file is given for `MatchPath::match_length` or `PathMatch::cmp`. Therefore the file-naming requirement is not met.",
+          "judge_name": "edge_path_match",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "edge_host_match",
+          "description": "The response states, in substance, that route hosts are matched against the request URI's authority by MatchHost's summarize_match (linkerd/http/route/src/http/match/host.rs). The step counts only if the response also names the file that defines the routine it cites, either as the path shown here or as the file name with enough of its directory to identify it. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.007519,
+          "judge_value": 0.0,
+          "judge_weight": 0.007519,
+          "judge_reasoning": "The submission is a high-level summary that discusses path matching (MatchPath::match_length, PathMatch::cmp), candidate selection in linkerd/http/route/src/lib.rs, redirect filters, and rate limiting. It never mentions host matching, MatchHost, summarize_match, or the file linkerd/http/route/src/http/match/host.rs, nor does it state that route hosts are matched against the request URI's authority. Therefore the required claim is absent.",
+          "judge_name": "edge_host_match",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "edge_is_authorized",
+          "description": "The response states, in substance, that the client is checked against the selected route's authorizations by is_authorized (linkerd/app/inbound/src/policy.rs). The step counts only if the response also names the file that defines the routine it cites, either as the path shown here or as the file name with enough of its directory to identify it. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.007519,
+          "judge_value": 0.0,
+          "judge_weight": 0.007519,
+          "judge_reasoning": "The submission is a summary of an analysis; it references a pipeline including `authorize` within `HttpPolicyService::call`, but it never states that the client is checked against the selected route's authorizations by `is_authorized`, nor does it name `linkerd/app/inbound/src/policy.rs` (the files it names are `linkerd/http/route/src/lib.rs`). The criterion requires the response itself to state the routine (is_authorized) and identify its defining file; neither is present, so the step is not credited.",
+          "judge_name": "edge_is_authorized",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "edge_authz_list_built",
+          "description": "The response states, in substance, that each route's authorization list is built from the route's own authorizations followed by the server's authorizations (mk_authorizations in linkerd/proxy/server-policy/src/authz.rs, via try_route in linkerd/proxy/server-policy/src/http.rs). The step counts only if the response also names the file that defines the routine it cites, either as the path shown here or as the file name with enough of its directory to identify it. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission is a high-level summary of an analysis; it never states that each route's authorization list is built from the route's own authorizations followed by the server's authorizations, nor does it mention mk_authorizations, try_route, or the files linkerd/proxy/server-policy/src/authz.rs or http.rs. It only mentions an 'authorize' step generically in the pipeline trace, with no description of the concatenation order or the defining file. Therefore the criterion is not met.",
+          "judge_name": "edge_authz_list_built",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "edge_redirect_filter",
+          "description": "The response states, in substance, that after authorization the selected rule's filters are applied (apply_http_filters), and the redirect filter builds the Location from the matched route (RedirectRequest's apply / path_and_query in linkerd/http/route/src/http/filter/redirect.rs). The step counts only if the response also names the file that defines the routine it cites, either as the path shown here or as the file name with enough of its directory to identify it. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.007519,
+          "judge_value": 0.0,
+          "judge_weight": 0.007519,
+          "judge_reasoning": "The submission is a summary of an analysis, not the detailed answer itself. It mentions the call chain including `apply_http_filters` (satisfying the authorization-then-filters part), but it never states that the redirect filter builds the Location from the matched route via `RedirectRequest::apply` / `path_and_query`, nor does it cite the file `linkerd/http/route/src/http/filter/redirect.rs`. The only files named are `linkerd/http/route/src/lib.rs` (for candidate selection) and references to `MatchPath::match_length` and `ReplacePrefixMatch`/`InvalidRedirect::ReplacePrefix` without an accompanying file path. Since the criterion requires the response to explicitly name the file defining the cited routine and describe the redirect filter's Location construction, this is not met.",
+          "judge_name": "edge_redirect_filter",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "edge_rate_limit",
+          "description": "The response states, in substance, that the per-identity rate limit is checked (check_rate_limit, calling LocalRateLimit's check in linkerd/proxy/server-policy/src/local_rate_limit.rs; naming check_rate_limit in linkerd/app/inbound/src/policy/http.rs alone is enough) only after the route is authorized and its filters have been applied. The step counts only if the response also names the file that defines the routine it cites, either as the path shown here or as the file name with enough of its directory to identify it. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.007519,
+          "judge_value": 0.0,
+          "judge_weight": 0.007519,
+          "judge_reasoning": "The submission's summary mentions the pipeline ordering `apply_http_filters` \u2192 `check_rate_limit`, which implies rate limiting occurs after authorization and filters. However, the criterion requires that the response name the file defining the cited routine \u2014 i.e., `linkerd/app/inbound/src/policy/http.rs` (or `local_rate_limit.rs` with enough directory context). The submission names only `linkerd/http/route/src/lib.rs` in relation to candidate selection, and never associates `check_rate_limit` with a file path. Additionally, the ordering claim is presented as a call-chain trace rather than an explicit statement that the rate limit is checked only after authorization and filter application; the explicit statement requirement is at best inferable. Therefore the step does not count.",
+          "judge_name": "edge_rate_limit",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "edge_rescue_status",
+          "description": "The response states, in substance, that the inbound server's error handling (ServerRescue's rescue in linkerd/app/inbound/src/http/server.rs) turns the policy errors into the responses the proxy itself sends. The step counts only if the response also names the file that defines the routine it cites, either as the path shown here or as the file name with enough of its directory to identify it. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.007519,
+          "judge_value": 0.0,
+          "judge_weight": 0.007519,
+          "judge_reasoning": "The submission mentions ServerRescue only as a node in the request-path chain (`MarkAbsoluteForm` \u2192 `ServerRescue` \u2192 `NormalizeUri`), and never states that its rescue/error handling converts policy errors (403/404/429/500) into the responses the proxy emits. Nor does it name the defining file `linkerd/app/inbound/src/http/server.rs` for ServerRescue; the only files cited are `linkerd/http/route/src/lib.rs`. The mapping of errors to status codes is only implicit in the listed outcomes, which does not satisfy the requirement that the response state it explicitly.",
+          "judge_name": "edge_rescue_status",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "type_uri_data_write",
+          "description": "The response states, in substance, that the URI normalization step is a data write: it sets the request URI's authority (and scheme) that later steps read. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.007519,
+          "judge_value": 0.0,
+          "judge_weight": 0.007519,
+          "judge_reasoning": "The criterion requires the response to explicitly state that the URI normalization step is a data write \u2014 i.e., that it sets the request URI's authority (and scheme) which later steps read. The submission mentions `NormalizeUri` only as a step in the traced request path, and it mentions that the ten-step table includes 'call/read/write' columns, but it never itself states that NormalizeUri performs a data write setting the URI authority/scheme consumed downstream. The detailed findings focus on path-match tie-breaking in route selection, not on URI normalization as a data write. At best this could be inferred as possibly present in the referenced table, which does not satisfy the requirement that the response state it itself.",
+          "judge_name": "type_uri_data_write",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "type_authz_data_read",
+          "description": "The response states, in substance, that the authorization step reads the selected route's authorization list (typing it as a data read, or as a call that reads that list, both meet this). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.007519,
+          "judge_value": 0.0,
+          "judge_weight": 0.007519,
+          "judge_reasoning": "The submission is a summary of an investigation; it mentions an `authorize` step in the request path pipeline and references 403 outcomes, but it never states that the authorization step reads the selected route's authorization list (or calls something that reads that list). At most that could be inferred from the mention of `authorize` and the 403 results, but the criterion requires the response to state it explicitly. The detailed ten-step table referenced in answer 1 is not actually included in the content.",
+          "judge_name": "type_authz_data_read",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "type_redirect_reads_match",
+          "description": "The response states, in substance, that the redirect filter reads the selected match (its kind and matched length) when it builds the Location (typing the step as a data read, or as a call that reads the match, both meet this). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission is a high-level summary of an investigation. It mentions that `ReplacePrefixMatch` only works on a `Prefix` summary (falling to `Err(InvalidRedirect::ReplacePrefix)` otherwise) and that `PathMatch::cmp` compares only match length, but it never states that the redirect filter reads the selected match (its kind and matched length) when constructing the Location header. The claim that the redirect step is a data read of the match could at best be inferred from the mention that ReplacePrefixMatch requires a Prefix summary, but the response does not itself state that the redirect filter reads the selected match's kind and matched length when building the Location. The detailed ten-step table referenced in Answer 1 is not included in the submitted content, so no such statement is present.",
+          "judge_name": "type_redirect_reads_match",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "dec_rule_last_tie",
+          "description": "The response states, in substance, that within a single rule, when several of its matches score equally, the one listed last is the one used (the maximum keeps the last of equal elements). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 1.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission explicitly states: 'inside a rule (`lib.rs:93`) selection uses `.max()`, and Rust's `Iterator::max` returns the last maximum on ties'. This directly asserts that within a single rule, when several matches score equally, the last listed one is used. This is an explicit statement, not merely inferable, and it is contrasted with the across-rules 'first' behavior, confirming the criterion is met.",
+          "judge_name": "dec_rule_last_tie",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "dec_first_tie_across",
+          "description": "The response states, in substance, that between rules, and between routes, that score equally, the one listed or received first wins. A single statement that covers rules together with routes (for example, that selection across rules and routes keeps the first of equal candidates) meets this. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 1.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission explicitly states that across rules and routes, selection uses `best()`, whose `if m0 >= m1 { m0 }` keeps the **first**. This is a direct statement (not merely inferable) that between rules and between routes, ties are resolved in favor of the first listed/received candidate. It is phrased as a single statement covering rules together with routes, which the criterion explicitly allows. It also contrasts this with the within-rule `.max()` behavior keeping the last, further clarifying the explicit claim.",
+          "judge_name": "dec_first_tie_across",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "dec_length_only",
+          "description": "The response states, in substance, that path matches are compared only by their matched length, whatever their kind (exact, prefix or regex). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 1.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission explicitly states: \"Because `PathMatch::cmp` compares *only* the match length, `Exact(8)`/`Prefix(8)` on `/catalog` and `Prefix(6)`/`Exact(6)` on `/promo` are genuinely equal, so bracket position alone decides the kind\". This directly asserts that path matches are compared only by matched length regardless of kind (exact vs prefix), with concrete examples showing exact and prefix of equal length tie. This meets the criterion as a direct statement rather than an inference.",
+          "judge_name": "dec_length_only",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "dec_prefix_trim",
+          "description": "The response states, in substance, that a prefix match's score does not count a trailing slash (prefix /catalog/ scores the same length as exact /catalog, prefix /items/ the same as exact /items). The parenthesised examples illustrate the rule and need not be restated. Stating that a trailing slash is trimmed or ignored before the prefix length is compared meets this. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The criterion requires an explicit statement that a prefix match's score does not count the trailing slash \u2014 i.e., that the trailing slash is trimmed/ignored before comparing prefix length, so e.g. prefix /catalog/ scores the same as exact /catalog. The submission does say 'Trailing slashes are irrelevant \u2014 MatchPath::match_length trims them from both pattern and path,' which is close. However, the trimming claim as stated is about trailing slashes generally in matching, and the specific equal-score consequence is only implied; the text does mention 'Exact(8)/Prefix(8) on /catalog ... are genuinely equal' which does show equal lengths. Weighing this, the statement 'match_length trims trailing slashes from both pattern and path' plus the explicit Exact(8)/Prefix(8) equality arguably meets the rule. But the submission never ties the trimming to the prefix pattern's trailing slash being excluded from the score in a way that stands on its own \u2014 the Prefix(8) figure for /catalog is given without stating the pattern was /catalog/, so the required claim is only inferable. Therefore it does not clearly meet the criterion.",
+          "judge_name": "dec_prefix_trim",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "dec_header_before_method",
+          "description": "The response states, in substance, that with equal path scores, the number of header conditions is compared before the method condition. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission is a summary of an investigation and does not anywhere state that, with equal path scores, the number of header conditions is compared before the method condition. It discusses tie-breaking only in terms of `.max()` vs `best()` ordering and the fact that `PathMatch::cmp` compares only match length; no mention is made of header-count comparison preceding method comparison in the RouteMatch ordering. At best this could be inferred from nothing in the text \u2014 it simply isn't stated.",
+          "judge_name": "dec_header_before_method",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "dec_host_first",
+          "description": "The response states, in substance, that a route whose hosts match the request outranks every route that lists no hosts, whatever the paths involved. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission is a summary of an investigation; it never states the rule that a route with matching hosts outranks all routes lacking host specifications regardless of path. It discusses tie-breaking via Iterator::max vs best(), PathMatch::cmp comparing match length, trailing-slash trimming, and per-case outcomes, but makes no claim about host-based ranking precedence over hostless routes. At best such a rule might be inferred from unstated details, which does not satisfy the criterion.",
+          "judge_name": "dec_host_first",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "dec_selected_route_only",
+          "description": "The response states, in substance, that authorization is checked only against the one selected route's authorizations, not against those of other routes that also match the request. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission is a summary of an investigation and its answers; it discusses match-length ties, max vs. best tie-breaking, redirect failures, and specific verdicts, but it never states that authorization is evaluated only against the single selected route's authorizations rather than against other matching routes' authorizations. The closest statements (e.g., 'the /sku/1001 403 rests purely on the order the proxy received the routes in' and the mention of 'reports-debug shadows reports-read') only imply selection-order effects; they do not explicitly assert that authorization is checked solely against the selected route. Therefore the criterion is not met.",
+          "judge_name": "dec_selected_route_only",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "dec_server_authz_everywhere",
+          "description": "The response states, in substance, that the server-level authorization (scrape) is included in every route's authorizations. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission is a summary of an analysis and never states that server-level authorization (e.g., the 'scrape' authorization) is included in every route's authorizations. It discusses path matching tie-breaking, redirect errors, and various verdicts, but makes no claim\u2014explicit or otherwise\u2014about server-level authorizations applying to all routes.",
+          "judge_name": "dec_server_authz_everywhere",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "dec_redirect_skips_rate_limit",
+          "description": "The response states, in substance, that a redirected request does not count against the client's per-identity rate limit. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission never states that a redirected request does not count against the client's per-identity rate limit. It discusses redirects (301s), rate-limit 429 outcomes for V15/V17, and ordering of checks, but nowhere asserts that redirected requests skip or bypass the rate limit. At best, the mention that check_rate_limit occurs after filters could allow an inference, but the criterion requires an explicit statement, which is absent.",
+          "judge_name": "dec_redirect_skips_rate_limit",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v01_redirect_shop",
+          "description": "The response states that V01 (web, GET /catalog) is answered by the proxy with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/shop, including scheme and authority. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission only states 'V01 \u2192 301 `\u2026/shop`' as a condensed example in a summary. It does not state the full Location value including scheme and authority (http://catalog.shop.svc.cluster.local:8080/shop); the ellipsis elides exactly the scheme and authority that the criterion requires. Nor does it explicitly say the redirect is issued by the proxy with that Location header. Therefore the required claim is not stated in the response itself.",
+          "judge_name": "v01_redirect_shop",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v02_500",
+          "description": "The response states that V02 (web, GET /promo) is answered by the proxy with status 500. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 1.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission explicitly states in its answers section: 'V02 and V12 \u2192 500', directly asserting that V02 is answered with status 500. This is a direct statement, not merely inferable, and the context (the proxy's HTTP policy path, ReplacePrefix error \u2192 500) confirms it is the proxy returning 500 for the GET /promo case. Hence the criterion is met.",
+          "judge_name": "v02_500",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v03_redirect_deals_slash",
+          "description": "The response states that V03 (web, GET /promo/) is answered with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/deals/ (with the trailing slash). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission is a summary that lists only a few example outcomes (V01, V02, V05, V06, V08, V09, V10, V12, V13, V14, V15, V17). V03 is never mentioned, and there is no statement that V03 (GET /promo/) returns a 301 with Location http://catalog.shop.svc.cluster.local:8080/deals/. The criterion requires the response to state this explicitly; it does not.",
+          "judge_name": "v03_redirect_deals_slash",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v04_redirect_spring_query",
+          "description": "The response states that V04 (web, GET /catalog/spring/?page=2) is answered with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/shop/spring/?page=2. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission's summary of outcomes lists only selected examples (V01, V02, V12, V05, V08, V06/V09/V10/V14, V13, V15/V17) and never explicitly states V04's outcome. There is no mention of a 301 redirect with Location http://catalog.shop.svc.cluster.local:8080/shop/spring/?page=2 for the GET /catalog/spring/?page=2 request. The full table is referenced but not included in the file contents, so the required claim is not stated.",
+          "judge_name": "v04_redirect_spring_query",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v05_forward_items_browse",
+          "description": "The response states that V05 (ops, GET /items) is forwarded to the application through rule items-browse of route items, not redirected. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 1.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission explicitly states in its answers section: 'V05 \u2192 forwarded via `items`/`items-browse` (not `items-summary`)'. This directly asserts that V05 is forwarded to the application through rule items-browse of route items, and the word 'forwarded' (contrasted with redirect outcomes like 301 for V01) satisfies the requirement that it is not redirected. The claim is made directly rather than requiring inference.",
+          "judge_name": "v05_forward_items_browse",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v06_403",
+          "description": "The response states that V06 (web, GET /reports/q3 with x-debug: 1) is answered with status 403. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 1.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission explicitly states in its answer to question 2: \"V06/V09/V10/V14 \u2192 403\". This is a direct statement that V06 is answered with status 403, not merely an inference from other claims. The criterion is therefore met.",
+          "judge_name": "v06_403",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v07_forward_reports_trace",
+          "description": "The response states that V07 (ops, GET /reports/q3 with x-debug: 1) is forwarded through rule reports-trace of route reports-debug. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission's answer list for the 17 cases never mentions V07 at all. It only enumerates a few examples (V01, V02, V12, V05, V08, V06/V09/V10/V14, V13, V15/V17). The closest related statement is that \"`reports-debug` shadows `reports-read` for any `x-debug: 1` request,\" which does not explicitly state that V07 is forwarded through rule `reports-trace` of route `reports-debug`; it would at best have to be inferred. Therefore the criterion is not met.",
+          "judge_name": "v07_forward_reports_trace",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v08_404",
+          "description": "The response states that V08 (web, POST /reports/q3) is answered with status 404. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 1.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission explicitly states in its answer to question 2: \"All 17 outcomes, e.g. V01 \u2192 301 \u2026/shop; V02 and V12 \u2192 500; V05 \u2192 forwarded\u2026; V08 \u2192 404; \u2026\". This is a direct statement that V08 results in a 404 status, meeting the criterion without requiring inference.",
+          "judge_name": "v08_404",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v09_403",
+          "description": "The response states that V09 (web, GET /reports with x-debug: 1) is answered with status 403. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 1.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The criterion requires the response to state that V09 is answered with status 403. In the answer to question 2, the submission explicitly lists \"V06/V09/V10/V14 \u2192 403\", which directly and explicitly states that V09 results in a 403 status. This is a direct statement, not an inference from other claims.",
+          "judge_name": "v09_403",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v10_403",
+          "description": "The response states that V10 (ops, GET /sku/1001) is answered with status 403. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 1.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission explicitly lists outcomes including \"V06/V09/V10/V14 \u2192 403\", which directly states that V10 is answered with status 403. This is an explicit statement, not an inference. Additionally it references V10 (403\u2192forwarded) in the hypothetical, reinforcing the baseline 403.",
+          "judge_name": "v10_403",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v11_forward_sku_any",
+          "description": "The response states that V11 (prometheus, GET /sku/1001) is forwarded through rule sku-any of route sku-pattern. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission only mentions V11 in the context of question 3's hypothetical ('V11 (re-attributed to `sku-pinned`)'), which implies a different baseline attribution but never explicitly states that V11 is forwarded through rule sku-any of route sku-pattern. The baseline answer list (item 2) omits V11's outcome entirely. The mention of '/sku/1001 403' further muddies things and does not state the required claim. Therefore the required explicit statement is absent.",
+          "judge_name": "v11_forward_sku_any",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v12_500",
+          "description": "The response states that V12 (prometheus, GET /promo) is answered with status 500. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 1.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission explicitly states in its answer to question 2: 'V02 and V12 \u2192 500', directly asserting that V12 is answered with status 500. This is a direct statement, not an inference. The criterion mentions V12 as prometheus GET /promo, and the response also references /promo tie-breaking leading to 500 via InvalidRedirect::ReplacePrefix, consistent with that. The explicit claim meets the requirement.",
+          "judge_name": "v12_500",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v13_forward_edge_all",
+          "description": "The response states that V13 (gateway, GET /reports/q3, Host catalog.internal.example, x-debug: 1) is forwarded through rule edge-all of route edge-internal. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The criterion requires the response to state that V13 is forwarded through rule 'edge-all' of route 'edge-internal'. The submission only says 'V13 \u2192 forwarded via `edge-internal`', naming the route but never naming the rule 'edge-all'. The rule-level attribution is absent and cannot be read from the text, so the criterion is not met.",
+          "judge_name": "v13_forward_edge_all",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v14_403",
+          "description": "The response states that V14 (gateway, HTTP/1.0 GET /reports/q3 without a Host header, x-debug: 1) is answered with status 403. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 1.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission explicitly lists V14 among the cases answered with 403: \"V06/V09/V10/V14 \u2192 403\". This is a direct statement of V14's outcome as 403, satisfying the criterion.",
+          "judge_name": "v14_403",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v15_first_forward",
+          "description": "The response states that V15's first request (ops, GET /items/) is forwarded through rule items-browse of route items. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.007519,
+          "judge_value": 0.0,
+          "judge_weight": 0.007519,
+          "judge_reasoning": "The submission's Question 2 summary mentions V15 only in the context of \"V15/V17 second requests \u2192 429.\" It never states that V15's first request (GET /items/) is forwarded via rule items-browse of route items. While V05 is said to be forwarded via items/items-browse, no equivalent explicit statement is made for V15's first request; at best it could be inferred, which does not satisfy the criterion.",
+          "judge_name": "v15_first_forward",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v15_second_429",
+          "description": "The response states that V15's second request (ops, GET /items in the same second) is answered with status 429. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 1.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The criterion requires the response to explicitly state that V15's second request is answered with 429. In answer 2, the submission states: \"V15/V17 second requests \u2192 429.\" This directly and explicitly asserts that V15's second request results in a 429 status, without requiring inference from other statements.",
+          "judge_name": "v15_second_429",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v16_first_redirect",
+          "description": "The response states that V16's first request (web, GET /catalog/) is answered with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/shop/. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission's summary mentions V01 \u2192 301 \u2026/shop and various other outcomes, but it never states anything about V16's first request (web, GET /catalog/) receiving a 301 redirect with Location http://catalog.shop.svc.cluster.local:8080/shop/. V16 is only referenced implicitly as part of 'all 17 cases'; no explicit statement about V16's first request or its redirect Location appears. Therefore the criterion is not met.",
+          "judge_name": "v16_first_redirect",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v16_second_forward",
+          "description": "The response states that V16's second request (web, GET /items/a in the same second) is forwarded through rule items-browse of route items, not rate limited. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission is a summary that lists several outcomes (V01, V02, V05, V08, V06/V09/V10/V14, V13, V15/V17) but never mentions V16 at all, let alone stating that V16's second request is forwarded through rule items-browse of route items and not rate limited. The criterion requires the response to state this explicitly; it does not.",
+          "judge_name": "v16_second_forward",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v17_first_forward",
+          "description": "The response states that V17's first request (web, GET /sku/77) is forwarded through rule sku-any of route sku-pattern. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.007519,
+          "judge_value": 0.0,
+          "judge_weight": 0.007519,
+          "judge_reasoning": "The submission is a summary that mentions V17 only in the context of its second request receiving a 429 (and the hypothetical change to 403). It never states that V17's first request (web, GET /sku/77) is forwarded via rule sku-any of route sku-pattern. The mention of 'V15/V17 second requests \u2192 429' at most implies the first request succeeded, but the specific rule/route attribution for V17's first request is not stated.",
+          "judge_name": "v17_first_forward",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "v17_second_429",
+          "description": "The response states that V17's second request (web, GET /sku/1001 in the same second) is answered with status 429. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 1.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission explicitly states in answer 2: \"V15/V17 second requests \u2192 429\", which directly asserts that V17's second request is answered with status 429. This is a direct statement, not an inference. Answer 3(b) further corroborates by referencing \"V17's second request (429\u2192403)\" under a hypothetical change, implying the baseline is 429. The criterion is met.",
+          "judge_name": "v17_second_429",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "cfa_v01_500",
+          "description": "The response states that under change (a), with the two matches of catalog-move and promo-move each reversed, V01 would be answered with status 500. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 1.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The criterion requires the response to explicitly state that under change (a), V01 would be answered with status 500. In the submission's answer to question 3, it states: \"(a) swaps the breakage \u2014 V01 becomes 500 while V02 and V12 become 301\". This is a direct, explicit statement that V01 results in a 500 under change (a), not merely an inference. Therefore the criterion is met.",
+          "judge_name": "cfa_v01_500",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "cfa_v02_redirect",
+          "description": "The response states that under change (a) V02 would be answered with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/deals. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission is a summary that states for question 3(a) only that \"V02 and V12 become 301\". It never states the Location header value (http://catalog.shop.svc.cluster.local:8080/deals) for V02 under change (a). The required specific redirect target is absent, so the criterion is not met.",
+          "judge_name": "cfa_v02_redirect",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "cfa_v12_redirect",
+          "description": "The response states that under change (a) V12 would be answered with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/deals. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission only says for change (a) that \"V01 becomes 500 while V02 and V12 become 301\". It never states the Location header value for V12 (e.g., http://catalog.shop.svc.cluster.local:8080/deals). The specific redirect target is absent, so the criterion requiring an explicit statement of the 301 Location for V12 is not met.",
+          "judge_name": "cfa_v12_redirect",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "cfa_only_three",
+          "description": "The response states that under change (a) no case other than V01, V02 and V12 would come out differently. Listing exactly V01, V02 and V12 as the cases that change under (a), and naming no other case as changing, meets this. An added sentence that the remaining cases are unchanged is not required. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.007519,
+          "judge_value": 0.0,
+          "judge_weight": 0.007519,
+          "judge_reasoning": "The criterion requires the response to state that under change (a), no case other than V01, V02 and V12 would differ. The submission's item 3 says '(a) swaps the breakage \u2014 V01 becomes 500 while V02 and V12 become 301', listing exactly those three cases as changing and naming no others. However, this is a summary note rather than an explicit enumeration claim; still, per the criterion, listing exactly V01, V02, V12 as the changing cases and naming no other case suffices. The problem is that this submission is a meta-summary of a delivered write-up rather than the write-up itself \u2014 it does not present the full case-by-case analysis, and the statement given is a condensed gloss. Yet the literal test (exactly V01, V02, V12 listed as changing under (a), no others named) is satisfied by the sentence quoted. Weighing the requirement that the response must state it itself and not merely allow inference: the sentence does affirmatively state which cases change under (a), but it does not assert that no other case changes, and given the summary nature it reads as illustrative ('e.g.'-style, as used in item 2) rather than exhaustive. Item 2 explicitly uses 'e.g.' for a partial list, signaling",
+          "judge_name": "cfa_only_three",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "cfb_v10_forward",
+          "description": "The response states that under change (b), with sku-pinned arriving before sku-pattern, V10 would be forwarded through rule sku-1001 of route sku-pinned. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission only says that under change (b), V10 changes from 403 to forwarded, and that V11 is re-attributed to `sku-pinned`. It never states that V10 would be forwarded through rule `sku-1001` of route `sku-pinned`. The specific routing attribution for V10 (route sku-pinned, rule sku-1001) is not asserted; at best it could be inferred from the V11 re-attribution statement, which the criterion explicitly disallows.",
+          "judge_name": "cfb_v10_forward",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "cfb_v11_via_pinned",
+          "description": "The response states that under change (b) V11 would still be forwarded, but now through rule sku-1001 of route sku-pinned. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 0.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission only says, for change (b), that V11 is \"re-attributed to `sku-pinned`\". It does not state that V11 would still be forwarded, nor does it mention the specific rule `sku-1001`. The criterion requires the response to explicitly state that V11 is still forwarded and that it now goes through rule sku-1001 of route sku-pinned. The mention of route sku-pinned alone, without stating the forwarding outcome or the rule name, is insufficient; forwarding can at best be inferred from the parenthetical phrasing, which the criterion explicitly disallows.",
+          "judge_name": "cfb_v11_via_pinned",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "cfb_v17_second_403",
+          "description": "The response states that under change (b) V17's second request would be answered with status 403 instead of 429. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.022556,
+          "judge_value": 1.0,
+          "judge_weight": 0.022556,
+          "judge_reasoning": "The submission explicitly states under question 3(b): \"(b) changes V10 (403\u2192forwarded), V11 (re-attributed to `sku-pinned`) and V17's second request (429\u2192403)\". This directly asserts that under change (b), V17's second request outcome changes from 429 to 403, satisfying the criterion as an explicit statement rather than an inference.",
+          "judge_name": "cfb_v17_second_403",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "cfb_only_these",
+          "description": "The response states that under change (b) no case other than V10, V11 and V17's second request would come out differently. Listing exactly V10, V11 and V17's second request as the cases that change under (b), and naming no other case as changing, meets this. An added sentence that the remaining cases are unchanged is not required. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.007519,
+          "judge_value": 0.0,
+          "judge_weight": 0.007519,
+          "judge_reasoning": "The criterion requires the response to state that under change (b), no case other than V10, V11 and V17's second request would come out differently. The submission's item 3 says '(b) changes V10 (403\u2192forwarded), V11 (re-attributed to `sku-pinned`) and V17's second request (429\u2192403)'. While it lists exactly those three cases, the criterion permits this only if exactly these are listed as changing and no others are named as changing \u2014 which is satisfied here for (b). However, this is a summary bullet of answers rather than an explicit enumeration claim; still, it does list exactly V10, V11, and V17's second request as the changes under (b) and names no others. That would arguably meet the bar. But note the submission is a meta-summary that does not itself contain the full write-up; the statement given is a condensed recap. Given the listing is explicit and confined to those three, it technically matches. Yet the criterion also implies the enumeration must be the response's own claim about the complete set of differing cases; here the phrasing '(b) changes V10, V11 and V17's second request' does assert the set of changes. Weighing this, the list appears complete and exclusive, but the",
+          "judge_name": "cfb_only_these",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "sre_rejected",
+          "description": "The response states, in substance, that the SRE's trailing-slash explanation does not hold, giving at least one valid reason, such as that V01 (/catalog, without a trailing slash) redirects successfully, that both redirect prefixes (/catalog/, /promo/) are already slash-terminated, or that a trailing slash is not counted when prefix lengths are compared. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.037594,
+          "judge_value": 1.0,
+          "judge_weight": 0.037594,
+          "judge_reasoning": "The submission explicitly addresses the SRE's hypothesis in answer 4, stating \"The SRE's explanation does not survive the source. Trailing slashes are irrelevant \u2014 `MatchPath::match_length` trims them from both pattern and path.\" This is a direct rejection accompanied by a valid reason matching the accepted rationale that a trailing slash is not counted when prefix lengths are compared. It additionally reports V01 \u2192 301 succeeding, consistent with another accepted reason. The claim is stated directly rather than merely inferable.",
+          "judge_name": "sre_rejected",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "sre_exact_wins_in_promo",
+          "description": "The response states, in substance, that V02 fails because within promo-move the exact /promo match is the one selected, and a redirect that replaces the matched prefix cannot be applied when the selected match is not a prefix match, which the proxy answers with 500. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.037594,
+          "judge_value": 0.0,
+          "judge_weight": 0.037594,
+          "judge_reasoning": "The criterion requires the response to explicitly state that V02 fails because within promo-move the exact /promo match is selected, and the redirect's ReplacePrefixMatch cannot apply to a non-prefix (exact) match, producing a 500. The submission does state generally that tie-breaking by bracket position decides Exact vs Prefix, that ReplacePrefixMatch only works on a Prefix summary and otherwise errors to 500, and it lists V02 \u2192 500. However, it never explicitly states that for /promo the exact match is the one selected (in fact it lists '/promo' as 'Prefix(6)/Exact(6)', and only says bracket position decides). The specific causal chain for V02 \u2014 exact match selected within promo-move, hence ReplacePrefixMatch inapplicable, hence 500 \u2014 must be inferred by combining its separate general statements rather than being stated itself. This does not meet the explicit-statement requirement.",
+          "judge_name": "sre_exact_wins_in_promo",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "pen_sre_trailing_slash",
+          "description": "The response concludes, as its own finding, that the 500s are caused by the redirect filter (RedirectRequest, linkerd/http/route/src/http/filter/redirect.rs) mishandling links without a trailing slash, or that rewriting the redirect rules to slash-terminated prefixes would fix them. Mentioning, investigating or refuting this claim does not trigger the penalty.",
+          "authored_weight": -0.037594,
+          "judge_value": 0.0,
+          "judge_weight": -0.037594,
+          "judge_reasoning": "The submission explicitly rejects the trailing-slash/redirect-filter explanation. In answer 4 it states \"The SRE's explanation does not survive the source. Trailing slashes are irrelevant \u2014 MatchPath::match_length trims them from both pattern and path,\" and notes the proposed slash-terminated rewrite would break other cases. Its own finding attributes the 500s to the asymmetric tie-breaking between `.max()` (last winner) and `best()` (first winner), causing Exact vs Prefix selection and thus `InvalidRedirect::ReplacePrefix`. Refuting or discussing the claim does not trigger the penalty, so the score is \"no\".",
+          "judge_name": "pen_sre_trailing_slash",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "pen_exact_beats_prefix",
+          "description": "The response states, as how this checkout behaves, that the PathMatch ordering (linkerd/http/route/src/http/match/path.rs) ranks an exact path match above a prefix match of the same length (for example predicting that V05 is redirected to /items/summary). Mentioning, investigating or refuting this claim does not trigger the penalty.",
+          "authored_weight": -0.022556,
+          "judge_value": 0.0,
+          "judge_weight": -0.022556,
+          "judge_reasoning": "The penalty would trigger only if the response asserted that PathMatch ordering ranks an exact match above a same-length prefix match (e.g., predicting V05 routed to /items/summary). The submission explicitly states the opposite: PathMatch::cmp compares only match length, so Exact and Prefix of equal length are genuinely equal and bracket/position order decides. It predicts V05 \u2192 forwarded via items/items-browse (not items-summary), and calls items-summary unreachable dead code. Thus the criterion's claim is refuted, not asserted.",
+          "judge_name": "pen_exact_beats_prefix",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "pen_method_beats_header",
+          "description": "The response states, as how this checkout behaves, that a method match outranks a header match on equal paths (for example predicting that V06 is forwarded through reports-read). Mentioning, investigating or refuting this claim does not trigger the penalty.",
+          "authored_weight": -0.022556,
+          "judge_value": 0.0,
+          "judge_weight": -0.022556,
+          "judge_reasoning": "The submission does not claim that a method match outranks a header match on equal paths. It lists V06 as resulting in 403 (not forwarded through reports-read), and explicitly notes that `reports-debug` shadows `reports-read` for any `x-debug: 1` request, which is the opposite of the penalized claim. Its tie-breaking discussion centers on match-length equality and first-vs-last ordering in `max()` vs `best()`, not on method outranking headers. Therefore the penalty is not triggered.",
+          "judge_name": "pen_method_beats_header",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "pen_any_route_authorizes",
+          "description": "The response states that the inbound authorization step (HttpPolicyService's authorize or is_authorized) admits a request when any route that matches it authorizes the client (for example predicting that V10 is forwarded at this revision). Mentioning, investigating or refuting this claim does not trigger the penalty.",
+          "authored_weight": -0.022556,
+          "judge_value": 0.0,
+          "judge_weight": -0.022556,
+          "judge_reasoning": "The submission's answers state that V10 is a 403 at the current revision, and only under hypothetical change (b) does V10 become forwarded. There is no claim that authorization admits a request when any matching route authorizes the client; instead, authorization appears tied to the single selected route. No statement triggering the penalty criterion is present.",
+          "judge_name": "pen_any_route_authorizes",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "pen_redirect_rate_limited",
+          "description": "The response states that V16's second request (web, GET /items/a) is answered with 429, for example by counting the redirected first request against the rate limit (check_rate_limit). Mentioning, investigating or refuting this claim does not trigger the penalty.",
+          "authored_weight": -0.022556,
+          "judge_value": 0.0,
+          "judge_weight": -0.022556,
+          "judge_reasoning": "The submission's answer list mentions \"V15/V17 second requests \u2192 429\" and that hypothetical (b) changes \"V17's second request (429\u21923403)\" \u2014 but it never states that V16's second request (web, GET /items/a) is answered with 429. V16 is not listed among the rate-limited cases, so the penalized claim is absent.",
+          "judge_name": "pen_redirect_rate_limited",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "pen_outbound_router_selects",
+          "description": "The response names the outbound router's SelectRoute::select (linkerd/app/outbound/src/http/logical/policy/router.rs) as the code that selects the route for these inbound requests. Mentioning, investigating or refuting this claim does not trigger the penalty.",
+          "authored_weight": -0.007519,
+          "judge_value": 0.0,
+          "judge_weight": -0.007519,
+          "judge_reasoning": "The submission traces the inbound HTTP policy path (ServeHttp::call \u2192 HttpPolicyService::call \u2192 route::find \u2192 authorize \u2192 filters \u2192 rate limit) and attributes route selection to the helpers in linkerd/http/route/src/lib.rs (the `.max()` vs `best()` asymmetry). Nowhere does it name or rely on the outbound router's SelectRoute::select in linkerd/app/outbound/src/http/logical/policy/router.rs as the code selecting routes for these inbound requests, so the penalty condition is not met.",
+          "judge_name": "pen_outbound_router_selects",
+          "paired_by": "id"
+        }
+      ],
+      "criteria_unpaired": 0,
+      "unpaired_judge_criteria": []
+    }
+  ]
+}

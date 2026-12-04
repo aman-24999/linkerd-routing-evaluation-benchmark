@@ -1,0 +1,51 @@
+{
+    "task": {
+        "path": "/tmp/teresa-regrade.IIcjhE/6eb36f9e-3a22-4674-8a7b-f0e991bb82cc"
+    },
+    "trial_name": "6eb36f9e-3a22-4674-8a7b-f0e991bb__r6bScLV",
+    "trials_dir": "<HOST>",
+    "agent": {
+        "name": "openhands",
+        "model_name": "anthropic/claude-opus-5",
+        "extra_allowed_hosts": [
+            "192.168.65.0/24",
+            "172.16.0.0/12",
+            "0.250.250.254/32",
+            "192.168.5.0/24"
+        ],
+        "kwargs": {
+            "version": "0.62.0",
+            "python_version": 3.12,
+            "max_iterations": 200,
+            "model_info": {
+                "max_output_tokens": 32768,
+                "max_input_tokens": 200000
+            },
+            "num_retries": 10,
+            "temperature": 1.0,
+            "caching_prompt": true
+        },
+        "env": {
+            "LLM_TIMEOUT": "900",
+            "LLM_NATIVE_TOOL_CALLING": "true",
+            "LLM_RETRY_MIN_WAIT": "60",
+            "LLM_RETRY_MAX_WAIT": "1800",
+            "LLM_RETRY_MULTIPLIER": "2.0",
+            "UV_DEFAULT_INDEX": "http://172.17.0.1:8799/simple/",
+            "UV_INDEX_URL": "http://172.17.0.1:8799/simple/",
+            "TERESA_REASONING_EFFORT": "high",
+            "TERESA_AGENT_PROMPT_CACHE": "off",
+            "TERESA_AGENT_THINKING": "off",
+            "TERESA_AGENT_EFFORT": "off",
+            "ANTHROPIC_BASE_URL": "http://172.17.0.1:8765",
+            "ANTHROPIC_API_KEY": "inte****ret"
+        }
+    },
+    "job_id": "8943ef54-f169-4426-b3ad-cadb7dc49d79",
+    "source_trial": {
+        "action": "regrade",
+        "type": "local",
+        "trial_id": "5c91182e-4d62-4e6b-a442-9d5a6d2f03c4",
+        "path": "<HOST>/teresa-jobs/opus5-6eb36f9e-r1/6eb36f9e-3a22-4674-8a7b-f0e991bb__xJtmuav"
+    }
+}

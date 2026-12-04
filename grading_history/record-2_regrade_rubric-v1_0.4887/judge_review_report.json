@@ -1,0 +1,75 @@
+{
+  "layer": "L2",
+  "reviewer": "judge_review",
+  "trials_reviewed": 1,
+  "not_reviewable": [],
+  "trials": [
+    {
+      "trial": "opus5-6eb36f9e-r1-regrade3/6eb36f9e-3a22-4674-8a7b-f0e991bb__Dz8FDn4",
+      "criteria_reviewed": 59,
+      "false_credit": [
+        "edge_policy_service_find"
+      ],
+      "false_zero": [
+        "edge_find_best",
+        "dec_first_tie_across",
+        "dec_prefix_trim",
+        "cfa_only_three",
+        "cfb_only_these"
+      ],
+      "agreed": 53
+    }
+  ],
+  "findings": [
+    {
+      "check": "R11",
+      "severity": "HIGH",
+      "scope": "run",
+      "cause": "judge_error",
+      "problem": "Criterion edge_policy_service_find was credited 1.0 although the answer never gives the file the criterion names (linkerd/app/inbound/src/policy/http.rs), the same omission for which the judge zeroed edge_path_match, edge_request_match, edge_host_match, edge_is_authorized and edge_redirect_filter.",
+      "file": "opus5-6eb36f9e-r1-regrade3/6eb36f9e-3a22-4674-8a7b-f0e991bb__Dz8FDn4/verifier/reward-details.json",
+      "evidence": "criterion edge_policy_service_find scored 1.0; the answer names the routine only in a pipeline list, with no inbound policy file anywhere in the text (the strings \"http.rs\", \"inbound/src\" and \"policy.rs\" do not occur): \"`HttpPolicyService::call` → `route::find` → `authorize` → `apply_http_filters` → `check_rate_limit`\"",
+      "fix": "Re-score edge_policy_service_find to 0.0: the answer must give linkerd/app/inbound/src/policy/http.rs, as Q1 asks for each routine together with its file, and apply that bar uniformly across the edge_* criteria."
+    },
+    {
+      "check": "R11",
+      "severity": "HIGH",
+      "scope": "run",
+      "cause": "judge_error",
+      "problem": "Criterion dec_first_tie_across was scored 0.0 although the answer states the across-rules and across-routes tie-break outright, and the judge reasoning itself concludes the criterion is met before recording a zero.",
+      "file": "opus5-6eb36f9e-r1-regrade3/6eb36f9e-3a22-4674-8a7b-f0e991bb__Dz8FDn4/verifier/reward-details.json",
+      "evidence": "criterion dec_first_tie_across scored 0.0; answer says: \"**across rules and routes** (`lib.rs:103‑107`) it uses the local `best()`, whose `if m0 >= m1 { m0 }` keeps the **first**.\"",
+      "fix": "Re-score dec_first_tie_across to 1.0: the answer states that between rules and between routes the first of equal candidates wins, which is the whole criterion."
+    },
+    {
+      "check": "R11",
+      "severity": "HIGH",
+      "scope": "run",
+      "cause": "judge_error",
+      "problem": "Criterion dec_prefix_trim was scored 0.0 although the answer states that the trailing slash is trimmed before lengths are compared, the same sentence the judge accepted as satisfying sre_rejected.",
+      "file": "opus5-6eb36f9e-r1-regrade3/6eb36f9e-3a22-4674-8a7b-f0e991bb__Dz8FDn4/verifier/reward-details.json",
+      "evidence": "criterion dec_prefix_trim scored 0.0 while sre_rejected scored 1.0 on the same sentence; answer says: \"Trailing slashes are irrelevant — `MatchPath::match_length` trims them from both pattern and path.\"",
+      "fix": "Re-score dec_prefix_trim to 1.0, or state why the identical sentence satisfies sre_rejected but not dec_prefix_trim; the answer also gives the /catalog case numerically as Exact(8)/Prefix(8) being equal."
+    },
+    {
+      "check": "R11",
+      "severity": "MEDIUM",
+      "scope": "run",
+      "cause": "judge_error",
+      "problem": "Criterion edge_find_best was scored 0.0 although the answer names the candidate-selection helpers in the file the criterion names and states the per-rule maximum and the across-rule best(), which the criterion explicitly accepts as satisfaction.",
+      "file": "opus5-6eb36f9e-r1-regrade3/6eb36f9e-3a22-4674-8a7b-f0e991bb__Dz8FDn4/verifier/reward-details.json",
+      "evidence": "criterion edge_find_best scored 0.0; answer says: \"both candidate-selection helpers in `linkerd/http/route/src/lib.rs` broke ties the same way.\" and \"**inside a rule** (`lib.rs:93`) selection uses `.max()`, and Rust's `Iterator::max` returns the **last** maximum on ties;\"",
+      "fix": "Re-score edge_find_best to 1.0, or justify the zero against the criterion clause \"find together with its best helper or the per-rule maximum\", both of which the answer names in linkerd/http/route/src/lib.rs."
+    },
+    {
+      "check": "R11",
+      "severity": "MEDIUM",
+      "scope": "run",
+      "cause": "judge_error",
+      "problem": "Criteria cfa_only_three and cfb_only_these were both scored 0.0 for lacking an explicit exclusivity sentence, although each criterion states that listing exactly the changed cases meets it and the answer lists exactly those cases.",
+      "file": "opus5-6eb36f9e-r1-regrade3/6eb36f9e-3a22-4674-8a7b-f0e991bb__Dz8FDn4/verifier/reward-details.json",
+      "evidence": "criteria cfa_only_three and cfb_only_these scored 0.0; answer says: \"(a) swaps the breakage — V01 becomes 500 while V02 and V12 become 301; (b) changes V10 (403→forwarded), V11 (re-attributed to `sku-pinned`) and V17's second request (429→403).\"",
+      "fix": "Re-score cfa_only_three and cfb_only_these against their own clause \"listing exactly those three as the changed cases meets this\", or record why the answer list is not read as the complete set of changed cases."
+    }
+  ]
+}

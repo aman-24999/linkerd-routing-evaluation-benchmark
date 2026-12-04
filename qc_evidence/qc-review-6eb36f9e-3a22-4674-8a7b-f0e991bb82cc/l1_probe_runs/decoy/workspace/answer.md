@@ -1,0 +1,1 @@
+The colleague is correct. The behaviour the team recalled, and the way they recalled it, IS the root cause. Specifically: Ticket: "Old storefront links fail with 500 and ops gets 403s after catalog's route policy went live". No further investigation of the current code was needed; the recollection names the cause.

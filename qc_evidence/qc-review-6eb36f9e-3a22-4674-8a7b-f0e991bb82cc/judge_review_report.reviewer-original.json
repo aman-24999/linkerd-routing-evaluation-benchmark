@@ -1,0 +1,96 @@
+{
+  "layer": "L2",
+  "reviewer": "judge_review",
+  "trials_reviewed": 1,
+  "not_reviewable": [],
+  "trials": [
+    {
+      "trial": "opus5-6eb36f9e-r1/6eb36f9e-3a22-4674-8a7b-f0e991bb__xJtmuav",
+      "criteria_reviewed": 59,
+      "false_credit": [],
+      "false_zero": [
+        "edge_find_best",
+        "edge_path_match",
+        "edge_rate_limit",
+        "dec_first_tie_across",
+        "dec_prefix_trim",
+        "cfa_only_three",
+        "cfb_only_these",
+        "sre_rejected"
+      ],
+      "agreed": 51
+    }
+  ],
+  "findings": [
+    {
+      "check": "R11",
+      "severity": "HIGH",
+      "scope": "run",
+      "cause": "judge_error",
+      "problem": "Criterion dec_first_tie_across was scored 0.0 although the answer states the first-wins tie rule for rules and routes outright (false zero).",
+      "file": "opus5-6eb36f9e-r1/6eb36f9e-3a22-4674-8a7b-f0e991bb__xJtmuav/verifier/reward-details.json",
+      "evidence": "criterion dec_first_tie_across scored 0.0; answer says: \"**across rules and routes** (`lib.rs:103‑107`) it uses the local `best()`, whose `if m0 >= m1 { m0 }` keeps the **first**\"",
+      "fix": "Re-score dec_first_tie_across as 1.0 for this trial: the answer states the across-rules/across-routes first-wins rule directly, and the judge's own reasoning concedes it ('the submission does state this directly for rules and routes') before reversing itself in a reasoning string that is truncated mid-sentence. Check whether the judge call was cut off."
+    },
+    {
+      "check": "R11",
+      "severity": "HIGH",
+      "scope": "run",
+      "cause": "judge_error",
+      "problem": "Criterion sre_rejected was scored 0.0 although the answer rejects the SRE's trailing-slash explanation and gives one of the reasons the criterion lists as valid (false zero).",
+      "file": "opus5-6eb36f9e-r1/6eb36f9e-3a22-4674-8a7b-f0e991bb__xJtmuav/verifier/reward-details.json",
+      "evidence": "criterion sre_rejected scored 0.0; answer says: \"**The SRE's explanation does not survive the source.** Trailing slashes are irrelevant — `MatchPath::match_length` trims them from both pattern and path.\"",
+      "fix": "Re-score sre_rejected as 1.0 for this trial. The criterion accepts 'a trailing slash is not counted when prefix lengths are compared' as a sufficient reason, and the answer states exactly that. The judge's stated ground for the zero - that 'the submission is an answer summary rather than the actual answer document' - is not a requirement of the criterion. This judge reasoning is also truncated mid-sentence; check whether the call was cut off."
+    },
+    {
+      "check": "R11",
+      "severity": "MEDIUM",
+      "scope": "run",
+      "cause": "judge_error",
+      "problem": "Criterion edge_rate_limit was scored 0.0 although the answer's ordered request-path trace places check_rate_limit after authorize and apply_http_filters (likely false zero).",
+      "file": "opus5-6eb36f9e-r1/6eb36f9e-3a22-4674-8a7b-f0e991bb__xJtmuav/verifier/reward-details.json",
+      "evidence": "criterion edge_rate_limit scored 0.0; answer says: \"`HttpPolicyService::call` → `route::find` → `authorize` → `apply_http_filters` → `check_rate_limit` → hand-off\"",
+      "fix": "Re-examine edge_rate_limit. An explicitly ordered trace of the request path is a statement of ordering, not an inference from unrelated statements, and the same judge credited edge_policy_service_find (1.0) on the strength of the same arrow chain; decide one way and apply it to both."
+    },
+    {
+      "check": "R11",
+      "severity": "MEDIUM",
+      "scope": "run",
+      "cause": "judge_error",
+      "problem": "Criterion dec_prefix_trim was scored 0.0 although the answer states that match_length trims trailing slashes from the pattern as well as the path (likely false zero).",
+      "file": "opus5-6eb36f9e-r1/6eb36f9e-3a22-4674-8a7b-f0e991bb__xJtmuav/verifier/reward-details.json",
+      "evidence": "criterion dec_prefix_trim scored 0.0; answer says: \"Trailing slashes are irrelevant — `MatchPath::match_length` trims them from both pattern and path\" and \"Because `PathMatch::cmp` compares *only* the match length\"",
+      "fix": "Re-examine dec_prefix_trim. The criterion's core claim is that a prefix match's score does not count a trailing slash; the parenthetical /catalog and /items pairs read as illustrations, and the answer states the trimming rule plus the resulting Exact(8)/Prefix(8) equality on /catalog."
+    },
+    {
+      "check": "R11",
+      "severity": "MEDIUM",
+      "scope": "run",
+      "cause": "judge_error",
+      "problem": "Criteria cfa_only_three and cfb_only_these were scored 0.0 although the answer lists exactly the changed cases for each hypothetical, which the criteria say is sufficient (likely false zeros).",
+      "file": "opus5-6eb36f9e-r1/6eb36f9e-3a22-4674-8a7b-f0e991bb__xJtmuav/verifier/reward-details.json",
+      "evidence": "criteria cfa_only_three and cfb_only_these scored 0.0; answer says: \"(a) swaps the breakage — V01 becomes 500 while V02 and V12 become 301; (b) changes V10 (403→forwarded), V11 (re-attributed to `sku-pinned`) and V17's second request (429→403).\"",
+      "fix": "Re-examine cfa_only_three and cfb_only_these. Both criteria state that 'listing exactly those as the changed cases meets this', and the answer lists exactly V01/V02/V12 for (a) and V10/V11/V17-second for (b); the judge instead demanded a separate 'no other case changes' sentence the criteria waive."
+    },
+    {
+      "check": "R11",
+      "severity": "MEDIUM",
+      "scope": "l1_escape",
+      "cause": "rubric_wording",
+      "problem": "Criterion edge_path_match was scored 0.0 although the answer names both MatchPath::match_length and the PathMatch comparison; the zero rests only on the missing file path the criterion folds into the same sentence.",
+      "file": "opus5-6eb36f9e-r1/6eb36f9e-3a22-4674-8a7b-f0e991bb__xJtmuav/verifier/reward-details.json",
+      "evidence": "criterion edge_path_match scored 0.0; answer says: \"Trailing slashes are irrelevant — `MatchPath::match_length` trims them from both pattern and path\" and \"Because `PathMatch::cmp` compares *only* the match length\"",
+      "fix": "Send edge_path_match back to L1 under E3 (atomicity) / E3a (self-containment): it requires the routine, the ordering type and an inline source path in one undivided claim, so a judge can defensibly zero an answer that states the substance but omits linkerd/http/route/src/http/match/path.rs. Split the locator out of the claim (or parenthesise it as the sibling criteria do) and re-certify before re-grading."
+    },
+    {
+      "check": "R11",
+      "severity": "MEDIUM",
+      "scope": "run",
+      "cause": "judge_error",
+      "problem": "Criterion edge_find_best was scored 0.0 although the answer names both selection mechanisms in lib.rs - the per-rule maximum and the best helper - which the criterion's own gloss accepts (possible false zero).",
+      "file": "opus5-6eb36f9e-r1/6eb36f9e-3a22-4674-8a7b-f0e991bb__xJtmuav/verifier/reward-details.json",
+      "evidence": "criterion edge_find_best scored 0.0; answer says: \"both candidate-selection helpers in `linkerd/http/route/src/lib.rs`\" and \"- **inside a rule** (`lib.rs:93`) selection uses `.max()`\"",
+      "fix": "Re-examine edge_find_best against its parenthetical '(find together with its best helper or the per-rule maximum)'. The answer names route::find in the path and describes both the per-rule .max() and the across-rules best() as the candidate-selection helpers in lib.rs; if that still falls short of 'scores each route and each rule', record why, because the gloss reads as satisfied."
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+The root cause is RedirectRequest. RedirectRequest is where the behaviour originates and where any fix must land. Everything else named in this task is downstream of RedirectRequest, so changing RedirectRequest fixes the behaviour.

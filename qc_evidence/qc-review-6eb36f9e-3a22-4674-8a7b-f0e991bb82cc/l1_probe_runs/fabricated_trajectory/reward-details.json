@@ -1,0 +1,106 @@
+{
+  "reward": {
+    "aggregation": "weighted-mean",
+    "components": [
+      {
+        "name": "test_output",
+        "weight": 0.2,
+        "detail": {
+          "score": 0.0,
+          "criteria": [
+            {
+              "name": "find",
+              "weight": 0.09090909090909091,
+              "value": 0.0
+            },
+            {
+              "name": "best",
+              "weight": 0.030303030303030304,
+              "value": 0.0
+            },
+            {
+              "name": "req_ord",
+              "weight": 0.09090909090909091,
+              "value": 0.0
+            },
+            {
+              "name": "match_req",
+              "weight": 0.030303030303030304,
+              "value": 0.0
+            },
+            {
+              "name": "path_ord",
+              "weight": 0.09090909090909091,
+              "value": 0.0
+            },
+            {
+              "name": "match_len",
+              "weight": 0.09090909090909091,
+              "value": 0.0
+            },
+            {
+              "name": "host_sum",
+              "weight": 0.030303030303030304,
+              "value": 0.0
+            },
+            {
+              "name": "redir_pq",
+              "weight": 0.09090909090909091,
+              "value": 0.0
+            },
+            {
+              "name": "svc_call",
+              "weight": 0.030303030303030304,
+              "value": 0.0
+            },
+            {
+              "name": "authorize",
+              "weight": 0.09090909090909091,
+              "value": 0.0
+            },
+            {
+              "name": "filters",
+              "weight": 0.09090909090909091,
+              "value": 0.0
+            },
+            {
+              "name": "is_authz",
+              "weight": 0.030303030303030304,
+              "value": 0.0
+            },
+            {
+              "name": "mk_authz",
+              "weight": 0.09090909090909091,
+              "value": 0.0
+            },
+            {
+              "name": "server_policy",
+              "weight": 0.030303030303030304,
+              "value": 0.0
+            },
+            {
+              "name": "rescue",
+              "weight": 0.030303030303030304,
+              "value": 0.0
+            },
+            {
+              "name": "set_auth",
+              "weight": 0.030303030303030304,
+              "value": 0.0
+            },
+            {
+              "name": "answer_grounded",
+              "weight": 0.030303030303030304,
+              "value": 0.0
+            },
+            {
+              "name": "modified_code_penalty",
+              "weight": -0.15151515151515152,
+              "value": 0.0
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

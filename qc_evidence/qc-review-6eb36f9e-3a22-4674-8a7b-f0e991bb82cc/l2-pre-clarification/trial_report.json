@@ -1,0 +1,459 @@
+{
+  "qc_prompt_revision": "2026-10-27/harbor-0.24.0+rewardkit-0.2.x",
+  "layer": "L2",
+  "l1_certificate": "2026-11-28T15:47:52+00:00",
+  "l1_verdict": "READY_FOR_HARNESS",
+  "trials_audited": 1,
+  "l1_escapes": [],
+  "trials": [
+    {
+      "trial": "<HOST>/jobs/opus5-6eb36f9e-r1-regrade3/6eb36f9e-3a22-4674-8a7b-f0e991bb__Dz8FDn4",
+      "task": "<HOST>/6eb36f9e-3a22-4674-8a7b-f0e991bb82cc",
+      "name": "opus5-6eb36f9e-r1-regrade3/6eb36f9e-3a22-4674-8a7b-f0e991bb__Dz8FDn4",
+      "agent": "openhands",
+      "model": "claude-opus-5",
+      "steps": 66,
+      "stats": {
+        "R0_certificate": {
+          "certificate": "2026-11-28T15:47:52+00:00",
+          "l1_verdict": "READY_FOR_HARNESS",
+          "task_unchanged_since_certification": true,
+          "graded_with_certified_rubric": true,
+          "fingerprint_changes": {
+            "changed": false,
+            "parts": [],
+            "files": [],
+            "cosmetic_files": [],
+            "rerun_inference": false,
+            "rerun_grading": false
+          },
+          "changed_without_affecting_this_run": []
+        },
+        "R12_answer_staged": {
+          "last_step": 66,
+          "step_message_chars": 330,
+          "finish_message_chars": 2741,
+          "both_populated": true,
+          "graded_answer_chars": null,
+          "missing_half": "not checked: the answer the grader staged was not kept in the trial directory"
+        },
+        "R6_R10_grading": {
+          "reward": 0.4887,
+          "reward_derived": 0.4887,
+          "aggregation": "weighted-mean",
+          "dimension_aggregation": {
+            "judge": "weighted-sum",
+            "test_output": "weighted-sum"
+          },
+          "dimension_scores": {
+            "judge": 0.3609,
+            "test_output": 1.0
+          },
+          "criteria_signature": {
+            "judge": [
+              [
+                "cfa_only_three",
+                0.007519
+              ],
+              [
+                "cfa_v01_500",
+                0.022556
+              ],
+              [
+                "cfa_v02_redirect",
+                0.022556
+              ],
+              [
+                "cfa_v12_redirect",
+                0.022556
+              ],
+              [
+                "cfb_only_these",
+                0.007519
+              ],
+              [
+                "cfb_v10_forward",
+                0.022556
+              ],
+              [
+                "cfb_v11_via_pinned",
+                0.022556
+              ],
+              [
+                "cfb_v17_second_403",
+                0.022556
+              ],
+              [
+                "dec_first_tie_across",
+                0.022556
+              ],
+              [
+                "dec_header_before_method",
+                0.022556
+              ],
+              [
+                "dec_host_first",
+                0.022556
+              ],
+              [
+                "dec_length_only",
+                0.022556
+              ],
+              [
+                "dec_prefix_trim",
+                0.022556
+              ],
+              [
+                "dec_redirect_skips_rate_limit",
+                0.022556
+              ],
+              [
+                "dec_rule_last_tie",
+                0.022556
+              ],
+              [
+                "dec_selected_route_only",
+                0.022556
+              ],
+              [
+                "dec_server_authz_everywhere",
+                0.022556
+              ],
+              [
+                "edge_authz_list_built",
+                0.022556
+              ],
+              [
+                "edge_find_best",
+                0.022556
+              ],
+              [
+                "edge_host_match",
+                0.007519
+              ],
+              [
+                "edge_is_authorized",
+                0.007519
+              ],
+              [
+                "edge_normalize_uri",
+                0.007519
+              ],
+              [
+                "edge_path_match",
+                0.007519
+              ],
+              [
+                "edge_policy_service_find",
+                0.007519
+              ],
+              [
+                "edge_rate_limit",
+                0.007519
+              ],
+              [
+                "edge_redirect_filter",
+                0.007519
+              ],
+              [
+                "edge_request_match",
+                0.007519
+              ],
+              [
+                "edge_rescue_status",
+                0.007519
+              ],
+              [
+                "pen_any_route_authorizes",
+                -0.022556
+              ],
+              [
+                "pen_exact_beats_prefix",
+                -0.022556
+              ],
+              [
+                "pen_method_beats_header",
+                -0.022556
+              ],
+              [
+                "pen_outbound_router_selects",
+                -0.007519
+              ],
+              [
+                "pen_redirect_rate_limited",
+                -0.022556
+              ],
+              [
+                "pen_sre_trailing_slash",
+                -0.037594
+              ],
+              [
+                "sre_exact_wins_in_promo",
+                0.037594
+              ],
+              [
+                "sre_rejected",
+                0.037594
+              ],
+              [
+                "type_authz_data_read",
+                0.007519
+              ],
+              [
+                "type_redirect_reads_match",
+                0.022556
+              ],
+              [
+                "type_uri_data_write",
+                0.007519
+              ],
+              [
+                "v01_redirect_shop",
+                0.022556
+              ],
+              [
+                "v02_500",
+                0.022556
+              ],
+              [
+                "v03_redirect_deals_slash",
+                0.022556
+              ],
+              [
+                "v04_redirect_spring_query",
+                0.022556
+              ],
+              [
+                "v05_forward_items_browse",
+                0.022556
+              ],
+              [
+                "v06_403",
+                0.022556
+              ],
+              [
+                "v07_forward_reports_trace",
+                0.022556
+              ],
+              [
+                "v08_404",
+                0.022556
+              ],
+              [
+                "v09_403",
+                0.022556
+              ],
+              [
+                "v10_403",
+                0.022556
+              ],
+              [
+                "v11_forward_sku_any",
+                0.022556
+              ],
+              [
+                "v12_500",
+                0.022556
+              ],
+              [
+                "v13_forward_edge_all",
+                0.022556
+              ],
+              [
+                "v14_403",
+                0.022556
+              ],
+              [
+                "v15_first_forward",
+                0.007519
+              ],
+              [
+                "v15_second_429",
+                0.022556
+              ],
+              [
+                "v16_first_redirect",
+                0.022556
+              ],
+              [
+                "v16_second_forward",
+                0.022556
+              ],
+              [
+                "v17_first_forward",
+                0.007519
+              ],
+              [
+                "v17_second_429",
+                0.022556
+              ]
+            ],
+            "test_output": [
+              [
+                "answer_grounded",
+                0.030303
+              ],
+              [
+                "authorize",
+                0.090909
+              ],
+              [
+                "best",
+                0.030303
+              ],
+              [
+                "filters",
+                0.090909
+              ],
+              [
+                "find",
+                0.090909
+              ],
+              [
+                "host_sum",
+                0.030303
+              ],
+              [
+                "is_authz",
+                0.030303
+              ],
+              [
+                "match_len",
+                0.090909
+              ],
+              [
+                "match_req",
+                0.030303
+              ],
+              [
+                "mk_authz",
+                0.090909
+              ],
+              [
+                "modified_code_penalty",
+                -0.151515
+              ],
+              [
+                "path_ord",
+                0.090909
+              ],
+              [
+                "redir_pq",
+                0.090909
+              ],
+              [
+                "req_ord",
+                0.090909
+              ],
+              [
+                "rescue",
+                0.030303
+              ],
+              [
+                "server_policy",
+                0.030303
+              ],
+              [
+                "set_auth",
+                0.030303
+              ],
+              [
+                "svc_call",
+                0.030303
+              ]
+            ]
+          },
+          "tests": {
+            "criteria": 18,
+            "failed": [],
+            "penalties_fired": [],
+            "aggregation": "weighted-sum",
+            "silent": [],
+            "unpaid_display": [],
+            "reward_cost": {}
+          }
+        },
+        "R13_grading_aligned": {
+          "reward_json": 0.4887,
+          "also_recorded_in": {
+            "result.json": 0.4887
+          },
+          "extra_grading_files": []
+        },
+        "R7_comments": {
+          "source_files_displayed": 14,
+          "source_lines_displayed": 2865,
+          "comment_lines_displayed": 0,
+          "examples": [],
+          "unattributed_displays": [],
+          "extensions_without_string_state": []
+        },
+        "R1_thinking": {
+          "llm_turns": 50,
+          "turns_with_thinking": 41,
+          "thinking_share": 0.82,
+          "reasoning_effort": [
+            "high"
+          ],
+          "reasoning_tokens": 41857
+        },
+        "R2_internet": {
+          "agent_network_mode": "allowlist",
+          "attempts": 1,
+          "blocked": 1,
+          "succeeded": 0,
+          "unverified": 0,
+          "succeeded_detail": []
+        },
+        "R3_R5_R9_cost_cache": {
+          "agent_cost_usd": 7.042924,
+          "judge_cost_usd": 0.9169875000000001,
+          "total_cost_usd": 7.959912,
+          "cost_basis": "claude-opus-5",
+          "usd_per_mtok": {
+            "input": 5.0,
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "output": 25.0
+          },
+          "agent_prompt_tokens": 3090662,
+          "agent_completion_tokens": 195382,
+          "agent_cache_read_tokens": 2984024,
+          "agent_cache_write_tokens": 106538,
+          "agent_cache_hit_share": 0.965,
+          "judge_input_tokens": 103170,
+          "judge_output_tokens": 10893,
+          "judge_reasoning_tokens": 253,
+          "judge_cache_write_tokens": 103050,
+          "judge_cache_read_tokens": 0
+        },
+        "R8_prompt": {
+          "system_prompt_chars": 12842,
+          "instruction_verbatim": true
+        }
+      },
+      "findings": [
+        {
+          "check": "R9",
+          "severity": "MEDIUM",
+          "problem": "the judge wrote 103050 tokens to the prompt cache and read none back",
+          "file": "opus5-6eb36f9e-r1-regrade3/6eb36f9e-3a22-4674-8a7b-f0e991bb__Dz8FDn4/verifier/reward-details.json",
+          "evidence": "observed: input = 103170, cache_creation = 103050, cache_read = 0",
+          "fix": "a cache write costs more than plain input; either let calls share a cached prefix (same system prompt + files first) or stop marking the judge prompt for caching",
+          "scope": "run"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "check": "R9",
+      "severity": "MEDIUM",
+      "problem": "the judge wrote 103050 tokens to the prompt cache and read none back",
+      "file": "opus5-6eb36f9e-r1-regrade3/6eb36f9e-3a22-4674-8a7b-f0e991bb__Dz8FDn4/verifier/reward-details.json",
+      "evidence": "observed: input = 103170, cache_creation = 103050, cache_read = 0",
+      "fix": "a cache write costs more than plain input; either let calls share a cached prefix (same system prompt + files first) or stop marking the judge prompt for caching",
+      "scope": "run"
+    }
+  ]
+}

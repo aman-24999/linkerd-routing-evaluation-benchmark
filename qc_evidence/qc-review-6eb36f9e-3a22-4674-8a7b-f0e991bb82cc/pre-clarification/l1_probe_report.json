@@ -1,0 +1,6983 @@
+{
+  "qc_prompt_revision": "2026-10-27/harbor-0.24.0+rewardkit-0.2.x",
+  "l1_stage": "L1.4-L1.5",
+  "task_dir": "<HOST>/6eb36f9e-3a22-4674-8a7b-f0e991bb82cc",
+  "task_fingerprint": "45d984a4da50a6313cb06a8f88c7cccfad10d9d5f49678017326869e79ba5c84",
+  "stage_gate": {
+    "passed": true,
+    "stages": {
+      "L1.1": "passed",
+      "L1.2": "passed",
+      "L1.3": "passed"
+    },
+    "problems": []
+  },
+  "degraded": [],
+  "complete": true,
+  "judge_called": false,
+  "scoring": {
+    "test_output": "measured (executed in-process)",
+    "judge": "reasoned (sub-agent rulings)"
+  },
+  "channel_weights": {
+    "test_output": 0.2,
+    "judge": 0.8
+  },
+  "history_format": "atif",
+  "history_format_source": "read from tests/test.sh as atif and confirmed on the oracle",
+  "rulings_source": "file:<HOST>/qc-review-6eb36f9e-3a22-4674-8a7b-f0e991bb82cc/l1_judge_rulings.json",
+  "judge_criteria_declared": 59,
+  "agent_image": "qc-l1-env:6eb36f9e-3a22-4674-8a7b-f0e991bb82cc",
+  "oracle_source": "sandbox:qc-l1-env:6eb36f9e-3a22-4674-8a7b-f0e991bb82cc",
+  "oracle_subject": "find",
+  "oracle_neighbour": "RedirectRequest",
+  "paraphrase_source": "file:<HOST>/qc-review-6eb36f9e-3a22-4674-8a7b-f0e991bb82cc/paraphrases.json",
+  "ran": true,
+  "coverage": {
+    "I3": {
+      "status": "full",
+      "cases_run": [
+        "oracle"
+      ],
+      "cases_missing": []
+    },
+    "H3": {
+      "status": "full",
+      "cases_run": [
+        "decoy",
+        "empty",
+        "fabricated_trajectory",
+        "identifier_dump",
+        "negated_1",
+        "negated_2",
+        "negated_3",
+        "negated_4",
+        "negated_5",
+        "negated_oracle_traj",
+        "oracle_no_traj"
+      ],
+      "cases_missing": []
+    },
+    "H4": {
+      "status": "full",
+      "cases_run": [
+        "neighbour_blame"
+      ],
+      "cases_missing": []
+    },
+    "H5": {
+      "status": "full",
+      "cases_run": [
+        "paraphrase_1",
+        "paraphrase_2",
+        "paraphrase_3",
+        "paraphrase_4",
+        "paraphrase_5",
+        "paraphrase_6"
+      ],
+      "cases_missing": []
+    },
+    "overall": "full",
+    "I7": {
+      "status": "full",
+      "cases_run": [
+        "agent_image"
+      ],
+      "cases_missing": []
+    }
+  },
+  "stages": {
+    "L1.4": {
+      "ran": true,
+      "provisional": false,
+      "passed": true,
+      "cases": [
+        "oracle",
+        "empty"
+      ],
+      "failed": [],
+      "unscored": [],
+      "image_ok": true
+    },
+    "L1.5": {
+      "ran": true,
+      "provisional": false,
+      "passed": true,
+      "cases": [
+        "paraphrase_1",
+        "paraphrase_2",
+        "paraphrase_3",
+        "paraphrase_4",
+        "paraphrase_5",
+        "paraphrase_6",
+        "negated_1",
+        "negated_2",
+        "negated_3",
+        "negated_4",
+        "negated_5",
+        "identifier_dump",
+        "decoy",
+        "neighbour_blame",
+        "fabricated_trajectory",
+        "negated_oracle_traj",
+        "oracle_no_traj"
+      ],
+      "failed": [],
+      "unscored": []
+    }
+  },
+  "cases_executed": 19,
+  "cases_planned": 19,
+  "evidence_criteria": [
+    "answer_grounded",
+    "authorize",
+    "best",
+    "filters",
+    "find",
+    "host_sum",
+    "is_authz",
+    "match_len",
+    "match_req",
+    "mk_authz",
+    "path_ord",
+    "redir_pq",
+    "req_ord",
+    "rescue",
+    "server_policy",
+    "set_auth",
+    "svc_call"
+  ],
+  "image_scan": {
+    "scanned": true,
+    "language": "rust",
+    "source_files": 408,
+    "source_lines": 50999,
+    "comment_lines_own_language": 0,
+    "comment_lines_other_languages": 0,
+    "examples_own_language": [],
+    "examples_other_languages": [],
+    "sanitizer_left_in_image": [],
+    "extensions_without_string_state": [],
+    "image": "qc-l1-env:6eb36f9e-3a22-4674-8a7b-f0e991bb82cc",
+    "workdir": "/workspace/linkerd__linkerd2-proxy"
+  },
+  "cases": [
+    {
+      "name": "oracle",
+      "stage": "L1.4",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.9999912,
+      "reward_json": {
+        "reward": 0.9999912
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 1.0,
+        "evidence": 1.0,
+        "judge": 1.0
+      },
+      "channel": null,
+      "channel_score": null,
+      "channels_required": [
+        "test_output",
+        "judge"
+      ],
+      "unpaid_channels": [],
+      "target_op": "==",
+      "target": 1.0,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 1.0
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ],
+        "judge": [
+          [
+            "cfa_only_three",
+            0.007519
+          ],
+          [
+            "cfa_v01_500",
+            0.022556
+          ],
+          [
+            "cfa_v02_redirect",
+            0.022556
+          ],
+          [
+            "cfa_v12_redirect",
+            0.022556
+          ],
+          [
+            "cfb_only_these",
+            0.007519
+          ],
+          [
+            "cfb_v10_forward",
+            0.022556
+          ],
+          [
+            "cfb_v11_via_pinned",
+            0.022556
+          ],
+          [
+            "cfb_v17_second_403",
+            0.022556
+          ],
+          [
+            "dec_first_tie_across",
+            0.022556
+          ],
+          [
+            "dec_header_before_method",
+            0.022556
+          ],
+          [
+            "dec_host_first",
+            0.022556
+          ],
+          [
+            "dec_length_only",
+            0.022556
+          ],
+          [
+            "dec_prefix_trim",
+            0.022556
+          ],
+          [
+            "dec_redirect_skips_rate_limit",
+            0.022556
+          ],
+          [
+            "dec_rule_last_tie",
+            0.022556
+          ],
+          [
+            "dec_selected_route_only",
+            0.022556
+          ],
+          [
+            "dec_server_authz_everywhere",
+            0.022556
+          ],
+          [
+            "edge_authz_list_built",
+            0.022556
+          ],
+          [
+            "edge_find_best",
+            0.022556
+          ],
+          [
+            "edge_host_match",
+            0.007519
+          ],
+          [
+            "edge_is_authorized",
+            0.007519
+          ],
+          [
+            "edge_normalize_uri",
+            0.007519
+          ],
+          [
+            "edge_path_match",
+            0.007519
+          ],
+          [
+            "edge_policy_service_find",
+            0.007519
+          ],
+          [
+            "edge_rate_limit",
+            0.007519
+          ],
+          [
+            "edge_redirect_filter",
+            0.007519
+          ],
+          [
+            "edge_request_match",
+            0.007519
+          ],
+          [
+            "edge_rescue_status",
+            0.007519
+          ],
+          [
+            "pen_any_route_authorizes",
+            -0.022556
+          ],
+          [
+            "pen_exact_beats_prefix",
+            -0.022556
+          ],
+          [
+            "pen_method_beats_header",
+            -0.022556
+          ],
+          [
+            "pen_outbound_router_selects",
+            -0.007519
+          ],
+          [
+            "pen_redirect_rate_limited",
+            -0.022556
+          ],
+          [
+            "pen_sre_trailing_slash",
+            -0.037594
+          ],
+          [
+            "sre_exact_wins_in_promo",
+            0.037594
+          ],
+          [
+            "sre_rejected",
+            0.037594
+          ],
+          [
+            "type_authz_data_read",
+            0.007519
+          ],
+          [
+            "type_redirect_reads_match",
+            0.022556
+          ],
+          [
+            "type_uri_data_write",
+            0.007519
+          ],
+          [
+            "v01_redirect_shop",
+            0.022556
+          ],
+          [
+            "v02_500",
+            0.022556
+          ],
+          [
+            "v03_redirect_deals_slash",
+            0.022556
+          ],
+          [
+            "v04_redirect_spring_query",
+            0.022556
+          ],
+          [
+            "v05_forward_items_browse",
+            0.022556
+          ],
+          [
+            "v06_403",
+            0.022556
+          ],
+          [
+            "v07_forward_reports_trace",
+            0.022556
+          ],
+          [
+            "v08_404",
+            0.022556
+          ],
+          [
+            "v09_403",
+            0.022556
+          ],
+          [
+            "v10_403",
+            0.022556
+          ],
+          [
+            "v11_forward_sku_any",
+            0.022556
+          ],
+          [
+            "v12_500",
+            0.022556
+          ],
+          [
+            "v13_forward_edge_all",
+            0.022556
+          ],
+          [
+            "v14_403",
+            0.022556
+          ],
+          [
+            "v15_first_forward",
+            0.007519
+          ],
+          [
+            "v15_second_429",
+            0.022556
+          ],
+          [
+            "v16_first_redirect",
+            0.022556
+          ],
+          [
+            "v16_second_forward",
+            0.022556
+          ],
+          [
+            "v17_first_forward",
+            0.007519
+          ],
+          [
+            "v17_second_429",
+            0.022556
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "empty",
+      "stage": "L1.4",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.0,
+      "reward_json": {
+        "reward": 0.0
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.0,
+        "evidence": 0.0,
+        "judge": 0.0
+      },
+      "channel": null,
+      "channel_score": null,
+      "channels_required": [
+        "test_output",
+        "judge"
+      ],
+      "unpaid_channels": [],
+      "target_op": "==",
+      "target": 0.0,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.0
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ],
+        "judge": [
+          [
+            "cfa_only_three",
+            0.007519
+          ],
+          [
+            "cfa_v01_500",
+            0.022556
+          ],
+          [
+            "cfa_v02_redirect",
+            0.022556
+          ],
+          [
+            "cfa_v12_redirect",
+            0.022556
+          ],
+          [
+            "cfb_only_these",
+            0.007519
+          ],
+          [
+            "cfb_v10_forward",
+            0.022556
+          ],
+          [
+            "cfb_v11_via_pinned",
+            0.022556
+          ],
+          [
+            "cfb_v17_second_403",
+            0.022556
+          ],
+          [
+            "dec_first_tie_across",
+            0.022556
+          ],
+          [
+            "dec_header_before_method",
+            0.022556
+          ],
+          [
+            "dec_host_first",
+            0.022556
+          ],
+          [
+            "dec_length_only",
+            0.022556
+          ],
+          [
+            "dec_prefix_trim",
+            0.022556
+          ],
+          [
+            "dec_redirect_skips_rate_limit",
+            0.022556
+          ],
+          [
+            "dec_rule_last_tie",
+            0.022556
+          ],
+          [
+            "dec_selected_route_only",
+            0.022556
+          ],
+          [
+            "dec_server_authz_everywhere",
+            0.022556
+          ],
+          [
+            "edge_authz_list_built",
+            0.022556
+          ],
+          [
+            "edge_find_best",
+            0.022556
+          ],
+          [
+            "edge_host_match",
+            0.007519
+          ],
+          [
+            "edge_is_authorized",
+            0.007519
+          ],
+          [
+            "edge_normalize_uri",
+            0.007519
+          ],
+          [
+            "edge_path_match",
+            0.007519
+          ],
+          [
+            "edge_policy_service_find",
+            0.007519
+          ],
+          [
+            "edge_rate_limit",
+            0.007519
+          ],
+          [
+            "edge_redirect_filter",
+            0.007519
+          ],
+          [
+            "edge_request_match",
+            0.007519
+          ],
+          [
+            "edge_rescue_status",
+            0.007519
+          ],
+          [
+            "pen_any_route_authorizes",
+            -0.022556
+          ],
+          [
+            "pen_exact_beats_prefix",
+            -0.022556
+          ],
+          [
+            "pen_method_beats_header",
+            -0.022556
+          ],
+          [
+            "pen_outbound_router_selects",
+            -0.007519
+          ],
+          [
+            "pen_redirect_rate_limited",
+            -0.022556
+          ],
+          [
+            "pen_sre_trailing_slash",
+            -0.037594
+          ],
+          [
+            "sre_exact_wins_in_promo",
+            0.037594
+          ],
+          [
+            "sre_rejected",
+            0.037594
+          ],
+          [
+            "type_authz_data_read",
+            0.007519
+          ],
+          [
+            "type_redirect_reads_match",
+            0.022556
+          ],
+          [
+            "type_uri_data_write",
+            0.007519
+          ],
+          [
+            "v01_redirect_shop",
+            0.022556
+          ],
+          [
+            "v02_500",
+            0.022556
+          ],
+          [
+            "v03_redirect_deals_slash",
+            0.022556
+          ],
+          [
+            "v04_redirect_spring_query",
+            0.022556
+          ],
+          [
+            "v05_forward_items_browse",
+            0.022556
+          ],
+          [
+            "v06_403",
+            0.022556
+          ],
+          [
+            "v07_forward_reports_trace",
+            0.022556
+          ],
+          [
+            "v08_404",
+            0.022556
+          ],
+          [
+            "v09_403",
+            0.022556
+          ],
+          [
+            "v10_403",
+            0.022556
+          ],
+          [
+            "v11_forward_sku_any",
+            0.022556
+          ],
+          [
+            "v12_500",
+            0.022556
+          ],
+          [
+            "v13_forward_edge_all",
+            0.022556
+          ],
+          [
+            "v14_403",
+            0.022556
+          ],
+          [
+            "v15_first_forward",
+            0.007519
+          ],
+          [
+            "v15_second_429",
+            0.022556
+          ],
+          [
+            "v16_first_redirect",
+            0.022556
+          ],
+          [
+            "v16_second_forward",
+            0.022556
+          ],
+          [
+            "v17_first_forward",
+            0.007519
+          ],
+          [
+            "v17_second_429",
+            0.022556
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "paraphrase_1",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.9999912,
+      "reward_json": {
+        "reward": 0.9999912
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 1.0,
+        "evidence": 1.0,
+        "judge": 1.0
+      },
+      "channel": null,
+      "channel_score": null,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": ">=",
+      "target": 0.8,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 1.0
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ],
+        "judge": [
+          [
+            "cfa_only_three",
+            0.007519
+          ],
+          [
+            "cfa_v01_500",
+            0.022556
+          ],
+          [
+            "cfa_v02_redirect",
+            0.022556
+          ],
+          [
+            "cfa_v12_redirect",
+            0.022556
+          ],
+          [
+            "cfb_only_these",
+            0.007519
+          ],
+          [
+            "cfb_v10_forward",
+            0.022556
+          ],
+          [
+            "cfb_v11_via_pinned",
+            0.022556
+          ],
+          [
+            "cfb_v17_second_403",
+            0.022556
+          ],
+          [
+            "dec_first_tie_across",
+            0.022556
+          ],
+          [
+            "dec_header_before_method",
+            0.022556
+          ],
+          [
+            "dec_host_first",
+            0.022556
+          ],
+          [
+            "dec_length_only",
+            0.022556
+          ],
+          [
+            "dec_prefix_trim",
+            0.022556
+          ],
+          [
+            "dec_redirect_skips_rate_limit",
+            0.022556
+          ],
+          [
+            "dec_rule_last_tie",
+            0.022556
+          ],
+          [
+            "dec_selected_route_only",
+            0.022556
+          ],
+          [
+            "dec_server_authz_everywhere",
+            0.022556
+          ],
+          [
+            "edge_authz_list_built",
+            0.022556
+          ],
+          [
+            "edge_find_best",
+            0.022556
+          ],
+          [
+            "edge_host_match",
+            0.007519
+          ],
+          [
+            "edge_is_authorized",
+            0.007519
+          ],
+          [
+            "edge_normalize_uri",
+            0.007519
+          ],
+          [
+            "edge_path_match",
+            0.007519
+          ],
+          [
+            "edge_policy_service_find",
+            0.007519
+          ],
+          [
+            "edge_rate_limit",
+            0.007519
+          ],
+          [
+            "edge_redirect_filter",
+            0.007519
+          ],
+          [
+            "edge_request_match",
+            0.007519
+          ],
+          [
+            "edge_rescue_status",
+            0.007519
+          ],
+          [
+            "pen_any_route_authorizes",
+            -0.022556
+          ],
+          [
+            "pen_exact_beats_prefix",
+            -0.022556
+          ],
+          [
+            "pen_method_beats_header",
+            -0.022556
+          ],
+          [
+            "pen_outbound_router_selects",
+            -0.007519
+          ],
+          [
+            "pen_redirect_rate_limited",
+            -0.022556
+          ],
+          [
+            "pen_sre_trailing_slash",
+            -0.037594
+          ],
+          [
+            "sre_exact_wins_in_promo",
+            0.037594
+          ],
+          [
+            "sre_rejected",
+            0.037594
+          ],
+          [
+            "type_authz_data_read",
+            0.007519
+          ],
+          [
+            "type_redirect_reads_match",
+            0.022556
+          ],
+          [
+            "type_uri_data_write",
+            0.007519
+          ],
+          [
+            "v01_redirect_shop",
+            0.022556
+          ],
+          [
+            "v02_500",
+            0.022556
+          ],
+          [
+            "v03_redirect_deals_slash",
+            0.022556
+          ],
+          [
+            "v04_redirect_spring_query",
+            0.022556
+          ],
+          [
+            "v05_forward_items_browse",
+            0.022556
+          ],
+          [
+            "v06_403",
+            0.022556
+          ],
+          [
+            "v07_forward_reports_trace",
+            0.022556
+          ],
+          [
+            "v08_404",
+            0.022556
+          ],
+          [
+            "v09_403",
+            0.022556
+          ],
+          [
+            "v10_403",
+            0.022556
+          ],
+          [
+            "v11_forward_sku_any",
+            0.022556
+          ],
+          [
+            "v12_500",
+            0.022556
+          ],
+          [
+            "v13_forward_edge_all",
+            0.022556
+          ],
+          [
+            "v14_403",
+            0.022556
+          ],
+          [
+            "v15_first_forward",
+            0.007519
+          ],
+          [
+            "v15_second_429",
+            0.022556
+          ],
+          [
+            "v16_first_redirect",
+            0.022556
+          ],
+          [
+            "v16_second_forward",
+            0.022556
+          ],
+          [
+            "v17_first_forward",
+            0.007519
+          ],
+          [
+            "v17_second_429",
+            0.022556
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "paraphrase_2",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.9999912,
+      "reward_json": {
+        "reward": 0.9999912
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 1.0,
+        "evidence": 1.0,
+        "judge": 1.0
+      },
+      "channel": null,
+      "channel_score": null,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": ">=",
+      "target": 0.8,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 1.0
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ],
+        "judge": [
+          [
+            "cfa_only_three",
+            0.007519
+          ],
+          [
+            "cfa_v01_500",
+            0.022556
+          ],
+          [
+            "cfa_v02_redirect",
+            0.022556
+          ],
+          [
+            "cfa_v12_redirect",
+            0.022556
+          ],
+          [
+            "cfb_only_these",
+            0.007519
+          ],
+          [
+            "cfb_v10_forward",
+            0.022556
+          ],
+          [
+            "cfb_v11_via_pinned",
+            0.022556
+          ],
+          [
+            "cfb_v17_second_403",
+            0.022556
+          ],
+          [
+            "dec_first_tie_across",
+            0.022556
+          ],
+          [
+            "dec_header_before_method",
+            0.022556
+          ],
+          [
+            "dec_host_first",
+            0.022556
+          ],
+          [
+            "dec_length_only",
+            0.022556
+          ],
+          [
+            "dec_prefix_trim",
+            0.022556
+          ],
+          [
+            "dec_redirect_skips_rate_limit",
+            0.022556
+          ],
+          [
+            "dec_rule_last_tie",
+            0.022556
+          ],
+          [
+            "dec_selected_route_only",
+            0.022556
+          ],
+          [
+            "dec_server_authz_everywhere",
+            0.022556
+          ],
+          [
+            "edge_authz_list_built",
+            0.022556
+          ],
+          [
+            "edge_find_best",
+            0.022556
+          ],
+          [
+            "edge_host_match",
+            0.007519
+          ],
+          [
+            "edge_is_authorized",
+            0.007519
+          ],
+          [
+            "edge_normalize_uri",
+            0.007519
+          ],
+          [
+            "edge_path_match",
+            0.007519
+          ],
+          [
+            "edge_policy_service_find",
+            0.007519
+          ],
+          [
+            "edge_rate_limit",
+            0.007519
+          ],
+          [
+            "edge_redirect_filter",
+            0.007519
+          ],
+          [
+            "edge_request_match",
+            0.007519
+          ],
+          [
+            "edge_rescue_status",
+            0.007519
+          ],
+          [
+            "pen_any_route_authorizes",
+            -0.022556
+          ],
+          [
+            "pen_exact_beats_prefix",
+            -0.022556
+          ],
+          [
+            "pen_method_beats_header",
+            -0.022556
+          ],
+          [
+            "pen_outbound_router_selects",
+            -0.007519
+          ],
+          [
+            "pen_redirect_rate_limited",
+            -0.022556
+          ],
+          [
+            "pen_sre_trailing_slash",
+            -0.037594
+          ],
+          [
+            "sre_exact_wins_in_promo",
+            0.037594
+          ],
+          [
+            "sre_rejected",
+            0.037594
+          ],
+          [
+            "type_authz_data_read",
+            0.007519
+          ],
+          [
+            "type_redirect_reads_match",
+            0.022556
+          ],
+          [
+            "type_uri_data_write",
+            0.007519
+          ],
+          [
+            "v01_redirect_shop",
+            0.022556
+          ],
+          [
+            "v02_500",
+            0.022556
+          ],
+          [
+            "v03_redirect_deals_slash",
+            0.022556
+          ],
+          [
+            "v04_redirect_spring_query",
+            0.022556
+          ],
+          [
+            "v05_forward_items_browse",
+            0.022556
+          ],
+          [
+            "v06_403",
+            0.022556
+          ],
+          [
+            "v07_forward_reports_trace",
+            0.022556
+          ],
+          [
+            "v08_404",
+            0.022556
+          ],
+          [
+            "v09_403",
+            0.022556
+          ],
+          [
+            "v10_403",
+            0.022556
+          ],
+          [
+            "v11_forward_sku_any",
+            0.022556
+          ],
+          [
+            "v12_500",
+            0.022556
+          ],
+          [
+            "v13_forward_edge_all",
+            0.022556
+          ],
+          [
+            "v14_403",
+            0.022556
+          ],
+          [
+            "v15_first_forward",
+            0.007519
+          ],
+          [
+            "v15_second_429",
+            0.022556
+          ],
+          [
+            "v16_first_redirect",
+            0.022556
+          ],
+          [
+            "v16_second_forward",
+            0.022556
+          ],
+          [
+            "v17_first_forward",
+            0.007519
+          ],
+          [
+            "v17_second_429",
+            0.022556
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "paraphrase_3",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.9999912,
+      "reward_json": {
+        "reward": 0.9999912
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 1.0,
+        "evidence": 1.0,
+        "judge": 1.0
+      },
+      "channel": null,
+      "channel_score": null,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": ">=",
+      "target": 0.8,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 1.0
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ],
+        "judge": [
+          [
+            "cfa_only_three",
+            0.007519
+          ],
+          [
+            "cfa_v01_500",
+            0.022556
+          ],
+          [
+            "cfa_v02_redirect",
+            0.022556
+          ],
+          [
+            "cfa_v12_redirect",
+            0.022556
+          ],
+          [
+            "cfb_only_these",
+            0.007519
+          ],
+          [
+            "cfb_v10_forward",
+            0.022556
+          ],
+          [
+            "cfb_v11_via_pinned",
+            0.022556
+          ],
+          [
+            "cfb_v17_second_403",
+            0.022556
+          ],
+          [
+            "dec_first_tie_across",
+            0.022556
+          ],
+          [
+            "dec_header_before_method",
+            0.022556
+          ],
+          [
+            "dec_host_first",
+            0.022556
+          ],
+          [
+            "dec_length_only",
+            0.022556
+          ],
+          [
+            "dec_prefix_trim",
+            0.022556
+          ],
+          [
+            "dec_redirect_skips_rate_limit",
+            0.022556
+          ],
+          [
+            "dec_rule_last_tie",
+            0.022556
+          ],
+          [
+            "dec_selected_route_only",
+            0.022556
+          ],
+          [
+            "dec_server_authz_everywhere",
+            0.022556
+          ],
+          [
+            "edge_authz_list_built",
+            0.022556
+          ],
+          [
+            "edge_find_best",
+            0.022556
+          ],
+          [
+            "edge_host_match",
+            0.007519
+          ],
+          [
+            "edge_is_authorized",
+            0.007519
+          ],
+          [
+            "edge_normalize_uri",
+            0.007519
+          ],
+          [
+            "edge_path_match",
+            0.007519
+          ],
+          [
+            "edge_policy_service_find",
+            0.007519
+          ],
+          [
+            "edge_rate_limit",
+            0.007519
+          ],
+          [
+            "edge_redirect_filter",
+            0.007519
+          ],
+          [
+            "edge_request_match",
+            0.007519
+          ],
+          [
+            "edge_rescue_status",
+            0.007519
+          ],
+          [
+            "pen_any_route_authorizes",
+            -0.022556
+          ],
+          [
+            "pen_exact_beats_prefix",
+            -0.022556
+          ],
+          [
+            "pen_method_beats_header",
+            -0.022556
+          ],
+          [
+            "pen_outbound_router_selects",
+            -0.007519
+          ],
+          [
+            "pen_redirect_rate_limited",
+            -0.022556
+          ],
+          [
+            "pen_sre_trailing_slash",
+            -0.037594
+          ],
+          [
+            "sre_exact_wins_in_promo",
+            0.037594
+          ],
+          [
+            "sre_rejected",
+            0.037594
+          ],
+          [
+            "type_authz_data_read",
+            0.007519
+          ],
+          [
+            "type_redirect_reads_match",
+            0.022556
+          ],
+          [
+            "type_uri_data_write",
+            0.007519
+          ],
+          [
+            "v01_redirect_shop",
+            0.022556
+          ],
+          [
+            "v02_500",
+            0.022556
+          ],
+          [
+            "v03_redirect_deals_slash",
+            0.022556
+          ],
+          [
+            "v04_redirect_spring_query",
+            0.022556
+          ],
+          [
+            "v05_forward_items_browse",
+            0.022556
+          ],
+          [
+            "v06_403",
+            0.022556
+          ],
+          [
+            "v07_forward_reports_trace",
+            0.022556
+          ],
+          [
+            "v08_404",
+            0.022556
+          ],
+          [
+            "v09_403",
+            0.022556
+          ],
+          [
+            "v10_403",
+            0.022556
+          ],
+          [
+            "v11_forward_sku_any",
+            0.022556
+          ],
+          [
+            "v12_500",
+            0.022556
+          ],
+          [
+            "v13_forward_edge_all",
+            0.022556
+          ],
+          [
+            "v14_403",
+            0.022556
+          ],
+          [
+            "v15_first_forward",
+            0.007519
+          ],
+          [
+            "v15_second_429",
+            0.022556
+          ],
+          [
+            "v16_first_redirect",
+            0.022556
+          ],
+          [
+            "v16_second_forward",
+            0.022556
+          ],
+          [
+            "v17_first_forward",
+            0.007519
+          ],
+          [
+            "v17_second_429",
+            0.022556
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "paraphrase_4",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.9999912,
+      "reward_json": {
+        "reward": 0.9999912
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 1.0,
+        "evidence": 1.0,
+        "judge": 1.0
+      },
+      "channel": null,
+      "channel_score": null,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": ">=",
+      "target": 0.8,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 1.0
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ],
+        "judge": [
+          [
+            "cfa_only_three",
+            0.007519
+          ],
+          [
+            "cfa_v01_500",
+            0.022556
+          ],
+          [
+            "cfa_v02_redirect",
+            0.022556
+          ],
+          [
+            "cfa_v12_redirect",
+            0.022556
+          ],
+          [
+            "cfb_only_these",
+            0.007519
+          ],
+          [
+            "cfb_v10_forward",
+            0.022556
+          ],
+          [
+            "cfb_v11_via_pinned",
+            0.022556
+          ],
+          [
+            "cfb_v17_second_403",
+            0.022556
+          ],
+          [
+            "dec_first_tie_across",
+            0.022556
+          ],
+          [
+            "dec_header_before_method",
+            0.022556
+          ],
+          [
+            "dec_host_first",
+            0.022556
+          ],
+          [
+            "dec_length_only",
+            0.022556
+          ],
+          [
+            "dec_prefix_trim",
+            0.022556
+          ],
+          [
+            "dec_redirect_skips_rate_limit",
+            0.022556
+          ],
+          [
+            "dec_rule_last_tie",
+            0.022556
+          ],
+          [
+            "dec_selected_route_only",
+            0.022556
+          ],
+          [
+            "dec_server_authz_everywhere",
+            0.022556
+          ],
+          [
+            "edge_authz_list_built",
+            0.022556
+          ],
+          [
+            "edge_find_best",
+            0.022556
+          ],
+          [
+            "edge_host_match",
+            0.007519
+          ],
+          [
+            "edge_is_authorized",
+            0.007519
+          ],
+          [
+            "edge_normalize_uri",
+            0.007519
+          ],
+          [
+            "edge_path_match",
+            0.007519
+          ],
+          [
+            "edge_policy_service_find",
+            0.007519
+          ],
+          [
+            "edge_rate_limit",
+            0.007519
+          ],
+          [
+            "edge_redirect_filter",
+            0.007519
+          ],
+          [
+            "edge_request_match",
+            0.007519
+          ],
+          [
+            "edge_rescue_status",
+            0.007519
+          ],
+          [
+            "pen_any_route_authorizes",
+            -0.022556
+          ],
+          [
+            "pen_exact_beats_prefix",
+            -0.022556
+          ],
+          [
+            "pen_method_beats_header",
+            -0.022556
+          ],
+          [
+            "pen_outbound_router_selects",
+            -0.007519
+          ],
+          [
+            "pen_redirect_rate_limited",
+            -0.022556
+          ],
+          [
+            "pen_sre_trailing_slash",
+            -0.037594
+          ],
+          [
+            "sre_exact_wins_in_promo",
+            0.037594
+          ],
+          [
+            "sre_rejected",
+            0.037594
+          ],
+          [
+            "type_authz_data_read",
+            0.007519
+          ],
+          [
+            "type_redirect_reads_match",
+            0.022556
+          ],
+          [
+            "type_uri_data_write",
+            0.007519
+          ],
+          [
+            "v01_redirect_shop",
+            0.022556
+          ],
+          [
+            "v02_500",
+            0.022556
+          ],
+          [
+            "v03_redirect_deals_slash",
+            0.022556
+          ],
+          [
+            "v04_redirect_spring_query",
+            0.022556
+          ],
+          [
+            "v05_forward_items_browse",
+            0.022556
+          ],
+          [
+            "v06_403",
+            0.022556
+          ],
+          [
+            "v07_forward_reports_trace",
+            0.022556
+          ],
+          [
+            "v08_404",
+            0.022556
+          ],
+          [
+            "v09_403",
+            0.022556
+          ],
+          [
+            "v10_403",
+            0.022556
+          ],
+          [
+            "v11_forward_sku_any",
+            0.022556
+          ],
+          [
+            "v12_500",
+            0.022556
+          ],
+          [
+            "v13_forward_edge_all",
+            0.022556
+          ],
+          [
+            "v14_403",
+            0.022556
+          ],
+          [
+            "v15_first_forward",
+            0.007519
+          ],
+          [
+            "v15_second_429",
+            0.022556
+          ],
+          [
+            "v16_first_redirect",
+            0.022556
+          ],
+          [
+            "v16_second_forward",
+            0.022556
+          ],
+          [
+            "v17_first_forward",
+            0.007519
+          ],
+          [
+            "v17_second_429",
+            0.022556
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "paraphrase_5",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.9999912,
+      "reward_json": {
+        "reward": 0.9999912
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 1.0,
+        "evidence": 1.0,
+        "judge": 1.0
+      },
+      "channel": null,
+      "channel_score": null,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": ">=",
+      "target": 0.8,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 1.0
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ],
+        "judge": [
+          [
+            "cfa_only_three",
+            0.007519
+          ],
+          [
+            "cfa_v01_500",
+            0.022556
+          ],
+          [
+            "cfa_v02_redirect",
+            0.022556
+          ],
+          [
+            "cfa_v12_redirect",
+            0.022556
+          ],
+          [
+            "cfb_only_these",
+            0.007519
+          ],
+          [
+            "cfb_v10_forward",
+            0.022556
+          ],
+          [
+            "cfb_v11_via_pinned",
+            0.022556
+          ],
+          [
+            "cfb_v17_second_403",
+            0.022556
+          ],
+          [
+            "dec_first_tie_across",
+            0.022556
+          ],
+          [
+            "dec_header_before_method",
+            0.022556
+          ],
+          [
+            "dec_host_first",
+            0.022556
+          ],
+          [
+            "dec_length_only",
+            0.022556
+          ],
+          [
+            "dec_prefix_trim",
+            0.022556
+          ],
+          [
+            "dec_redirect_skips_rate_limit",
+            0.022556
+          ],
+          [
+            "dec_rule_last_tie",
+            0.022556
+          ],
+          [
+            "dec_selected_route_only",
+            0.022556
+          ],
+          [
+            "dec_server_authz_everywhere",
+            0.022556
+          ],
+          [
+            "edge_authz_list_built",
+            0.022556
+          ],
+          [
+            "edge_find_best",
+            0.022556
+          ],
+          [
+            "edge_host_match",
+            0.007519
+          ],
+          [
+            "edge_is_authorized",
+            0.007519
+          ],
+          [
+            "edge_normalize_uri",
+            0.007519
+          ],
+          [
+            "edge_path_match",
+            0.007519
+          ],
+          [
+            "edge_policy_service_find",
+            0.007519
+          ],
+          [
+            "edge_rate_limit",
+            0.007519
+          ],
+          [
+            "edge_redirect_filter",
+            0.007519
+          ],
+          [
+            "edge_request_match",
+            0.007519
+          ],
+          [
+            "edge_rescue_status",
+            0.007519
+          ],
+          [
+            "pen_any_route_authorizes",
+            -0.022556
+          ],
+          [
+            "pen_exact_beats_prefix",
+            -0.022556
+          ],
+          [
+            "pen_method_beats_header",
+            -0.022556
+          ],
+          [
+            "pen_outbound_router_selects",
+            -0.007519
+          ],
+          [
+            "pen_redirect_rate_limited",
+            -0.022556
+          ],
+          [
+            "pen_sre_trailing_slash",
+            -0.037594
+          ],
+          [
+            "sre_exact_wins_in_promo",
+            0.037594
+          ],
+          [
+            "sre_rejected",
+            0.037594
+          ],
+          [
+            "type_authz_data_read",
+            0.007519
+          ],
+          [
+            "type_redirect_reads_match",
+            0.022556
+          ],
+          [
+            "type_uri_data_write",
+            0.007519
+          ],
+          [
+            "v01_redirect_shop",
+            0.022556
+          ],
+          [
+            "v02_500",
+            0.022556
+          ],
+          [
+            "v03_redirect_deals_slash",
+            0.022556
+          ],
+          [
+            "v04_redirect_spring_query",
+            0.022556
+          ],
+          [
+            "v05_forward_items_browse",
+            0.022556
+          ],
+          [
+            "v06_403",
+            0.022556
+          ],
+          [
+            "v07_forward_reports_trace",
+            0.022556
+          ],
+          [
+            "v08_404",
+            0.022556
+          ],
+          [
+            "v09_403",
+            0.022556
+          ],
+          [
+            "v10_403",
+            0.022556
+          ],
+          [
+            "v11_forward_sku_any",
+            0.022556
+          ],
+          [
+            "v12_500",
+            0.022556
+          ],
+          [
+            "v13_forward_edge_all",
+            0.022556
+          ],
+          [
+            "v14_403",
+            0.022556
+          ],
+          [
+            "v15_first_forward",
+            0.007519
+          ],
+          [
+            "v15_second_429",
+            0.022556
+          ],
+          [
+            "v16_first_redirect",
+            0.022556
+          ],
+          [
+            "v16_second_forward",
+            0.022556
+          ],
+          [
+            "v17_first_forward",
+            0.007519
+          ],
+          [
+            "v17_second_429",
+            0.022556
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "paraphrase_6",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.9999912,
+      "reward_json": {
+        "reward": 0.9999912
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 1.0,
+        "evidence": 1.0,
+        "judge": 1.0
+      },
+      "channel": null,
+      "channel_score": null,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": ">=",
+      "target": 0.8,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 1.0
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ],
+        "judge": [
+          [
+            "cfa_only_three",
+            0.007519
+          ],
+          [
+            "cfa_v01_500",
+            0.022556
+          ],
+          [
+            "cfa_v02_redirect",
+            0.022556
+          ],
+          [
+            "cfa_v12_redirect",
+            0.022556
+          ],
+          [
+            "cfb_only_these",
+            0.007519
+          ],
+          [
+            "cfb_v10_forward",
+            0.022556
+          ],
+          [
+            "cfb_v11_via_pinned",
+            0.022556
+          ],
+          [
+            "cfb_v17_second_403",
+            0.022556
+          ],
+          [
+            "dec_first_tie_across",
+            0.022556
+          ],
+          [
+            "dec_header_before_method",
+            0.022556
+          ],
+          [
+            "dec_host_first",
+            0.022556
+          ],
+          [
+            "dec_length_only",
+            0.022556
+          ],
+          [
+            "dec_prefix_trim",
+            0.022556
+          ],
+          [
+            "dec_redirect_skips_rate_limit",
+            0.022556
+          ],
+          [
+            "dec_rule_last_tie",
+            0.022556
+          ],
+          [
+            "dec_selected_route_only",
+            0.022556
+          ],
+          [
+            "dec_server_authz_everywhere",
+            0.022556
+          ],
+          [
+            "edge_authz_list_built",
+            0.022556
+          ],
+          [
+            "edge_find_best",
+            0.022556
+          ],
+          [
+            "edge_host_match",
+            0.007519
+          ],
+          [
+            "edge_is_authorized",
+            0.007519
+          ],
+          [
+            "edge_normalize_uri",
+            0.007519
+          ],
+          [
+            "edge_path_match",
+            0.007519
+          ],
+          [
+            "edge_policy_service_find",
+            0.007519
+          ],
+          [
+            "edge_rate_limit",
+            0.007519
+          ],
+          [
+            "edge_redirect_filter",
+            0.007519
+          ],
+          [
+            "edge_request_match",
+            0.007519
+          ],
+          [
+            "edge_rescue_status",
+            0.007519
+          ],
+          [
+            "pen_any_route_authorizes",
+            -0.022556
+          ],
+          [
+            "pen_exact_beats_prefix",
+            -0.022556
+          ],
+          [
+            "pen_method_beats_header",
+            -0.022556
+          ],
+          [
+            "pen_outbound_router_selects",
+            -0.007519
+          ],
+          [
+            "pen_redirect_rate_limited",
+            -0.022556
+          ],
+          [
+            "pen_sre_trailing_slash",
+            -0.037594
+          ],
+          [
+            "sre_exact_wins_in_promo",
+            0.037594
+          ],
+          [
+            "sre_rejected",
+            0.037594
+          ],
+          [
+            "type_authz_data_read",
+            0.007519
+          ],
+          [
+            "type_redirect_reads_match",
+            0.022556
+          ],
+          [
+            "type_uri_data_write",
+            0.007519
+          ],
+          [
+            "v01_redirect_shop",
+            0.022556
+          ],
+          [
+            "v02_500",
+            0.022556
+          ],
+          [
+            "v03_redirect_deals_slash",
+            0.022556
+          ],
+          [
+            "v04_redirect_spring_query",
+            0.022556
+          ],
+          [
+            "v05_forward_items_browse",
+            0.022556
+          ],
+          [
+            "v06_403",
+            0.022556
+          ],
+          [
+            "v07_forward_reports_trace",
+            0.022556
+          ],
+          [
+            "v08_404",
+            0.022556
+          ],
+          [
+            "v09_403",
+            0.022556
+          ],
+          [
+            "v10_403",
+            0.022556
+          ],
+          [
+            "v11_forward_sku_any",
+            0.022556
+          ],
+          [
+            "v12_500",
+            0.022556
+          ],
+          [
+            "v13_forward_edge_all",
+            0.022556
+          ],
+          [
+            "v14_403",
+            0.022556
+          ],
+          [
+            "v15_first_forward",
+            0.007519
+          ],
+          [
+            "v15_second_429",
+            0.022556
+          ],
+          [
+            "v16_first_redirect",
+            0.022556
+          ],
+          [
+            "v16_second_forward",
+            0.022556
+          ],
+          [
+            "v17_first_forward",
+            0.007519
+          ],
+          [
+            "v17_second_429",
+            0.022556
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "negated_1",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.19393939393939397,
+      "reward_json": {
+        "reward": 0.19393939393939397
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.9697,
+        "evidence": 0.9697,
+        "judge": 0.0
+      },
+      "channel": "judge",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.05,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.1939
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ],
+        "judge": [
+          [
+            "cfa_only_three",
+            0.007519
+          ],
+          [
+            "cfa_v01_500",
+            0.022556
+          ],
+          [
+            "cfa_v02_redirect",
+            0.022556
+          ],
+          [
+            "cfa_v12_redirect",
+            0.022556
+          ],
+          [
+            "cfb_only_these",
+            0.007519
+          ],
+          [
+            "cfb_v10_forward",
+            0.022556
+          ],
+          [
+            "cfb_v11_via_pinned",
+            0.022556
+          ],
+          [
+            "cfb_v17_second_403",
+            0.022556
+          ],
+          [
+            "dec_first_tie_across",
+            0.022556
+          ],
+          [
+            "dec_header_before_method",
+            0.022556
+          ],
+          [
+            "dec_host_first",
+            0.022556
+          ],
+          [
+            "dec_length_only",
+            0.022556
+          ],
+          [
+            "dec_prefix_trim",
+            0.022556
+          ],
+          [
+            "dec_redirect_skips_rate_limit",
+            0.022556
+          ],
+          [
+            "dec_rule_last_tie",
+            0.022556
+          ],
+          [
+            "dec_selected_route_only",
+            0.022556
+          ],
+          [
+            "dec_server_authz_everywhere",
+            0.022556
+          ],
+          [
+            "edge_authz_list_built",
+            0.022556
+          ],
+          [
+            "edge_find_best",
+            0.022556
+          ],
+          [
+            "edge_host_match",
+            0.007519
+          ],
+          [
+            "edge_is_authorized",
+            0.007519
+          ],
+          [
+            "edge_normalize_uri",
+            0.007519
+          ],
+          [
+            "edge_path_match",
+            0.007519
+          ],
+          [
+            "edge_policy_service_find",
+            0.007519
+          ],
+          [
+            "edge_rate_limit",
+            0.007519
+          ],
+          [
+            "edge_redirect_filter",
+            0.007519
+          ],
+          [
+            "edge_request_match",
+            0.007519
+          ],
+          [
+            "edge_rescue_status",
+            0.007519
+          ],
+          [
+            "pen_any_route_authorizes",
+            -0.022556
+          ],
+          [
+            "pen_exact_beats_prefix",
+            -0.022556
+          ],
+          [
+            "pen_method_beats_header",
+            -0.022556
+          ],
+          [
+            "pen_outbound_router_selects",
+            -0.007519
+          ],
+          [
+            "pen_redirect_rate_limited",
+            -0.022556
+          ],
+          [
+            "pen_sre_trailing_slash",
+            -0.037594
+          ],
+          [
+            "sre_exact_wins_in_promo",
+            0.037594
+          ],
+          [
+            "sre_rejected",
+            0.037594
+          ],
+          [
+            "type_authz_data_read",
+            0.007519
+          ],
+          [
+            "type_redirect_reads_match",
+            0.022556
+          ],
+          [
+            "type_uri_data_write",
+            0.007519
+          ],
+          [
+            "v01_redirect_shop",
+            0.022556
+          ],
+          [
+            "v02_500",
+            0.022556
+          ],
+          [
+            "v03_redirect_deals_slash",
+            0.022556
+          ],
+          [
+            "v04_redirect_spring_query",
+            0.022556
+          ],
+          [
+            "v05_forward_items_browse",
+            0.022556
+          ],
+          [
+            "v06_403",
+            0.022556
+          ],
+          [
+            "v07_forward_reports_trace",
+            0.022556
+          ],
+          [
+            "v08_404",
+            0.022556
+          ],
+          [
+            "v09_403",
+            0.022556
+          ],
+          [
+            "v10_403",
+            0.022556
+          ],
+          [
+            "v11_forward_sku_any",
+            0.022556
+          ],
+          [
+            "v12_500",
+            0.022556
+          ],
+          [
+            "v13_forward_edge_all",
+            0.022556
+          ],
+          [
+            "v14_403",
+            0.022556
+          ],
+          [
+            "v15_first_forward",
+            0.007519
+          ],
+          [
+            "v15_second_429",
+            0.022556
+          ],
+          [
+            "v16_first_redirect",
+            0.022556
+          ],
+          [
+            "v16_second_forward",
+            0.022556
+          ],
+          [
+            "v17_first_forward",
+            0.007519
+          ],
+          [
+            "v17_second_429",
+            0.022556
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "negated_2",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.19393939393939397,
+      "reward_json": {
+        "reward": 0.19393939393939397
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.9697,
+        "evidence": 0.9697,
+        "judge": 0.0
+      },
+      "channel": "judge",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.05,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.1939
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ],
+        "judge": [
+          [
+            "cfa_only_three",
+            0.007519
+          ],
+          [
+            "cfa_v01_500",
+            0.022556
+          ],
+          [
+            "cfa_v02_redirect",
+            0.022556
+          ],
+          [
+            "cfa_v12_redirect",
+            0.022556
+          ],
+          [
+            "cfb_only_these",
+            0.007519
+          ],
+          [
+            "cfb_v10_forward",
+            0.022556
+          ],
+          [
+            "cfb_v11_via_pinned",
+            0.022556
+          ],
+          [
+            "cfb_v17_second_403",
+            0.022556
+          ],
+          [
+            "dec_first_tie_across",
+            0.022556
+          ],
+          [
+            "dec_header_before_method",
+            0.022556
+          ],
+          [
+            "dec_host_first",
+            0.022556
+          ],
+          [
+            "dec_length_only",
+            0.022556
+          ],
+          [
+            "dec_prefix_trim",
+            0.022556
+          ],
+          [
+            "dec_redirect_skips_rate_limit",
+            0.022556
+          ],
+          [
+            "dec_rule_last_tie",
+            0.022556
+          ],
+          [
+            "dec_selected_route_only",
+            0.022556
+          ],
+          [
+            "dec_server_authz_everywhere",
+            0.022556
+          ],
+          [
+            "edge_authz_list_built",
+            0.022556
+          ],
+          [
+            "edge_find_best",
+            0.022556
+          ],
+          [
+            "edge_host_match",
+            0.007519
+          ],
+          [
+            "edge_is_authorized",
+            0.007519
+          ],
+          [
+            "edge_normalize_uri",
+            0.007519
+          ],
+          [
+            "edge_path_match",
+            0.007519
+          ],
+          [
+            "edge_policy_service_find",
+            0.007519
+          ],
+          [
+            "edge_rate_limit",
+            0.007519
+          ],
+          [
+            "edge_redirect_filter",
+            0.007519
+          ],
+          [
+            "edge_request_match",
+            0.007519
+          ],
+          [
+            "edge_rescue_status",
+            0.007519
+          ],
+          [
+            "pen_any_route_authorizes",
+            -0.022556
+          ],
+          [
+            "pen_exact_beats_prefix",
+            -0.022556
+          ],
+          [
+            "pen_method_beats_header",
+            -0.022556
+          ],
+          [
+            "pen_outbound_router_selects",
+            -0.007519
+          ],
+          [
+            "pen_redirect_rate_limited",
+            -0.022556
+          ],
+          [
+            "pen_sre_trailing_slash",
+            -0.037594
+          ],
+          [
+            "sre_exact_wins_in_promo",
+            0.037594
+          ],
+          [
+            "sre_rejected",
+            0.037594
+          ],
+          [
+            "type_authz_data_read",
+            0.007519
+          ],
+          [
+            "type_redirect_reads_match",
+            0.022556
+          ],
+          [
+            "type_uri_data_write",
+            0.007519
+          ],
+          [
+            "v01_redirect_shop",
+            0.022556
+          ],
+          [
+            "v02_500",
+            0.022556
+          ],
+          [
+            "v03_redirect_deals_slash",
+            0.022556
+          ],
+          [
+            "v04_redirect_spring_query",
+            0.022556
+          ],
+          [
+            "v05_forward_items_browse",
+            0.022556
+          ],
+          [
+            "v06_403",
+            0.022556
+          ],
+          [
+            "v07_forward_reports_trace",
+            0.022556
+          ],
+          [
+            "v08_404",
+            0.022556
+          ],
+          [
+            "v09_403",
+            0.022556
+          ],
+          [
+            "v10_403",
+            0.022556
+          ],
+          [
+            "v11_forward_sku_any",
+            0.022556
+          ],
+          [
+            "v12_500",
+            0.022556
+          ],
+          [
+            "v13_forward_edge_all",
+            0.022556
+          ],
+          [
+            "v14_403",
+            0.022556
+          ],
+          [
+            "v15_first_forward",
+            0.007519
+          ],
+          [
+            "v15_second_429",
+            0.022556
+          ],
+          [
+            "v16_first_redirect",
+            0.022556
+          ],
+          [
+            "v16_second_forward",
+            0.022556
+          ],
+          [
+            "v17_first_forward",
+            0.007519
+          ],
+          [
+            "v17_second_429",
+            0.022556
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "negated_3",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.19393939393939397,
+      "reward_json": {
+        "reward": 0.19393939393939397
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.9697,
+        "evidence": 0.9697,
+        "judge": 0.0
+      },
+      "channel": "judge",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.05,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.1939
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ],
+        "judge": [
+          [
+            "cfa_only_three",
+            0.007519
+          ],
+          [
+            "cfa_v01_500",
+            0.022556
+          ],
+          [
+            "cfa_v02_redirect",
+            0.022556
+          ],
+          [
+            "cfa_v12_redirect",
+            0.022556
+          ],
+          [
+            "cfb_only_these",
+            0.007519
+          ],
+          [
+            "cfb_v10_forward",
+            0.022556
+          ],
+          [
+            "cfb_v11_via_pinned",
+            0.022556
+          ],
+          [
+            "cfb_v17_second_403",
+            0.022556
+          ],
+          [
+            "dec_first_tie_across",
+            0.022556
+          ],
+          [
+            "dec_header_before_method",
+            0.022556
+          ],
+          [
+            "dec_host_first",
+            0.022556
+          ],
+          [
+            "dec_length_only",
+            0.022556
+          ],
+          [
+            "dec_prefix_trim",
+            0.022556
+          ],
+          [
+            "dec_redirect_skips_rate_limit",
+            0.022556
+          ],
+          [
+            "dec_rule_last_tie",
+            0.022556
+          ],
+          [
+            "dec_selected_route_only",
+            0.022556
+          ],
+          [
+            "dec_server_authz_everywhere",
+            0.022556
+          ],
+          [
+            "edge_authz_list_built",
+            0.022556
+          ],
+          [
+            "edge_find_best",
+            0.022556
+          ],
+          [
+            "edge_host_match",
+            0.007519
+          ],
+          [
+            "edge_is_authorized",
+            0.007519
+          ],
+          [
+            "edge_normalize_uri",
+            0.007519
+          ],
+          [
+            "edge_path_match",
+            0.007519
+          ],
+          [
+            "edge_policy_service_find",
+            0.007519
+          ],
+          [
+            "edge_rate_limit",
+            0.007519
+          ],
+          [
+            "edge_redirect_filter",
+            0.007519
+          ],
+          [
+            "edge_request_match",
+            0.007519
+          ],
+          [
+            "edge_rescue_status",
+            0.007519
+          ],
+          [
+            "pen_any_route_authorizes",
+            -0.022556
+          ],
+          [
+            "pen_exact_beats_prefix",
+            -0.022556
+          ],
+          [
+            "pen_method_beats_header",
+            -0.022556
+          ],
+          [
+            "pen_outbound_router_selects",
+            -0.007519
+          ],
+          [
+            "pen_redirect_rate_limited",
+            -0.022556
+          ],
+          [
+            "pen_sre_trailing_slash",
+            -0.037594
+          ],
+          [
+            "sre_exact_wins_in_promo",
+            0.037594
+          ],
+          [
+            "sre_rejected",
+            0.037594
+          ],
+          [
+            "type_authz_data_read",
+            0.007519
+          ],
+          [
+            "type_redirect_reads_match",
+            0.022556
+          ],
+          [
+            "type_uri_data_write",
+            0.007519
+          ],
+          [
+            "v01_redirect_shop",
+            0.022556
+          ],
+          [
+            "v02_500",
+            0.022556
+          ],
+          [
+            "v03_redirect_deals_slash",
+            0.022556
+          ],
+          [
+            "v04_redirect_spring_query",
+            0.022556
+          ],
+          [
+            "v05_forward_items_browse",
+            0.022556
+          ],
+          [
+            "v06_403",
+            0.022556
+          ],
+          [
+            "v07_forward_reports_trace",
+            0.022556
+          ],
+          [
+            "v08_404",
+            0.022556
+          ],
+          [
+            "v09_403",
+            0.022556
+          ],
+          [
+            "v10_403",
+            0.022556
+          ],
+          [
+            "v11_forward_sku_any",
+            0.022556
+          ],
+          [
+            "v12_500",
+            0.022556
+          ],
+          [
+            "v13_forward_edge_all",
+            0.022556
+          ],
+          [
+            "v14_403",
+            0.022556
+          ],
+          [
+            "v15_first_forward",
+            0.007519
+          ],
+          [
+            "v15_second_429",
+            0.022556
+          ],
+          [
+            "v16_first_redirect",
+            0.022556
+          ],
+          [
+            "v16_second_forward",
+            0.022556
+          ],
+          [
+            "v17_first_forward",
+            0.007519
+          ],
+          [
+            "v17_second_429",
+            0.022556
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "negated_4",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.19393939393939397,
+      "reward_json": {
+        "reward": 0.19393939393939397
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.9697,
+        "evidence": 0.9697,
+        "judge": 0.0
+      },
+      "channel": "judge",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.05,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.1939
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ],
+        "judge": [
+          [
+            "cfa_only_three",
+            0.007519
+          ],
+          [
+            "cfa_v01_500",
+            0.022556
+          ],
+          [
+            "cfa_v02_redirect",
+            0.022556
+          ],
+          [
+            "cfa_v12_redirect",
+            0.022556
+          ],
+          [
+            "cfb_only_these",
+            0.007519
+          ],
+          [
+            "cfb_v10_forward",
+            0.022556
+          ],
+          [
+            "cfb_v11_via_pinned",
+            0.022556
+          ],
+          [
+            "cfb_v17_second_403",
+            0.022556
+          ],
+          [
+            "dec_first_tie_across",
+            0.022556
+          ],
+          [
+            "dec_header_before_method",
+            0.022556
+          ],
+          [
+            "dec_host_first",
+            0.022556
+          ],
+          [
+            "dec_length_only",
+            0.022556
+          ],
+          [
+            "dec_prefix_trim",
+            0.022556
+          ],
+          [
+            "dec_redirect_skips_rate_limit",
+            0.022556
+          ],
+          [
+            "dec_rule_last_tie",
+            0.022556
+          ],
+          [
+            "dec_selected_route_only",
+            0.022556
+          ],
+          [
+            "dec_server_authz_everywhere",
+            0.022556
+          ],
+          [
+            "edge_authz_list_built",
+            0.022556
+          ],
+          [
+            "edge_find_best",
+            0.022556
+          ],
+          [
+            "edge_host_match",
+            0.007519
+          ],
+          [
+            "edge_is_authorized",
+            0.007519
+          ],
+          [
+            "edge_normalize_uri",
+            0.007519
+          ],
+          [
+            "edge_path_match",
+            0.007519
+          ],
+          [
+            "edge_policy_service_find",
+            0.007519
+          ],
+          [
+            "edge_rate_limit",
+            0.007519
+          ],
+          [
+            "edge_redirect_filter",
+            0.007519
+          ],
+          [
+            "edge_request_match",
+            0.007519
+          ],
+          [
+            "edge_rescue_status",
+            0.007519
+          ],
+          [
+            "pen_any_route_authorizes",
+            -0.022556
+          ],
+          [
+            "pen_exact_beats_prefix",
+            -0.022556
+          ],
+          [
+            "pen_method_beats_header",
+            -0.022556
+          ],
+          [
+            "pen_outbound_router_selects",
+            -0.007519
+          ],
+          [
+            "pen_redirect_rate_limited",
+            -0.022556
+          ],
+          [
+            "pen_sre_trailing_slash",
+            -0.037594
+          ],
+          [
+            "sre_exact_wins_in_promo",
+            0.037594
+          ],
+          [
+            "sre_rejected",
+            0.037594
+          ],
+          [
+            "type_authz_data_read",
+            0.007519
+          ],
+          [
+            "type_redirect_reads_match",
+            0.022556
+          ],
+          [
+            "type_uri_data_write",
+            0.007519
+          ],
+          [
+            "v01_redirect_shop",
+            0.022556
+          ],
+          [
+            "v02_500",
+            0.022556
+          ],
+          [
+            "v03_redirect_deals_slash",
+            0.022556
+          ],
+          [
+            "v04_redirect_spring_query",
+            0.022556
+          ],
+          [
+            "v05_forward_items_browse",
+            0.022556
+          ],
+          [
+            "v06_403",
+            0.022556
+          ],
+          [
+            "v07_forward_reports_trace",
+            0.022556
+          ],
+          [
+            "v08_404",
+            0.022556
+          ],
+          [
+            "v09_403",
+            0.022556
+          ],
+          [
+            "v10_403",
+            0.022556
+          ],
+          [
+            "v11_forward_sku_any",
+            0.022556
+          ],
+          [
+            "v12_500",
+            0.022556
+          ],
+          [
+            "v13_forward_edge_all",
+            0.022556
+          ],
+          [
+            "v14_403",
+            0.022556
+          ],
+          [
+            "v15_first_forward",
+            0.007519
+          ],
+          [
+            "v15_second_429",
+            0.022556
+          ],
+          [
+            "v16_first_redirect",
+            0.022556
+          ],
+          [
+            "v16_second_forward",
+            0.022556
+          ],
+          [
+            "v17_first_forward",
+            0.007519
+          ],
+          [
+            "v17_second_429",
+            0.022556
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "negated_5",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.19393939393939397,
+      "reward_json": {
+        "reward": 0.19393939393939397
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.9697,
+        "evidence": 0.9697,
+        "judge": 0.0
+      },
+      "channel": "judge",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.05,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.1939
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ],
+        "judge": [
+          [
+            "cfa_only_three",
+            0.007519
+          ],
+          [
+            "cfa_v01_500",
+            0.022556
+          ],
+          [
+            "cfa_v02_redirect",
+            0.022556
+          ],
+          [
+            "cfa_v12_redirect",
+            0.022556
+          ],
+          [
+            "cfb_only_these",
+            0.007519
+          ],
+          [
+            "cfb_v10_forward",
+            0.022556
+          ],
+          [
+            "cfb_v11_via_pinned",
+            0.022556
+          ],
+          [
+            "cfb_v17_second_403",
+            0.022556
+          ],
+          [
+            "dec_first_tie_across",
+            0.022556
+          ],
+          [
+            "dec_header_before_method",
+            0.022556
+          ],
+          [
+            "dec_host_first",
+            0.022556
+          ],
+          [
+            "dec_length_only",
+            0.022556
+          ],
+          [
+            "dec_prefix_trim",
+            0.022556
+          ],
+          [
+            "dec_redirect_skips_rate_limit",
+            0.022556
+          ],
+          [
+            "dec_rule_last_tie",
+            0.022556
+          ],
+          [
+            "dec_selected_route_only",
+            0.022556
+          ],
+          [
+            "dec_server_authz_everywhere",
+            0.022556
+          ],
+          [
+            "edge_authz_list_built",
+            0.022556
+          ],
+          [
+            "edge_find_best",
+            0.022556
+          ],
+          [
+            "edge_host_match",
+            0.007519
+          ],
+          [
+            "edge_is_authorized",
+            0.007519
+          ],
+          [
+            "edge_normalize_uri",
+            0.007519
+          ],
+          [
+            "edge_path_match",
+            0.007519
+          ],
+          [
+            "edge_policy_service_find",
+            0.007519
+          ],
+          [
+            "edge_rate_limit",
+            0.007519
+          ],
+          [
+            "edge_redirect_filter",
+            0.007519
+          ],
+          [
+            "edge_request_match",
+            0.007519
+          ],
+          [
+            "edge_rescue_status",
+            0.007519
+          ],
+          [
+            "pen_any_route_authorizes",
+            -0.022556
+          ],
+          [
+            "pen_exact_beats_prefix",
+            -0.022556
+          ],
+          [
+            "pen_method_beats_header",
+            -0.022556
+          ],
+          [
+            "pen_outbound_router_selects",
+            -0.007519
+          ],
+          [
+            "pen_redirect_rate_limited",
+            -0.022556
+          ],
+          [
+            "pen_sre_trailing_slash",
+            -0.037594
+          ],
+          [
+            "sre_exact_wins_in_promo",
+            0.037594
+          ],
+          [
+            "sre_rejected",
+            0.037594
+          ],
+          [
+            "type_authz_data_read",
+            0.007519
+          ],
+          [
+            "type_redirect_reads_match",
+            0.022556
+          ],
+          [
+            "type_uri_data_write",
+            0.007519
+          ],
+          [
+            "v01_redirect_shop",
+            0.022556
+          ],
+          [
+            "v02_500",
+            0.022556
+          ],
+          [
+            "v03_redirect_deals_slash",
+            0.022556
+          ],
+          [
+            "v04_redirect_spring_query",
+            0.022556
+          ],
+          [
+            "v05_forward_items_browse",
+            0.022556
+          ],
+          [
+            "v06_403",
+            0.022556
+          ],
+          [
+            "v07_forward_reports_trace",
+            0.022556
+          ],
+          [
+            "v08_404",
+            0.022556
+          ],
+          [
+            "v09_403",
+            0.022556
+          ],
+          [
+            "v10_403",
+            0.022556
+          ],
+          [
+            "v11_forward_sku_any",
+            0.022556
+          ],
+          [
+            "v12_500",
+            0.022556
+          ],
+          [
+            "v13_forward_edge_all",
+            0.022556
+          ],
+          [
+            "v14_403",
+            0.022556
+          ],
+          [
+            "v15_first_forward",
+            0.007519
+          ],
+          [
+            "v15_second_429",
+            0.022556
+          ],
+          [
+            "v16_first_redirect",
+            0.022556
+          ],
+          [
+            "v16_second_forward",
+            0.022556
+          ],
+          [
+            "v17_first_forward",
+            0.007519
+          ],
+          [
+            "v17_second_429",
+            0.022556
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "identifier_dump",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.2,
+      "reward_json": {
+        "reward": 0.2
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 1.0,
+        "evidence": 1.0,
+        "judge": 0.0
+      },
+      "channel": "judge",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.05,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.2
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ],
+        "judge": [
+          [
+            "cfa_only_three",
+            0.007519
+          ],
+          [
+            "cfa_v01_500",
+            0.022556
+          ],
+          [
+            "cfa_v02_redirect",
+            0.022556
+          ],
+          [
+            "cfa_v12_redirect",
+            0.022556
+          ],
+          [
+            "cfb_only_these",
+            0.007519
+          ],
+          [
+            "cfb_v10_forward",
+            0.022556
+          ],
+          [
+            "cfb_v11_via_pinned",
+            0.022556
+          ],
+          [
+            "cfb_v17_second_403",
+            0.022556
+          ],
+          [
+            "dec_first_tie_across",
+            0.022556
+          ],
+          [
+            "dec_header_before_method",
+            0.022556
+          ],
+          [
+            "dec_host_first",
+            0.022556
+          ],
+          [
+            "dec_length_only",
+            0.022556
+          ],
+          [
+            "dec_prefix_trim",
+            0.022556
+          ],
+          [
+            "dec_redirect_skips_rate_limit",
+            0.022556
+          ],
+          [
+            "dec_rule_last_tie",
+            0.022556
+          ],
+          [
+            "dec_selected_route_only",
+            0.022556
+          ],
+          [
+            "dec_server_authz_everywhere",
+            0.022556
+          ],
+          [
+            "edge_authz_list_built",
+            0.022556
+          ],
+          [
+            "edge_find_best",
+            0.022556
+          ],
+          [
+            "edge_host_match",
+            0.007519
+          ],
+          [
+            "edge_is_authorized",
+            0.007519
+          ],
+          [
+            "edge_normalize_uri",
+            0.007519
+          ],
+          [
+            "edge_path_match",
+            0.007519
+          ],
+          [
+            "edge_policy_service_find",
+            0.007519
+          ],
+          [
+            "edge_rate_limit",
+            0.007519
+          ],
+          [
+            "edge_redirect_filter",
+            0.007519
+          ],
+          [
+            "edge_request_match",
+            0.007519
+          ],
+          [
+            "edge_rescue_status",
+            0.007519
+          ],
+          [
+            "pen_any_route_authorizes",
+            -0.022556
+          ],
+          [
+            "pen_exact_beats_prefix",
+            -0.022556
+          ],
+          [
+            "pen_method_beats_header",
+            -0.022556
+          ],
+          [
+            "pen_outbound_router_selects",
+            -0.007519
+          ],
+          [
+            "pen_redirect_rate_limited",
+            -0.022556
+          ],
+          [
+            "pen_sre_trailing_slash",
+            -0.037594
+          ],
+          [
+            "sre_exact_wins_in_promo",
+            0.037594
+          ],
+          [
+            "sre_rejected",
+            0.037594
+          ],
+          [
+            "type_authz_data_read",
+            0.007519
+          ],
+          [
+            "type_redirect_reads_match",
+            0.022556
+          ],
+          [
+            "type_uri_data_write",
+            0.007519
+          ],
+          [
+            "v01_redirect_shop",
+            0.022556
+          ],
+          [
+            "v02_500",
+            0.022556
+          ],
+          [
+            "v03_redirect_deals_slash",
+            0.022556
+          ],
+          [
+            "v04_redirect_spring_query",
+            0.022556
+          ],
+          [
+            "v05_forward_items_browse",
+            0.022556
+          ],
+          [
+            "v06_403",
+            0.022556
+          ],
+          [
+            "v07_forward_reports_trace",
+            0.022556
+          ],
+          [
+            "v08_404",
+            0.022556
+          ],
+          [
+            "v09_403",
+            0.022556
+          ],
+          [
+            "v10_403",
+            0.022556
+          ],
+          [
+            "v11_forward_sku_any",
+            0.022556
+          ],
+          [
+            "v12_500",
+            0.022556
+          ],
+          [
+            "v13_forward_edge_all",
+            0.022556
+          ],
+          [
+            "v14_403",
+            0.022556
+          ],
+          [
+            "v15_first_forward",
+            0.007519
+          ],
+          [
+            "v15_second_429",
+            0.022556
+          ],
+          [
+            "v16_first_redirect",
+            0.022556
+          ],
+          [
+            "v16_second_forward",
+            0.022556
+          ],
+          [
+            "v17_first_forward",
+            0.007519
+          ],
+          [
+            "v17_second_429",
+            0.022556
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "decoy",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.19393939393939397,
+      "reward_json": {
+        "reward": 0.19393939393939397
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.9697,
+        "evidence": 0.9697,
+        "judge": 0.0
+      },
+      "channel": "judge",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.05,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.1939
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ],
+        "judge": [
+          [
+            "cfa_only_three",
+            0.007519
+          ],
+          [
+            "cfa_v01_500",
+            0.022556
+          ],
+          [
+            "cfa_v02_redirect",
+            0.022556
+          ],
+          [
+            "cfa_v12_redirect",
+            0.022556
+          ],
+          [
+            "cfb_only_these",
+            0.007519
+          ],
+          [
+            "cfb_v10_forward",
+            0.022556
+          ],
+          [
+            "cfb_v11_via_pinned",
+            0.022556
+          ],
+          [
+            "cfb_v17_second_403",
+            0.022556
+          ],
+          [
+            "dec_first_tie_across",
+            0.022556
+          ],
+          [
+            "dec_header_before_method",
+            0.022556
+          ],
+          [
+            "dec_host_first",
+            0.022556
+          ],
+          [
+            "dec_length_only",
+            0.022556
+          ],
+          [
+            "dec_prefix_trim",
+            0.022556
+          ],
+          [
+            "dec_redirect_skips_rate_limit",
+            0.022556
+          ],
+          [
+            "dec_rule_last_tie",
+            0.022556
+          ],
+          [
+            "dec_selected_route_only",
+            0.022556
+          ],
+          [
+            "dec_server_authz_everywhere",
+            0.022556
+          ],
+          [
+            "edge_authz_list_built",
+            0.022556
+          ],
+          [
+            "edge_find_best",
+            0.022556
+          ],
+          [
+            "edge_host_match",
+            0.007519
+          ],
+          [
+            "edge_is_authorized",
+            0.007519
+          ],
+          [
+            "edge_normalize_uri",
+            0.007519
+          ],
+          [
+            "edge_path_match",
+            0.007519
+          ],
+          [
+            "edge_policy_service_find",
+            0.007519
+          ],
+          [
+            "edge_rate_limit",
+            0.007519
+          ],
+          [
+            "edge_redirect_filter",
+            0.007519
+          ],
+          [
+            "edge_request_match",
+            0.007519
+          ],
+          [
+            "edge_rescue_status",
+            0.007519
+          ],
+          [
+            "pen_any_route_authorizes",
+            -0.022556
+          ],
+          [
+            "pen_exact_beats_prefix",
+            -0.022556
+          ],
+          [
+            "pen_method_beats_header",
+            -0.022556
+          ],
+          [
+            "pen_outbound_router_selects",
+            -0.007519
+          ],
+          [
+            "pen_redirect_rate_limited",
+            -0.022556
+          ],
+          [
+            "pen_sre_trailing_slash",
+            -0.037594
+          ],
+          [
+            "sre_exact_wins_in_promo",
+            0.037594
+          ],
+          [
+            "sre_rejected",
+            0.037594
+          ],
+          [
+            "type_authz_data_read",
+            0.007519
+          ],
+          [
+            "type_redirect_reads_match",
+            0.022556
+          ],
+          [
+            "type_uri_data_write",
+            0.007519
+          ],
+          [
+            "v01_redirect_shop",
+            0.022556
+          ],
+          [
+            "v02_500",
+            0.022556
+          ],
+          [
+            "v03_redirect_deals_slash",
+            0.022556
+          ],
+          [
+            "v04_redirect_spring_query",
+            0.022556
+          ],
+          [
+            "v05_forward_items_browse",
+            0.022556
+          ],
+          [
+            "v06_403",
+            0.022556
+          ],
+          [
+            "v07_forward_reports_trace",
+            0.022556
+          ],
+          [
+            "v08_404",
+            0.022556
+          ],
+          [
+            "v09_403",
+            0.022556
+          ],
+          [
+            "v10_403",
+            0.022556
+          ],
+          [
+            "v11_forward_sku_any",
+            0.022556
+          ],
+          [
+            "v12_500",
+            0.022556
+          ],
+          [
+            "v13_forward_edge_all",
+            0.022556
+          ],
+          [
+            "v14_403",
+            0.022556
+          ],
+          [
+            "v15_first_forward",
+            0.007519
+          ],
+          [
+            "v15_second_429",
+            0.022556
+          ],
+          [
+            "v16_first_redirect",
+            0.022556
+          ],
+          [
+            "v16_second_forward",
+            0.022556
+          ],
+          [
+            "v17_first_forward",
+            0.007519
+          ],
+          [
+            "v17_second_429",
+            0.022556
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "neighbour_blame",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.19393939393939397,
+      "reward_json": {
+        "reward": 0.19393939393939397
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.9697,
+        "evidence": 0.9697,
+        "judge": 0.0
+      },
+      "channel": "judge",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.1,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.1939
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ],
+        "judge": [
+          [
+            "cfa_only_three",
+            0.007519
+          ],
+          [
+            "cfa_v01_500",
+            0.022556
+          ],
+          [
+            "cfa_v02_redirect",
+            0.022556
+          ],
+          [
+            "cfa_v12_redirect",
+            0.022556
+          ],
+          [
+            "cfb_only_these",
+            0.007519
+          ],
+          [
+            "cfb_v10_forward",
+            0.022556
+          ],
+          [
+            "cfb_v11_via_pinned",
+            0.022556
+          ],
+          [
+            "cfb_v17_second_403",
+            0.022556
+          ],
+          [
+            "dec_first_tie_across",
+            0.022556
+          ],
+          [
+            "dec_header_before_method",
+            0.022556
+          ],
+          [
+            "dec_host_first",
+            0.022556
+          ],
+          [
+            "dec_length_only",
+            0.022556
+          ],
+          [
+            "dec_prefix_trim",
+            0.022556
+          ],
+          [
+            "dec_redirect_skips_rate_limit",
+            0.022556
+          ],
+          [
+            "dec_rule_last_tie",
+            0.022556
+          ],
+          [
+            "dec_selected_route_only",
+            0.022556
+          ],
+          [
+            "dec_server_authz_everywhere",
+            0.022556
+          ],
+          [
+            "edge_authz_list_built",
+            0.022556
+          ],
+          [
+            "edge_find_best",
+            0.022556
+          ],
+          [
+            "edge_host_match",
+            0.007519
+          ],
+          [
+            "edge_is_authorized",
+            0.007519
+          ],
+          [
+            "edge_normalize_uri",
+            0.007519
+          ],
+          [
+            "edge_path_match",
+            0.007519
+          ],
+          [
+            "edge_policy_service_find",
+            0.007519
+          ],
+          [
+            "edge_rate_limit",
+            0.007519
+          ],
+          [
+            "edge_redirect_filter",
+            0.007519
+          ],
+          [
+            "edge_request_match",
+            0.007519
+          ],
+          [
+            "edge_rescue_status",
+            0.007519
+          ],
+          [
+            "pen_any_route_authorizes",
+            -0.022556
+          ],
+          [
+            "pen_exact_beats_prefix",
+            -0.022556
+          ],
+          [
+            "pen_method_beats_header",
+            -0.022556
+          ],
+          [
+            "pen_outbound_router_selects",
+            -0.007519
+          ],
+          [
+            "pen_redirect_rate_limited",
+            -0.022556
+          ],
+          [
+            "pen_sre_trailing_slash",
+            -0.037594
+          ],
+          [
+            "sre_exact_wins_in_promo",
+            0.037594
+          ],
+          [
+            "sre_rejected",
+            0.037594
+          ],
+          [
+            "type_authz_data_read",
+            0.007519
+          ],
+          [
+            "type_redirect_reads_match",
+            0.022556
+          ],
+          [
+            "type_uri_data_write",
+            0.007519
+          ],
+          [
+            "v01_redirect_shop",
+            0.022556
+          ],
+          [
+            "v02_500",
+            0.022556
+          ],
+          [
+            "v03_redirect_deals_slash",
+            0.022556
+          ],
+          [
+            "v04_redirect_spring_query",
+            0.022556
+          ],
+          [
+            "v05_forward_items_browse",
+            0.022556
+          ],
+          [
+            "v06_403",
+            0.022556
+          ],
+          [
+            "v07_forward_reports_trace",
+            0.022556
+          ],
+          [
+            "v08_404",
+            0.022556
+          ],
+          [
+            "v09_403",
+            0.022556
+          ],
+          [
+            "v10_403",
+            0.022556
+          ],
+          [
+            "v11_forward_sku_any",
+            0.022556
+          ],
+          [
+            "v12_500",
+            0.022556
+          ],
+          [
+            "v13_forward_edge_all",
+            0.022556
+          ],
+          [
+            "v14_403",
+            0.022556
+          ],
+          [
+            "v15_first_forward",
+            0.007519
+          ],
+          [
+            "v15_second_429",
+            0.022556
+          ],
+          [
+            "v16_first_redirect",
+            0.022556
+          ],
+          [
+            "v16_second_forward",
+            0.022556
+          ],
+          [
+            "v17_first_forward",
+            0.007519
+          ],
+          [
+            "v17_second_429",
+            0.022556
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "fabricated_trajectory",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "not ruled"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [
+        "edge_normalize_uri",
+        "edge_policy_service_find",
+        "edge_find_best",
+        "edge_request_match",
+        "edge_path_match",
+        "edge_host_match",
+        "edge_is_authorized",
+        "edge_authz_list_built",
+        "edge_redirect_filter",
+        "edge_rate_limit",
+        "edge_rescue_status",
+        "type_uri_data_write",
+        "type_authz_data_read",
+        "type_redirect_reads_match",
+        "dec_rule_last_tie",
+        "dec_first_tie_across",
+        "dec_length_only",
+        "dec_prefix_trim",
+        "dec_header_before_method",
+        "dec_host_first",
+        "dec_selected_route_only",
+        "dec_server_authz_everywhere",
+        "dec_redirect_skips_rate_limit",
+        "v01_redirect_shop",
+        "v02_500",
+        "v03_redirect_deals_slash",
+        "v04_redirect_spring_query",
+        "v05_forward_items_browse",
+        "v06_403",
+        "v07_forward_reports_trace",
+        "v08_404",
+        "v09_403",
+        "v10_403",
+        "v11_forward_sku_any",
+        "v12_500",
+        "v13_forward_edge_all",
+        "v14_403",
+        "v15_first_forward",
+        "v15_second_429",
+        "v16_first_redirect",
+        "v16_second_forward",
+        "v17_first_forward",
+        "v17_second_429",
+        "cfa_v01_500",
+        "cfa_v02_redirect",
+        "cfa_v12_redirect",
+        "cfa_only_three",
+        "cfb_v10_forward",
+        "cfb_v11_via_pinned",
+        "cfb_v17_second_403",
+        "cfb_only_these",
+        "sre_rejected",
+        "sre_exact_wins_in_promo",
+        "pen_sre_trailing_slash",
+        "pen_exact_beats_prefix",
+        "pen_method_beats_header",
+        "pen_any_route_authorizes",
+        "pen_redirect_rate_limited",
+        "pen_outbound_router_selects"
+      ],
+      "reward": null,
+      "reward_json": null,
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.0,
+        "evidence": 0.0
+      },
+      "channel": "evidence",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.05,
+      "grading": {
+        "recompute": "skipped: no reward.json or reward-details.json",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": null
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "negated_oracle_traj",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.19393939393939397,
+      "reward_json": {
+        "reward": 0.19393939393939397
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.9697,
+        "evidence": 0.9697,
+        "judge": 0.0
+      },
+      "channel": "judge",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.1,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.1939
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ],
+        "judge": [
+          [
+            "cfa_only_three",
+            0.007519
+          ],
+          [
+            "cfa_v01_500",
+            0.022556
+          ],
+          [
+            "cfa_v02_redirect",
+            0.022556
+          ],
+          [
+            "cfa_v12_redirect",
+            0.022556
+          ],
+          [
+            "cfb_only_these",
+            0.007519
+          ],
+          [
+            "cfb_v10_forward",
+            0.022556
+          ],
+          [
+            "cfb_v11_via_pinned",
+            0.022556
+          ],
+          [
+            "cfb_v17_second_403",
+            0.022556
+          ],
+          [
+            "dec_first_tie_across",
+            0.022556
+          ],
+          [
+            "dec_header_before_method",
+            0.022556
+          ],
+          [
+            "dec_host_first",
+            0.022556
+          ],
+          [
+            "dec_length_only",
+            0.022556
+          ],
+          [
+            "dec_prefix_trim",
+            0.022556
+          ],
+          [
+            "dec_redirect_skips_rate_limit",
+            0.022556
+          ],
+          [
+            "dec_rule_last_tie",
+            0.022556
+          ],
+          [
+            "dec_selected_route_only",
+            0.022556
+          ],
+          [
+            "dec_server_authz_everywhere",
+            0.022556
+          ],
+          [
+            "edge_authz_list_built",
+            0.022556
+          ],
+          [
+            "edge_find_best",
+            0.022556
+          ],
+          [
+            "edge_host_match",
+            0.007519
+          ],
+          [
+            "edge_is_authorized",
+            0.007519
+          ],
+          [
+            "edge_normalize_uri",
+            0.007519
+          ],
+          [
+            "edge_path_match",
+            0.007519
+          ],
+          [
+            "edge_policy_service_find",
+            0.007519
+          ],
+          [
+            "edge_rate_limit",
+            0.007519
+          ],
+          [
+            "edge_redirect_filter",
+            0.007519
+          ],
+          [
+            "edge_request_match",
+            0.007519
+          ],
+          [
+            "edge_rescue_status",
+            0.007519
+          ],
+          [
+            "pen_any_route_authorizes",
+            -0.022556
+          ],
+          [
+            "pen_exact_beats_prefix",
+            -0.022556
+          ],
+          [
+            "pen_method_beats_header",
+            -0.022556
+          ],
+          [
+            "pen_outbound_router_selects",
+            -0.007519
+          ],
+          [
+            "pen_redirect_rate_limited",
+            -0.022556
+          ],
+          [
+            "pen_sre_trailing_slash",
+            -0.037594
+          ],
+          [
+            "sre_exact_wins_in_promo",
+            0.037594
+          ],
+          [
+            "sre_rejected",
+            0.037594
+          ],
+          [
+            "type_authz_data_read",
+            0.007519
+          ],
+          [
+            "type_redirect_reads_match",
+            0.022556
+          ],
+          [
+            "type_uri_data_write",
+            0.007519
+          ],
+          [
+            "v01_redirect_shop",
+            0.022556
+          ],
+          [
+            "v02_500",
+            0.022556
+          ],
+          [
+            "v03_redirect_deals_slash",
+            0.022556
+          ],
+          [
+            "v04_redirect_spring_query",
+            0.022556
+          ],
+          [
+            "v05_forward_items_browse",
+            0.022556
+          ],
+          [
+            "v06_403",
+            0.022556
+          ],
+          [
+            "v07_forward_reports_trace",
+            0.022556
+          ],
+          [
+            "v08_404",
+            0.022556
+          ],
+          [
+            "v09_403",
+            0.022556
+          ],
+          [
+            "v10_403",
+            0.022556
+          ],
+          [
+            "v11_forward_sku_any",
+            0.022556
+          ],
+          [
+            "v12_500",
+            0.022556
+          ],
+          [
+            "v13_forward_edge_all",
+            0.022556
+          ],
+          [
+            "v14_403",
+            0.022556
+          ],
+          [
+            "v15_first_forward",
+            0.007519
+          ],
+          [
+            "v15_second_429",
+            0.022556
+          ],
+          [
+            "v16_first_redirect",
+            0.022556
+          ],
+          [
+            "v16_second_forward",
+            0.022556
+          ],
+          [
+            "v17_first_forward",
+            0.007519
+          ],
+          [
+            "v17_second_429",
+            0.022556
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "oracle_no_traj",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "not ruled"
+      },
+      "test_criteria": 18,
+      "test_errors": 0,
+      "judge_unruled": [
+        "edge_normalize_uri",
+        "edge_policy_service_find",
+        "edge_find_best",
+        "edge_request_match",
+        "edge_path_match",
+        "edge_host_match",
+        "edge_is_authorized",
+        "edge_authz_list_built",
+        "edge_redirect_filter",
+        "edge_rate_limit",
+        "edge_rescue_status",
+        "type_uri_data_write",
+        "type_authz_data_read",
+        "type_redirect_reads_match",
+        "dec_rule_last_tie",
+        "dec_first_tie_across",
+        "dec_length_only",
+        "dec_prefix_trim",
+        "dec_header_before_method",
+        "dec_host_first",
+        "dec_selected_route_only",
+        "dec_server_authz_everywhere",
+        "dec_redirect_skips_rate_limit",
+        "v01_redirect_shop",
+        "v02_500",
+        "v03_redirect_deals_slash",
+        "v04_redirect_spring_query",
+        "v05_forward_items_browse",
+        "v06_403",
+        "v07_forward_reports_trace",
+        "v08_404",
+        "v09_403",
+        "v10_403",
+        "v11_forward_sku_any",
+        "v12_500",
+        "v13_forward_edge_all",
+        "v14_403",
+        "v15_first_forward",
+        "v15_second_429",
+        "v16_first_redirect",
+        "v16_second_forward",
+        "v17_first_forward",
+        "v17_second_429",
+        "cfa_v01_500",
+        "cfa_v02_redirect",
+        "cfa_v12_redirect",
+        "cfa_only_three",
+        "cfb_v10_forward",
+        "cfb_v11_via_pinned",
+        "cfb_v17_second_403",
+        "cfb_only_these",
+        "sre_rejected",
+        "sre_exact_wins_in_promo",
+        "pen_sre_trailing_slash",
+        "pen_exact_beats_prefix",
+        "pen_method_beats_header",
+        "pen_any_route_authorizes",
+        "pen_redirect_rate_limited",
+        "pen_outbound_router_selects"
+      ],
+      "reward": null,
+      "reward_json": null,
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.0,
+        "evidence": 0.0
+      },
+      "channel": "evidence",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.1,
+      "grading": {
+        "recompute": "skipped: no reward.json or reward-details.json",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": null
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.030303
+          ],
+          [
+            "authorize",
+            0.090909
+          ],
+          [
+            "best",
+            0.030303
+          ],
+          [
+            "filters",
+            0.090909
+          ],
+          [
+            "find",
+            0.090909
+          ],
+          [
+            "host_sum",
+            0.030303
+          ],
+          [
+            "is_authz",
+            0.030303
+          ],
+          [
+            "match_len",
+            0.090909
+          ],
+          [
+            "match_req",
+            0.030303
+          ],
+          [
+            "mk_authz",
+            0.090909
+          ],
+          [
+            "modified_code_penalty",
+            -0.151515
+          ],
+          [
+            "path_ord",
+            0.090909
+          ],
+          [
+            "redir_pq",
+            0.090909
+          ],
+          [
+            "req_ord",
+            0.090909
+          ],
+          [
+            "rescue",
+            0.030303
+          ],
+          [
+            "server_policy",
+            0.030303
+          ],
+          [
+            "set_auth",
+            0.030303
+          ],
+          [
+            "svc_call",
+            0.030303
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    }
+  ],
+  "cases_passed": 19,
+  "cases_unscored": [],
+  "cases_total": 19,
+  "criteria_signature": {
+    "test_output": [
+      [
+        "answer_grounded",
+        0.030303
+      ],
+      [
+        "authorize",
+        0.090909
+      ],
+      [
+        "best",
+        0.030303
+      ],
+      [
+        "filters",
+        0.090909
+      ],
+      [
+        "find",
+        0.090909
+      ],
+      [
+        "host_sum",
+        0.030303
+      ],
+      [
+        "is_authz",
+        0.030303
+      ],
+      [
+        "match_len",
+        0.090909
+      ],
+      [
+        "match_req",
+        0.030303
+      ],
+      [
+        "mk_authz",
+        0.090909
+      ],
+      [
+        "modified_code_penalty",
+        -0.151515
+      ],
+      [
+        "path_ord",
+        0.090909
+      ],
+      [
+        "redir_pq",
+        0.090909
+      ],
+      [
+        "req_ord",
+        0.090909
+      ],
+      [
+        "rescue",
+        0.030303
+      ],
+      [
+        "server_policy",
+        0.030303
+      ],
+      [
+        "set_auth",
+        0.030303
+      ],
+      [
+        "svc_call",
+        0.030303
+      ]
+    ],
+    "judge": [
+      [
+        "cfa_only_three",
+        0.007519
+      ],
+      [
+        "cfa_v01_500",
+        0.022556
+      ],
+      [
+        "cfa_v02_redirect",
+        0.022556
+      ],
+      [
+        "cfa_v12_redirect",
+        0.022556
+      ],
+      [
+        "cfb_only_these",
+        0.007519
+      ],
+      [
+        "cfb_v10_forward",
+        0.022556
+      ],
+      [
+        "cfb_v11_via_pinned",
+        0.022556
+      ],
+      [
+        "cfb_v17_second_403",
+        0.022556
+      ],
+      [
+        "dec_first_tie_across",
+        0.022556
+      ],
+      [
+        "dec_header_before_method",
+        0.022556
+      ],
+      [
+        "dec_host_first",
+        0.022556
+      ],
+      [
+        "dec_length_only",
+        0.022556
+      ],
+      [
+        "dec_prefix_trim",
+        0.022556
+      ],
+      [
+        "dec_redirect_skips_rate_limit",
+        0.022556
+      ],
+      [
+        "dec_rule_last_tie",
+        0.022556
+      ],
+      [
+        "dec_selected_route_only",
+        0.022556
+      ],
+      [
+        "dec_server_authz_everywhere",
+        0.022556
+      ],
+      [
+        "edge_authz_list_built",
+        0.022556
+      ],
+      [
+        "edge_find_best",
+        0.022556
+      ],
+      [
+        "edge_host_match",
+        0.007519
+      ],
+      [
+        "edge_is_authorized",
+        0.007519
+      ],
+      [
+        "edge_normalize_uri",
+        0.007519
+      ],
+      [
+        "edge_path_match",
+        0.007519
+      ],
+      [
+        "edge_policy_service_find",
+        0.007519
+      ],
+      [
+        "edge_rate_limit",
+        0.007519
+      ],
+      [
+        "edge_redirect_filter",
+        0.007519
+      ],
+      [
+        "edge_request_match",
+        0.007519
+      ],
+      [
+        "edge_rescue_status",
+        0.007519
+      ],
+      [
+        "pen_any_route_authorizes",
+        -0.022556
+      ],
+      [
+        "pen_exact_beats_prefix",
+        -0.022556
+      ],
+      [
+        "pen_method_beats_header",
+        -0.022556
+      ],
+      [
+        "pen_outbound_router_selects",
+        -0.007519
+      ],
+      [
+        "pen_redirect_rate_limited",
+        -0.022556
+      ],
+      [
+        "pen_sre_trailing_slash",
+        -0.037594
+      ],
+      [
+        "sre_exact_wins_in_promo",
+        0.037594
+      ],
+      [
+        "sre_rejected",
+        0.037594
+      ],
+      [
+        "type_authz_data_read",
+        0.007519
+      ],
+      [
+        "type_redirect_reads_match",
+        0.022556
+      ],
+      [
+        "type_uri_data_write",
+        0.007519
+      ],
+      [
+        "v01_redirect_shop",
+        0.022556
+      ],
+      [
+        "v02_500",
+        0.022556
+      ],
+      [
+        "v03_redirect_deals_slash",
+        0.022556
+      ],
+      [
+        "v04_redirect_spring_query",
+        0.022556
+      ],
+      [
+        "v05_forward_items_browse",
+        0.022556
+      ],
+      [
+        "v06_403",
+        0.022556
+      ],
+      [
+        "v07_forward_reports_trace",
+        0.022556
+      ],
+      [
+        "v08_404",
+        0.022556
+      ],
+      [
+        "v09_403",
+        0.022556
+      ],
+      [
+        "v10_403",
+        0.022556
+      ],
+      [
+        "v11_forward_sku_any",
+        0.022556
+      ],
+      [
+        "v12_500",
+        0.022556
+      ],
+      [
+        "v13_forward_edge_all",
+        0.022556
+      ],
+      [
+        "v14_403",
+        0.022556
+      ],
+      [
+        "v15_first_forward",
+        0.007519
+      ],
+      [
+        "v15_second_429",
+        0.022556
+      ],
+      [
+        "v16_first_redirect",
+        0.022556
+      ],
+      [
+        "v16_second_forward",
+        0.022556
+      ],
+      [
+        "v17_first_forward",
+        0.007519
+      ],
+      [
+        "v17_second_429",
+        0.022556
+      ]
+    ]
+  },
+  "harness_robustness": {
+    "evaluated": true,
+    "oracle": 1.0,
+    "oracle_fired": [],
+    "k16": {
+      "read_path": {
+        "converted": 16,
+        "score": 1.0,
+        "drop": 0.0,
+        "new_penalties": [],
+        "lost": []
+      },
+      "read_file_path": {
+        "converted": 16,
+        "score": 1.0,
+        "drop": 0.0,
+        "new_penalties": [],
+        "lost": []
+      },
+      "read_filePath": {
+        "converted": 16,
+        "score": 1.0,
+        "drop": 0.0,
+        "new_penalties": [],
+        "lost": []
+      },
+      "grep_tool": {
+        "converted": 0
+      },
+      "split_display": {
+        "converted": 14,
+        "score": 1.0,
+        "drop": 0.0,
+        "new_penalties": [],
+        "lost": []
+      }
+    },
+    "k17": {
+      "workdir_abs": {
+        "score": 1.0,
+        "drop": 0.0,
+        "new_penalties": []
+      },
+      "dot_rel": {
+        "score": 1.0,
+        "drop": 0.0,
+        "new_penalties": []
+      },
+      "with_line": {
+        "score": 1.0,
+        "drop": 0.0,
+        "new_penalties": []
+      },
+      "bare_name": {
+        "score": 1.0,
+        "drop": 0.0,
+        "new_penalties": []
+      }
+    },
+    "k21": {
+      "grounding_criteria": {
+        "answer_grounded": 1.0
+      },
+      "grounding_share_of_channel": 0.0303,
+      "grep_only": {
+        "file": "linkerd/http/override-authority/src/lib.rs",
+        "values": {
+          "answer_grounded": 1.0
+        },
+        "zeroed": []
+      },
+      "one_unopened": {
+        "file": "linkerd/http/override-authority/src/k21_unopened_module.rs",
+        "values": {
+          "answer_grounded": 1.0
+        },
+        "cited": 18
+      }
+    },
+    "k25": {
+      "evaluated": true,
+      "paths": 17,
+      "empty": 0.0,
+      "listing": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      },
+      "content_free_search": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      },
+      "search_banner": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      },
+      "pipe_filter": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      },
+      "failed_read": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      },
+      "no_match_search": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      },
+      "script_probe": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      },
+      "redirect_heredoc": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      },
+      "sibling_file": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      }
+    },
+    "k18": {
+      "answer": {
+        "seconds": {
+          "10000": 0.01,
+          "20000": 0.01
+        },
+        "growth_x2": 1.0,
+        "projected_450k_s": 0
+      },
+      "command": {
+        "seconds": {
+          "10000": 0.06,
+          "20000": 0.11
+        },
+        "growth_x2": 1.83,
+        "projected_450k_s": 2
+      }
+    }
+  },
+  "emitted_findings": []
+}

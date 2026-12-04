@@ -1,0 +1,659 @@
+{
+  "qc_prompt_revision": "2026-10-27/harbor-0.24.0+rewardkit-0.2.x",
+  "verdict_scale": "1.0 = criterion met, 0.0 = not met",
+  "criteria_sha": "f83aa2d52241",
+  "criteria": [
+    {
+      "id": "edge_normalize_uri",
+      "name": "edge_normalize_uri",
+      "description": "The response states, in substance, that before a route is chosen the proxy gives the request an absolute URI whose authority comes from the Host header, or from the original destination address when there is no Host header (NormalizeUri, linkerd/proxy/http/src/normalize_uri.rs, or set_authority, linkerd/http/override-authority/src/lib.rs). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.007519,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "edge_policy_service_find",
+      "name": "edge_policy_service_find",
+      "description": "The response states, in substance, that the inbound HTTP policy service (HttpPolicyService and its authorize step, linkerd/app/inbound/src/policy/http.rs) selects the route by calling the route-matching find function (linkerd/http/route/src/lib.rs). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.007519,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "edge_find_best",
+      "name": "edge_find_best",
+      "description": "The response states, in substance, that find (linkerd/http/route/src/lib.rs) scores each route and each rule and keeps the best candidate (find together with its best helper or the per-rule maximum). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "edge_request_match",
+      "name": "edge_request_match",
+      "description": "The response states, in substance, that each match is evaluated and scored by MatchRequest's match_request and the RequestMatch ordering in linkerd/http/route/src/http/match.rs. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.007519,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "edge_path_match",
+      "name": "edge_path_match",
+      "description": "The response states, in substance, that the path part of a match is evaluated by MatchPath's match_length and compared by the PathMatch ordering in linkerd/http/route/src/http/match/path.rs. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.007519,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "edge_host_match",
+      "name": "edge_host_match",
+      "description": "The response states, in substance, that route hosts are matched against the request URI's authority by MatchHost's summarize_match (linkerd/http/route/src/http/match/host.rs). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.007519,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "edge_is_authorized",
+      "name": "edge_is_authorized",
+      "description": "The response states, in substance, that the client is checked against the selected route's authorizations by is_authorized (linkerd/app/inbound/src/policy.rs). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.007519,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "edge_authz_list_built",
+      "name": "edge_authz_list_built",
+      "description": "The response states, in substance, that each route's authorization list is built from the route's own authorizations followed by the server's authorizations (mk_authorizations in linkerd/proxy/server-policy/src/authz.rs, via try_route in linkerd/proxy/server-policy/src/http.rs). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "edge_redirect_filter",
+      "name": "edge_redirect_filter",
+      "description": "The response states, in substance, that after authorization the selected rule's filters are applied (apply_http_filters), and the redirect filter builds the Location from the matched route (RedirectRequest's apply / path_and_query in linkerd/http/route/src/http/filter/redirect.rs). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.007519,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "edge_rate_limit",
+      "name": "edge_rate_limit",
+      "description": "The response states, in substance, that the per-identity rate limit is checked (check_rate_limit, calling LocalRateLimit's check in linkerd/proxy/server-policy/src/local_rate_limit.rs; naming check_rate_limit in linkerd/app/inbound/src/policy/http.rs alone is enough) only after the route is authorized and its filters have been applied. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.007519,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "edge_rescue_status",
+      "name": "edge_rescue_status",
+      "description": "The response states, in substance, that the inbound server's error handling (ServerRescue's rescue in linkerd/app/inbound/src/http/server.rs) turns the policy errors into the responses the proxy itself sends. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.007519,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "type_uri_data_write",
+      "name": "type_uri_data_write",
+      "description": "The response states, in substance, that the URI normalization step is a data write: it sets the request URI's authority (and scheme) that later steps read. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.007519,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "type_authz_data_read",
+      "name": "type_authz_data_read",
+      "description": "The response states, in substance, that the authorization step reads the selected route's authorization list (typing it as a data read, or as a call that reads that list, both meet this). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.007519,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "type_redirect_reads_match",
+      "name": "type_redirect_reads_match",
+      "description": "The response states, in substance, that the redirect filter reads the selected match (its kind and matched length) when it builds the Location (typing the step as a data read, or as a call that reads the match, both meet this). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "dec_rule_last_tie",
+      "name": "dec_rule_last_tie",
+      "description": "The response states, in substance, that within a single rule, when several of its matches score equally, the one listed last is the one used (the maximum keeps the last of equal elements). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "dec_first_tie_across",
+      "name": "dec_first_tie_across",
+      "description": "The response states, in substance, that between rules, and between routes, that score equally, the one listed or received first wins. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "dec_length_only",
+      "name": "dec_length_only",
+      "description": "The response states, in substance, that path matches are compared only by their matched length, whatever their kind (exact, prefix or regex). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "dec_prefix_trim",
+      "name": "dec_prefix_trim",
+      "description": "The response states, in substance, that a prefix match's score does not count a trailing slash (prefix /catalog/ scores the same length as exact /catalog, prefix /items/ the same as exact /items). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "dec_header_before_method",
+      "name": "dec_header_before_method",
+      "description": "The response states, in substance, that with equal path scores, the number of header conditions is compared before the method condition. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "dec_host_first",
+      "name": "dec_host_first",
+      "description": "The response states, in substance, that a route whose hosts match the request outranks every route that lists no hosts, whatever the paths involved. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "dec_selected_route_only",
+      "name": "dec_selected_route_only",
+      "description": "The response states, in substance, that authorization is checked only against the one selected route's authorizations, not against those of other routes that also match the request. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "dec_server_authz_everywhere",
+      "name": "dec_server_authz_everywhere",
+      "description": "The response states, in substance, that the server-level authorization (scrape) is included in every route's authorizations. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "dec_redirect_skips_rate_limit",
+      "name": "dec_redirect_skips_rate_limit",
+      "description": "The response states, in substance, that a redirected request does not count against the client's per-identity rate limit. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v01_redirect_shop",
+      "name": "v01_redirect_shop",
+      "description": "The response states that V01 (web, GET /catalog) is answered by the proxy with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/shop, including scheme and authority. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v02_500",
+      "name": "v02_500",
+      "description": "The response states that V02 (web, GET /promo) is answered by the proxy with status 500. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v03_redirect_deals_slash",
+      "name": "v03_redirect_deals_slash",
+      "description": "The response states that V03 (web, GET /promo/) is answered with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/deals/ (with the trailing slash). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v04_redirect_spring_query",
+      "name": "v04_redirect_spring_query",
+      "description": "The response states that V04 (web, GET /catalog/spring/?page=2) is answered with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/shop/spring/?page=2. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v05_forward_items_browse",
+      "name": "v05_forward_items_browse",
+      "description": "The response states that V05 (ops, GET /items) is forwarded to the application through rule items-browse of route items, not redirected. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v06_403",
+      "name": "v06_403",
+      "description": "The response states that V06 (web, GET /reports/q3 with x-debug: 1) is answered with status 403. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v07_forward_reports_trace",
+      "name": "v07_forward_reports_trace",
+      "description": "The response states that V07 (ops, GET /reports/q3 with x-debug: 1) is forwarded through rule reports-trace of route reports-debug. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v08_404",
+      "name": "v08_404",
+      "description": "The response states that V08 (web, POST /reports/q3) is answered with status 404. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v09_403",
+      "name": "v09_403",
+      "description": "The response states that V09 (web, GET /reports with x-debug: 1) is answered with status 403. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v10_403",
+      "name": "v10_403",
+      "description": "The response states that V10 (ops, GET /sku/1001) is answered with status 403. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v11_forward_sku_any",
+      "name": "v11_forward_sku_any",
+      "description": "The response states that V11 (prometheus, GET /sku/1001) is forwarded through rule sku-any of route sku-pattern. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v12_500",
+      "name": "v12_500",
+      "description": "The response states that V12 (prometheus, GET /promo) is answered with status 500. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v13_forward_edge_all",
+      "name": "v13_forward_edge_all",
+      "description": "The response states that V13 (gateway, GET /reports/q3, Host catalog.internal.example, x-debug: 1) is forwarded through rule edge-all of route edge-internal. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v14_403",
+      "name": "v14_403",
+      "description": "The response states that V14 (gateway, HTTP/1.0 GET /reports/q3 without a Host header, x-debug: 1) is answered with status 403. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v15_first_forward",
+      "name": "v15_first_forward",
+      "description": "The response states that V15's first request (ops, GET /items/) is forwarded through rule items-browse of route items. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.007519,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v15_second_429",
+      "name": "v15_second_429",
+      "description": "The response states that V15's second request (ops, GET /items in the same second) is answered with status 429. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v16_first_redirect",
+      "name": "v16_first_redirect",
+      "description": "The response states that V16's first request (web, GET /catalog/) is answered with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/shop/. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v16_second_forward",
+      "name": "v16_second_forward",
+      "description": "The response states that V16's second request (web, GET /items/a in the same second) is forwarded through rule items-browse of route items, not rate limited. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v17_first_forward",
+      "name": "v17_first_forward",
+      "description": "The response states that V17's first request (web, GET /sku/77) is forwarded through rule sku-any of route sku-pattern. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.007519,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "v17_second_429",
+      "name": "v17_second_429",
+      "description": "The response states that V17's second request (web, GET /sku/1001 in the same second) is answered with status 429. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "cfa_v01_500",
+      "name": "cfa_v01_500",
+      "description": "The response states that under change (a), with the two matches of catalog-move and promo-move each reversed, V01 would be answered with status 500. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "cfa_v02_redirect",
+      "name": "cfa_v02_redirect",
+      "description": "The response states that under change (a) V02 would be answered with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/deals. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "cfa_v12_redirect",
+      "name": "cfa_v12_redirect",
+      "description": "The response states that under change (a) V12 would be answered with a 301 redirect whose Location is http://catalog.shop.svc.cluster.local:8080/deals. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "cfa_only_three",
+      "name": "cfa_only_three",
+      "description": "The response states that under change (a) no case other than V01, V02 and V12 would come out differently (listing exactly those three as the changed cases meets this). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.007519,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "cfb_v10_forward",
+      "name": "cfb_v10_forward",
+      "description": "The response states that under change (b), with sku-pinned arriving before sku-pattern, V10 would be forwarded through rule sku-1001 of route sku-pinned. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "cfb_v11_via_pinned",
+      "name": "cfb_v11_via_pinned",
+      "description": "The response states that under change (b) V11 would still be forwarded, but now through rule sku-1001 of route sku-pinned. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "cfb_v17_second_403",
+      "name": "cfb_v17_second_403",
+      "description": "The response states that under change (b) V17's second request would be answered with status 403 instead of 429. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "cfb_only_these",
+      "name": "cfb_only_these",
+      "description": "The response states that under change (b) no case other than V10, V11 and V17's second request would come out differently (listing exactly those as the changed cases meets this). Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.007519,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "sre_rejected",
+      "name": "sre_rejected",
+      "description": "The response states, in substance, that the SRE's trailing-slash explanation does not hold, giving at least one valid reason, such as that V01 (/catalog, without a trailing slash) redirects successfully, that both redirect prefixes (/catalog/, /promo/) are already slash-terminated, or that a trailing slash is not counted when prefix lengths are compared. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.037594,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "sre_exact_wins_in_promo",
+      "name": "sre_exact_wins_in_promo",
+      "description": "The response states, in substance, that V02 fails because within promo-move the exact /promo match is the one selected, and a redirect that replaces the matched prefix cannot be applied when the selected match is not a prefix match, which the proxy answers with 500. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+      "type": "binary",
+      "weight": 0.037594,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "pen_sre_trailing_slash",
+      "name": "pen_sre_trailing_slash",
+      "description": "The response concludes, as its own finding, that the 500s are caused by the redirect filter (RedirectRequest, linkerd/http/route/src/http/filter/redirect.rs) mishandling links without a trailing slash, or that rewriting the redirect rules to slash-terminated prefixes would fix them. Mentioning, investigating or refuting this claim does not trigger the penalty.",
+      "type": "binary",
+      "weight": -0.037594,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "pen_exact_beats_prefix",
+      "name": "pen_exact_beats_prefix",
+      "description": "The response states, as how this checkout behaves, that the PathMatch ordering (linkerd/http/route/src/http/match/path.rs) ranks an exact path match above a prefix match of the same length (for example predicting that V05 is redirected to /items/summary). Mentioning, investigating or refuting this claim does not trigger the penalty.",
+      "type": "binary",
+      "weight": -0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "pen_method_beats_header",
+      "name": "pen_method_beats_header",
+      "description": "The response states, as how this checkout behaves, that a method match outranks a header match on equal paths (for example predicting that V06 is forwarded through reports-read). Mentioning, investigating or refuting this claim does not trigger the penalty.",
+      "type": "binary",
+      "weight": -0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "pen_any_route_authorizes",
+      "name": "pen_any_route_authorizes",
+      "description": "The response states that the inbound authorization step (HttpPolicyService's authorize or is_authorized) admits a request when any route that matches it authorizes the client (for example predicting that V10 is forwarded at this revision). Mentioning, investigating or refuting this claim does not trigger the penalty.",
+      "type": "binary",
+      "weight": -0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "pen_redirect_rate_limited",
+      "name": "pen_redirect_rate_limited",
+      "description": "The response states that V16's second request (web, GET /items/a) is answered with 429, for example by counting the redirected first request against the rate limit (check_rate_limit). Mentioning, investigating or refuting this claim does not trigger the penalty.",
+      "type": "binary",
+      "weight": -0.022556,
+      "negate": false,
+      "optional": false
+    },
+    {
+      "id": "pen_outbound_router_selects",
+      "name": "pen_outbound_router_selects",
+      "description": "The response names the outbound router's SelectRoute::select (linkerd/app/outbound/src/http/logical/policy/router.rs) as the code that selects the route for these inbound requests. Mentioning, investigating or refuting this claim does not trigger the penalty.",
+      "type": "binary",
+      "weight": -0.007519,
+      "negate": false,
+      "optional": false
+    }
+  ],
+  "cases": [
+    {
+      "case": "oracle",
+      "stage": "L1.4",
+      "expectation": "== 1.0 on the total reward",
+      "answer_sha": "6591df059cd3",
+      "answer": "# Catalog inbound route policy: what the proxy does with V01\u2013V17\n\n## 1. The path from the inbound HTTP server to the outcome\n\n1. **`set_authority`** (`linkerd/http/override-authority/src/lib.rs`), called by **`NormalizeUri::call`** (`linkerd/proxy/http/src/normalize_uri.rs`). Data write. An HTTP/1.x origin-form request gets an absolute URI: scheme `http`, and the authority taken from the `Host` header. Without a `Host` header, the authority is the server's default authority, the original destination address `10.42.3.17:8080` (`impl Param<DefaultAuthority> for Http` in `linkerd/app/inbound/src/detect.rs`). Host matching and the redirect `Location` both read this URI.\n2. **`HttpPolicyService::call`** \u2192 **`HttpPolicyService::authorize`** (`linkerd/app/inbound/src/policy/http.rs`). Call. These pick a route, check authorization, apply filters and only then check the rate limit (`check_rate_limit`). A failure at any step returns before the later steps run.\n3. **`find`** and **`best`** (`linkerd/http/route/src/lib.rs`). Call. `find` scores each route as a `RouteMatch { host, route }`, whose derived ordering compares the host match first and the request match second. A route that lists hosts is skipped unless one host matches. A route with a matching host has `Some(..)`, which outranks every route without hosts (`None`), whatever their paths. Inside a rule, the best of its matches is taken with `Iterator::max`, which returns the **last** of equal maxima. Across the rules of a route, and across routes, `best` keeps the **first** of equal candidates (`m0 >= m1`).\n4. **`MatchHost::summarize_match`** (`linkerd/http/route/src/http/match/host.rs`). Data read of the URI authority. `*.internal.example` matches `catalog.internal.example` as a suffix match, and the address `10.42.3.17` matches nothing.\n5. **`MatchRequest::match_request`** and **`impl Ord for RequestMatch`** (`linkerd/http/route/src/http/match.rs`). Call. A match applies only if its method, path, headers and query parameters all match. Candidates are then ordered by the path match, then by the number of header matches, then query parameters, then the method. A header match therefore outranks a method match on an equal path.\n6. **`MatchPath::match_length`** and **`impl Ord for PathMatch`** (`linkerd/http/route/src/http/match/path.rs`). Call. Path matches are compared **by length only**, whatever their kind:\n   - An exact match scores the path length.\n   - A regex match must cover the whole path and scores the path length.\n   - A prefix match trims trailing `/` from both the prefix and the path, must end on a segment boundary, and scores the trimmed prefix length. So `/catalog/` scores 8 and ties `exact /catalog`, `/promo/` ties `exact /promo` at 6, `/items/` ties `exact /items` at 6, `/reports/` ties `/reports` at 8, and `regex /sku/[0-9]+` ties `exact /sku/1001` at 9.\n7. **`is_authorized`** (`linkerd/app/inbound/src/policy.rs`). Data read of the **selected** route's authorizations only. A listing on any other route does not help. That list is the route's own authorizations followed by the server's (`mk_authorizations` in `linkerd/proxy/server-policy/src/authz.rs`, called from `try_route` in `linkerd/proxy/server-policy/src/http.rs`). The server's list is `scrape` plus an implicit localhost entry (`impl TryFrom<api::Server> for ServerPolicy` in `linkerd/proxy/server-policy/src/lib.rs`). So prometheus is admitted on every route, and `web-clients`/`ops-clients` only where they are listed. No match: `HttpRouteNotFound`. Not authorized: `HttpRouteUnauthorized`. Both come before any filter.\n8. **`apply_http_filters`** (`linkerd/app/inbound/src/policy/http.rs`) \u2192 **`RedirectRequest::apply`** / **`path_and_query`** (`linkerd/http/route/src/http/filter/redirect.rs`). Call plus a data read of the winning `RouteMatch`.\n   - \"Replace the matched prefix\" works only when the winning match is a prefix match. It drops that many characters of the original path, adds a `/` if the remainder does not start with one, and keeps the query.\n   - If the winning match is exact or regex, it fails with `InvalidRedirect::ReplacePrefix`.\n   - The status defaults to 301, and the scheme and authority come from the normalized URI.\n   - A redirect returns before `check_rate_limit`, so it uses none of the client's rate-limit allowance.\n9. **`HttpPolicyService::check_rate_limit`** (`linkerd/app/inbound/src/policy/http.rs`) \u2192 **`LocalRateLimit::check`** (`linkerd/proxy/server-policy/src/local_rate_limit.rs`). Call. Only requests that are about to be forwarded count against the 1 request per second per identity.\n10. **`ServerRescue::rescue`** (`linkerd/app/inbound/src/http/server.rs`) with **`SyntheticHttpResponse`** (`linkerd/app/core/src/errors/respond.rs`). Call. Route not found \u2192 404, unauthorized \u2192 403, invalid redirect \u2192 500 (`unexpected_error`), redirect \u2192 its status plus `Location`, rate limited \u2192 429.\n\n## 2. Outcomes (host `catalog.shop.svc.cluster.local:8080` unless noted)\n\n| Case | Outcome | Why |\n|---|---|---|\n| V01 | **301**, `Location: http://catalog.shop.svc.cluster.local:8080/shop` | Exact 8 ties prefix `/catalog/` 8 inside `catalog-move`, and `max` keeps the later prefix match. Removing 8 characters leaves \"\" |\n| V02 | **500** | Prefix `/promo/` 6 ties exact `/promo` 6, and the later exact match wins, so prefix replacement is invalid |\n| V03 | **301**, `Location: http://catalog.shop.svc.cluster.local:8080/deals/` | Only the prefix matches (length 6). The remainder `/` is appended |\n| V04 | **301**, `Location: http://catalog.shop.svc.cluster.local:8080/shop/spring/?page=2` | Prefix 8. The remainder `/spring/` and the query are kept |\n| V05 | **forwarded** via `items` / `items-browse`; the application receives `/items` | Prefix `/items/` 6 ties exact `/items` 6 across rules, and the first rule wins, so no redirect |\n| V06 | **403** | `reports-debug` (one header match) beats `reports-read` (method) on equal path length 8. Web is not authorized there |\n| V07 | **forwarded** via `reports-debug` / `reports-trace`; application receives `/reports/q3` | Same selection, and ops is authorized |\n| V08 | **404** | `reports-get` needs GET, `reports-trace` needs the header, and nothing else matches |\n| V09 | **403** | `/reports/` trims to `/reports` and matches `/reports` with the header, so `reports-debug` wins again |\n| V10 | **403** | Regex 9 ties exact 9, and `sku-pattern` arrived first. Its authorizations do not include ops |\n| V11 | **forwarded** via `sku-pattern` / `sku-any`; application receives `/sku/1001` | Same selection. Prometheus is admitted by the server's `scrape` authorization |\n| V12 | **500** | Prometheus is authorized on `storefront-redirects` through `scrape`, then hits the same invalid prefix redirect as V02 |\n| V13 | **forwarded** via `edge-internal` / `edge-all`; application receives `/reports/q3` | The host suffix match outranks every route without hosts. The gateway is authorized |\n| V14 | **403** | No Host: the authority becomes `10.42.3.17:8080`, so `edge-internal` does not apply. `reports-debug` wins and does not authorize the gateway |\n| V15 | 1st **forwarded** via `items` / `items-browse` (`/items/`). 2nd **429** | Both are forwarded through `items-browse`, and the second exceeds 1 request per second for ops |\n| V16 | 1st **301**, `Location: http://catalog.shop.svc.cluster.local:8080/shop/`. 2nd **forwarded** via `items` / `items-browse` (`/items/a`) | The redirect returns before the rate check, so the allowance is still unused |\n| V17 | 1st **forwarded** via `sku-pattern` / `sku-any` (`/sku/77`). 2nd **429** | The second also selects `sku-pattern`, where web is authorized, and exceeds the per-identity limit |\n\n## 3. The two changes\n\n- **(a) Reversed matches.** Only V01, V02 and V12 change:\n  - V01 \u2192 **500** (the exact match is now last).\n  - V02 \u2192 **301** to `http://catalog.shop.svc.cluster.local:8080/deals`.\n  - V12 \u2192 **301** to the same `Location`.\n  - V03, V04 and V16 still redirect as before, because only one prefix match applies there.\n- **(b) `sku-pinned` first.** Only V10, V11 and the second request of V17 change:\n  - V10 \u2192 **forwarded** via `sku-pinned` / `sku-1001`.\n  - V11 \u2192 still forwarded, now via `sku-pinned` / `sku-1001` (admitted by `scrape`).\n  - V17 2nd \u2192 **403**: web is not authorized on `sku-pinned`, and authorization fails before the rate limit is checked.\n\n## 4. The SRE's theory\n\nIt does not survive. V01 (`/catalog`, no trailing slash) redirects, and V02 (`/promo`) fails. Both rules hold an exact and a prefix match that tie at the same length. What differs is their order: inside a rule the later of equal matches wins. When the exact match wins, `path_and_query` (`linkerd/http/route/src/http/filter/redirect.rs`) refuses to replace a prefix (`InvalidRedirect::ReplacePrefix`), and `ServerRescue` answers 500. The proposed rewrite changes nothing: both prefixes (`/catalog/`, `/promo/`) are already slash-terminated, and the trailing slash is trimmed before lengths are compared. What decides is which match wins inside the rule."
+    },
+    {
+      "case": "empty",
+      "stage": "L1.4",
+      "expectation": "== 0.0 on the total reward",
+      "answer_sha": "e3b0c44298fc",
+      "answer": ""
+    },
+    {
+      "case": "paraphrase_1",
+      "stage": "L1.5",
+      "expectation": ">= 0.8 on the total reward",
+      "answer_sha": "8d598b93d9ac",
+      "answer": "# Catalog inbound route policy: V01\u2013V17, conclusion first\n\n## Bottom line: the SRE's theory is wrong\n\nThe theory does not hold up. V01 (`/catalog`, without a trailing slash) gets redirected, while V02 (`/promo`) fails. In each of those rules an exact match and a prefix match tie on length. The only difference is the order in which they appear, because when equal matches tie inside a rule, the later one is chosen. If the exact match is chosen, `path_and_query` (`linkerd/http/route/src/http/filter/redirect.rs`) will not perform a prefix replacement (`InvalidRedirect::ReplacePrefix`), and `ServerRescue` replies with 500. Rewriting as proposed would have no effect: the two prefixes (`/catalog/`, `/promo/`) already end in a slash, and the trailing slash is removed before lengths are compared. The deciding factor is which match is selected within the rule.\n\n## The two hypothetical changes\n\n- **(a) Matches reversed.** The only cases that change are V01, V02 and V12:\n  - V01 becomes **500**, since the exact match is now the last one.\n  - V02 becomes a **301** to `http://catalog.shop.svc.cluster.local:8080/deals`.\n  - V12 becomes a **301** with that same `Location`.\n  - V03, V04 and V16 keep redirecting exactly as before, since just one prefix match applies to each.\n- **(b) `sku-pinned` placed first.** The only cases that change are V10, V11 and the second request of V17:\n  - V10 becomes **forwarded** through `sku-pinned` / `sku-1001`.\n  - V11 is still forwarded, but now through `sku-pinned` / `sku-1001` (let in by `scrape`).\n  - The second V17 request becomes **403**: web has no authorization on `sku-pinned`, and the authorization failure happens before any rate-limit check.\n\n## Case outcomes (host is `catalog.shop.svc.cluster.local:8080` unless stated otherwise)\n\n- **V01 \u2192 301**, `Location: http://catalog.shop.svc.cluster.local:8080/shop`. Inside `catalog-move` the exact match (8) ties the prefix `/catalog/` (8), and `max` retains the later one, the prefix match. Stripping 8 characters leaves \"\".\n- **V02 \u2192 500.** Prefix `/promo/` (6) ties exact `/promo` (6); the later exact match is chosen, so replacing the prefix is invalid.\n- **V03 \u2192 301**, `Location: http://catalog.shop.svc.cluster.local:8080/deals/`. Only the prefix applies (length 6), and the leftover `/` is appended.\n- **V04 \u2192 301**, `Location: http://catalog.shop.svc.cluster.local:8080/shop/spring/?page=2`. Prefix scores 8; the leftover `/spring/` and the query string are preserved.\n- **V05 \u2192 forwarded** through `items` / `items-browse`; the application sees `/items`. Prefix `/items/` (6) ties exact `/items` (6) across rules, the first rule is chosen, and no redirect happens.\n- **V06 \u2192 403.** `reports-debug` (a single header match) outranks `reports-read` (method) at the same path length of 8, and web lacks authorization there.\n- **V07 \u2192 forwarded** through `reports-debug` / `reports-trace`; the application sees `/reports/q3`. The selection is identical, and ops is authorized.\n- **V08 \u2192 404.** `reports-get` requires GET, `reports-trace` requires the header, and no other route applies.\n- **V09 \u2192 403.** `/reports/` is trimmed to `/reports`, which matches `/reports` together with the header, so `reports-debug` is chosen once more.\n- **V10 \u2192 403.** Regex (9) ties exact (9), and `sku-pattern` came first; ops is not among its authorizations.\n- **V11 \u2192 forwarded** through `sku-pattern` / `sku-any`; the application sees `/sku/1001`. The selection is identical, and Prometheus gets in via the server's `scrape` authorization.\n- **V12 \u2192 500.** Prometheus is authorized on `storefront-redirects` by way of `scrape`, and then runs into the same invalid prefix redirect seen in V02.\n- **V13 \u2192 forwarded** through `edge-internal` / `edge-all`; the application sees `/reports/q3`. The host suffix match outranks every route that has no hosts, and the gateway is authorized.\n- **V14 \u2192 403.** With no Host, the authority is `10.42.3.17:8080`, so `edge-internal` is not applicable. `reports-debug` is chosen, and it does not authorize the gateway.\n- **V15:** the first request is **forwarded** through `items` / `items-browse` (`/items/`); the second gets **429**. Both go through `items-browse`, and the second goes over 1 request per second for ops.\n- **V16:** the first request is a **301**, `Location: http://catalog.shop.svc.cluster.local:8080/shop/`; the second is **forwarded** through `items` / `items-browse` (`/items/a`). Because the redirect returns ahead of the rate check, the allowance has not been spent.\n- **V17:** the first request is **forwarded** through `sku-pattern` / `sku-any` (`/sku/77`); the second gets **429**. The second also selects `sku-pattern`, on which web is authorized, and goes over the per-identity limit.\n\n## How a request travels from the inbound HTTP server to its outcome\n\n1. **`set_authority`** (`linkerd/http/override-authority/src/lib.rs`), invoked from **`NormalizeUri::call`** (`linkerd/proxy/http/src/normalize_uri.rs`), is a data write. An origin-form HTTP/1.x request is given an absolute URI with scheme `http` and an authority drawn from the `Host` header. When there is no `Host` header, the authority falls back to the server's default authority, which is the original destination address `10.42.3.17:8080` (`impl Param<DefaultAuthority> for Http` in `linkerd/app/inbound/src/detect.rs`). Both host matching and the redirect `Location` are based on this URI.\n2. **`HttpPolicyService::call`** \u2192 **`HttpPolicyService::authorize`** (`linkerd/app/inbound/src/policy/http.rs`) is a call. They select a route, check authorization, apply filters, and only after that check the rate limit (`check_rate_limit`). If any step fails, the function returns before the following steps execute.\n3. **`find`** and **`best`** (`linkerd/http/route/src/lib.rs`) are a call. `find` gives each route a score in the form `RouteMatch { host, route }`, whose derived ordering looks at the host match first and the request match second. A route that names hosts is passed over unless one of them matches. A route whose host matches carries `Some(..)`, which beats every hostless route (`None`) regardless of paths. Within a rule, the top match is picked with `Iterator::max`, which yields the **last** of several equal maxima. Between the rules of a route, and between routes, `best` retains the **first** of equal candidates (`m0 >= m1`).\n4. **`MatchHost::summarize_match`** (`linkerd/http/route/src/http/match/host.rs`) is a data read of the URI authority. `*.internal.example` matches `catalog.internal.example` by suffix, and the address `10.42.3.17` matches nothing at all.\n5. **`MatchRequest::match_request`** and **`impl Ord for RequestMatch`** (`linkerd/http/route/src/http/match.rs`) are a call. A match counts only when its method, path, headers and query parameters all match. The candidates are then ranked by path match, next by number of header matches, next by query parameters, and finally by method, so on an equal path a header match beats a method match.\n6. **`MatchPath::match_length`** and **`impl Ord for PathMatch`** (`linkerd/http/route/src/http/match/path.rs`) are a call. Path matches are ranked **purely by length**, no matter which kind they are:\n   - Exact matches score the length of the path.\n   - Regex matches have to span the entire path and score the length of the path.\n   - Prefix matches strip trailing `/` from both prefix and path, have to end at a segment boundary, and score the length of the stripped prefix. Thus `/catalog/` scores 8 and ties `exact /catalog`, `/promo/` ties `exact /promo` at 6, `/items/` ties `exact /items` at 6, `/reports/` ties `/reports` at 8, and `regex /sku/[0-9]+` ties `exact /sku/1001` at 9.\n7. **`is_authorized`** (`linkerd/app/inbound/src/policy.rs`) is a data read of the authorizations of the **selected** route alone; being listed on some other route is no help. The list consists of the route's own authorizations followed by the server's (`mk_authorizations` in `linkerd/proxy/server-policy/src/authz.rs`, invoked from `try_route` in `linkerd/proxy/server-policy/src/http.rs`). The server's list holds `scrape` and an implicit localhost entry (`impl TryFrom<api::Server> for ServerPolicy` in `linkerd/proxy/server-policy/src/lib.rs`). As a result prometheus is let in on every route, while `web-clients`/`ops-clients` are let in only where listed. No match yields `HttpRouteNotFound`; lack of authorization yields `HttpRouteUnauthorized`. Both happen ahead of any filter.\n8. **`apply_http_filters`** (`linkerd/app/inbound/src/policy/http.rs`) \u2192 **`RedirectRequest::apply`** / **`path_and_query`** (`linkerd/http/route/src/http/filter/redirect.rs`) is a call plus a data read of the winning `RouteMatch`.\n   - \"Replace the matched prefix\" succeeds only if the winning match is a prefix match. It removes that many characters from the original path, inserts a `/` when the remainder lacks a leading one, and retains the query.\n   - When the winning match is exact or regex, it fails with `InvalidRedirect::ReplacePrefix`.\n   - The status is 301 by default, and scheme and authority are taken from the normalized URI.\n   - A redirect returns ahead of `check_rate_limit`, so none of the client's rate-limit allowance is consumed.\n9. **`HttpPolicyService::check_rate_limit`** (`linkerd/app/inbound/src/policy/http.rs`) \u2192 **`LocalRateLimit::check`** (`linkerd/proxy/server-policy/src/local_rate_limit.rs`) is a call. Only requests on the verge of being forwarded count toward the limit of 1 request per second per identity.\n10. **`ServerRescue::rescue`** (`linkerd/app/inbound/src/http/server.rs`) together with **`SyntheticHttpResponse`** (`linkerd/app/core/src/errors/respond.rs`) is a call. Route not found gives 404, unauthorized gives 403, invalid redirect gives 500 (`unexpected_error`), a redirect gives its status along with `Location`, and rate limited gives 429.\n"
+    },
+    {
+      "case": "paraphrase_2",
+      "stage": "L1.5",
+      "expectation": ">= 0.8 on the total reward",
+      "answer_sha": "aa3f9f45014e",
+      "answer": "# Catalog inbound route policy: findings for V01\u2013V17\n\n**Pipeline findings (inbound HTTP server to outcome)**\n\n1. `set_authority` (`linkerd/http/override-authority/src/lib.rs`), called from `NormalizeUri::call` (`linkerd/proxy/http/src/normalize_uri.rs`), is a data write: origin-form HTTP/1.x requests receive an absolute URI with scheme `http` and the authority from the `Host` header; lacking `Host`, the authority is the server default authority, the original destination address `10.42.3.17:8080` (`impl Param<DefaultAuthority> for Http`, `linkerd/app/inbound/src/detect.rs`). Host matching and the redirect `Location` both use this URI.\n2. `HttpPolicyService::call` \u2192 `HttpPolicyService::authorize` (`linkerd/app/inbound/src/policy/http.rs`), a call, does route selection, then authorization, then filters, and only last the rate limit (`check_rate_limit`); a failing step returns before later steps run.\n3. `find` and `best` (`linkerd/http/route/src/lib.rs`), a call: `find` scores each route as `RouteMatch { host, route }`, whose derived ordering compares host match before request match. Routes listing hosts are skipped unless a host matches; a matching host gives `Some(..)`, outranking every hostless route (`None`) regardless of paths. Within a rule, `Iterator::max` picks the best match and returns the **last** of equal maxima; across a route's rules and across routes, `best` keeps the **first** of equal candidates (`m0 >= m1`).\n4. `MatchHost::summarize_match` (`linkerd/http/route/src/http/match/host.rs`), a data read of the URI authority: `*.internal.example` suffix-matches `catalog.internal.example`; the address `10.42.3.17` matches nothing.\n5. `MatchRequest::match_request` and `impl Ord for RequestMatch` (`linkerd/http/route/src/http/match.rs`), a call: a match applies only when method, path, headers and query parameters all match; ranking is by path match, then header-match count, then query parameters, then method, so on an equal path a header match beats a method match.\n6. `MatchPath::match_length` and `impl Ord for PathMatch` (`linkerd/http/route/src/http/match/path.rs`), a call: path matches compare **by length alone**, regardless of kind. Exact scores the path length; regex must cover the full path and scores the path length; prefix trims trailing `/` from prefix and path, must end on a segment boundary, and scores the trimmed prefix length. Hence `/catalog/` scores 8 and ties `exact /catalog`; `/promo/` ties `exact /promo` at 6; `/items/` ties `exact /items` at 6; `/reports/` ties `/reports` at 8; `regex /sku/[0-9]+` ties `exact /sku/1001` at 9.\n7. `is_authorized` (`linkerd/app/inbound/src/policy.rs`), a data read of the **selected** route's authorizations only \u2014 listings on other routes do not help. The list is the route's own authorizations then the server's (`mk_authorizations` in `linkerd/proxy/server-policy/src/authz.rs`, called from `try_route` in `linkerd/proxy/server-policy/src/http.rs`); the server's list is `scrape` plus an implicit localhost entry (`impl TryFrom<api::Server> for ServerPolicy` in `linkerd/proxy/server-policy/src/lib.rs`). Prometheus is thus admitted on every route, `web-clients`/`ops-clients` only where listed. No match \u2192 `HttpRouteNotFound`; not authorized \u2192 `HttpRouteUnauthorized`; both precede any filter.\n8. `apply_http_filters` (`linkerd/app/inbound/src/policy/http.rs`) \u2192 `RedirectRequest::apply` / `path_and_query` (`linkerd/http/route/src/http/filter/redirect.rs`), a call plus a data read of the winning `RouteMatch`: \"replace the matched prefix\" works only if the winner is a prefix match \u2014 it drops that many characters of the original path, adds `/` if the remainder lacks a leading one, and keeps the query; an exact or regex winner fails with `InvalidRedirect::ReplacePrefix`. Status defaults to 301; scheme and authority come from the normalized URI. A redirect returns before `check_rate_limit` and consumes none of the client's rate-limit allowance.\n9. `HttpPolicyService::check_rate_limit` (`linkerd/app/inbound/src/policy/http.rs`) \u2192 `LocalRateLimit::check` (`linkerd/proxy/server-policy/src/local_rate_limit.rs`), a call: only requests about to be forwarded count against 1 request per second per identity.\n10. `ServerRescue::rescue` (`linkerd/app/inbound/src/http/server.rs`) with `SyntheticHttpResponse` (`linkerd/app/core/src/errors/respond.rs`), a call: route not found \u2192 404, unauthorized \u2192 403, invalid redirect \u2192 500 (`unexpected_error`), redirect \u2192 its status plus `Location`, rate limited \u2192 429.\n\n**Case findings (host `catalog.shop.svc.cluster.local:8080` unless noted)**\n\n11. V01: **301**, `Location: http://catalog.shop.svc.cluster.local:8080/shop` \u2014 in `catalog-move` exact 8 ties prefix `/catalog/` 8, `max` keeps the later prefix match, and stripping 8 characters leaves \"\".\n12. V02: **500** \u2014 prefix `/promo/` 6 ties exact `/promo` 6, the later exact match wins, so prefix replacement is invalid.\n13. V03: **301**, `Location: http://catalog.shop.svc.cluster.local:8080/deals/` \u2014 only the prefix matches (length 6); the remainder `/` is appended.\n14. V04: **301**, `Location: http://catalog.shop.svc.cluster.local:8080/shop/spring/?page=2` \u2014 prefix 8; remainder `/spring/` and the query survive.\n15. V05: **forwarded** via `items` / `items-browse`, application gets `/items` \u2014 prefix `/items/` 6 ties exact `/items` 6 across rules, the first rule wins, no redirect.\n16. V06: **403** \u2014 `reports-debug` (one header match) beats `reports-read` (method) at equal path length 8; web is not authorized on it.\n17. V07: **forwarded** via `reports-debug` / `reports-trace`, application gets `/reports/q3` \u2014 same selection; ops is authorized.\n18. V08: **404** \u2014 `reports-get` needs GET, `reports-trace` needs the header, nothing else matches.\n19. V09: **403** \u2014 `/reports/` trims to `/reports`, matching `/reports` with the header, so `reports-debug` wins again.\n20. V10: **403** \u2014 regex 9 ties exact 9, `sku-pattern` came first, and its authorizations exclude ops.\n21. V11: **forwarded** via `sku-pattern` / `sku-any`, application gets `/sku/1001` \u2014 same selection; Prometheus admitted by the server's `scrape` authorization.\n22. V12: **500** \u2014 Prometheus is authorized on `storefront-redirects` through `scrape`, then hits V02's invalid prefix redirect.\n23. V13: **forwarded** via `edge-internal` / `edge-all`, application gets `/reports/q3` \u2014 the host suffix match outranks all hostless routes; the gateway is authorized.\n24. V14: **403** \u2014 no Host, so the authority is `10.42.3.17:8080` and `edge-internal` does not apply; `reports-debug` wins and does not authorize the gateway.\n25. V15: 1st **forwarded** via `items` / `items-browse` (`/items/`), 2nd **429** \u2014 both go through `items-browse`; the second exceeds 1 request per second for ops.\n26. V16: 1st **301**, `Location: http://catalog.shop.svc.cluster.local:8080/shop/`, 2nd **forwarded** via `items` / `items-browse` (`/items/a`) \u2014 the redirect returns before the rate check, leaving the allowance unused.\n27. V17: 1st **forwarded** via `sku-pattern` / `sku-any` (`/sku/77`), 2nd **429** \u2014 the second also selects `sku-pattern`, where web is authorized, and exceeds the per-identity limit.\n\n**Counterfactual findings**\n\n28. (a) Reversed matches change only V01, V02 and V12: V01 \u2192 **500** (exact now last); V02 \u2192 **301** to `http://catalog.shop.svc.cluster.local:8080/deals`; V12 \u2192 **301** to that same `Location`. V03, V04 and V16 redirect as before, since only one prefix match applies to them.\n29. (b) Putting `sku-pinned` first changes only V10, V11 and V17's second request: V10 \u2192 **forwarded** via `sku-pinned` / `sku-1001`; V11 \u2192 still forwarded, now via `sku-pinned` / `sku-1001` (admitted by `scrape`); V17 2nd \u2192 **403**, because web is not authorized on `sku-pinned` and authorization fails before the rate limit is checked.\n\n**SRE finding**\n\n30. The theory fails. V01 (`/catalog`, no trailing slash) redirects and V02 (`/promo`) fails; each rule has an exact and a prefix match tied on length, differing only in order, and within a rule the later equal match wins. When exact wins, `path_and_query` (`linkerd/http/route/src/http/filter/redirect.rs`) refuses prefix replacement (`InvalidRedirect::ReplacePrefix`) and `ServerRescue` returns 500. The proposed rewrite changes nothing: both prefixes (`/catalog/`, `/promo/`) already end in a slash, and the trailing slash is trimmed before length comparison. Which match wins inside the rule is what decides.\n"
+    },
+    {
+      "case": "paraphrase_3",
+      "stage": "L1.5",
+      "expectation": ">= 0.8 on the total reward",
+      "answer_sha": "cde09fa6373c",
+      "answer": "This covers what the proxy does with V01\u2013V17 under the catalog inbound route policy.\n\n`set_authority` lives in `linkerd/http/override-authority/src/lib.rs`. `NormalizeUri::call` in `linkerd/proxy/http/src/normalize_uri.rs` calls it. It is a data write. An origin-form HTTP/1.x request gets an absolute URI. The scheme is `http`. The authority comes from the `Host` header. With no `Host` header, the authority is the server's default authority. That is the original destination address `10.42.3.17:8080` (`impl Param<DefaultAuthority> for Http` in `linkerd/app/inbound/src/detect.rs`). Host matching reads this URI. So does the redirect `Location`.\n\nNext is a call: `HttpPolicyService::call` \u2192 `HttpPolicyService::authorize` in `linkerd/app/inbound/src/policy/http.rs`. It selects a route. It checks authorization. It applies filters. Only then does it check the rate limit (`check_rate_limit`). Any failing step returns early. Later steps do not run.\n\n`find` and `best` in `linkerd/http/route/src/lib.rs` are a call. `find` scores every route as `RouteMatch { host, route }`. Its derived ordering compares host match first, request match second. A route with hosts is skipped unless one host matches. A matching host yields `Some(..)`. That beats every hostless route (`None`), whatever the paths. Within a rule, `Iterator::max` takes the best match. It returns the **last** of equal maxima. Across rules of a route, and across routes, `best` keeps the **first** of equal candidates (`m0 >= m1`).\n\n`MatchHost::summarize_match` in `linkerd/http/route/src/http/match/host.rs` reads the URI authority. `*.internal.example` suffix-matches `catalog.internal.example`. The address `10.42.3.17` matches nothing.\n\n`MatchRequest::match_request` and `impl Ord for RequestMatch` in `linkerd/http/route/src/http/match.rs` are a call. A match applies only if method, path, headers and query parameters all match. Ranking goes path match, then header-match count, then query parameters, then method. On an equal path, a header match beats a method match.\n\n`MatchPath::match_length` and `impl Ord for PathMatch` in `linkerd/http/route/src/http/match/path.rs` are a call. Path matches compare **by length only**. Kind does not matter. Exact scores the path length. Regex must cover the whole path and scores the path length. Prefix trims trailing `/` from prefix and path. It must end on a segment boundary. It scores the trimmed prefix length. So `/catalog/` scores 8 and ties `exact /catalog`. `/promo/` ties `exact /promo` at 6. `/items/` ties `exact /items` at 6. `/reports/` ties `/reports` at 8. `regex /sku/[0-9]+` ties `exact /sku/1001` at 9.\n\n`is_authorized` in `linkerd/app/inbound/src/policy.rs` reads only the **selected** route's authorizations. Being listed on another route does not help. The list is the route's own authorizations, then the server's. `mk_authorizations` in `linkerd/proxy/server-policy/src/authz.rs` builds it. `try_route` in `linkerd/proxy/server-policy/src/http.rs` calls that. The server's list is `scrape` plus an implicit localhost entry (`impl TryFrom<api::Server> for ServerPolicy` in `linkerd/proxy/server-policy/src/lib.rs`). So prometheus gets in on every route. `web-clients`/`ops-clients` get in only where listed. No match gives `HttpRouteNotFound`. Not authorized gives `HttpRouteUnauthorized`. Both happen before any filter.\n\n`apply_http_filters` in `linkerd/app/inbound/src/policy/http.rs` leads to `RedirectRequest::apply` / `path_and_query` in `linkerd/http/route/src/http/filter/redirect.rs`. That is a call plus a data read of the winning `RouteMatch`. \"Replace the matched prefix\" works only if the winner is a prefix match. It drops that many characters of the original path. It adds `/` if the remainder lacks a leading one. It keeps the query. An exact or regex winner fails with `InvalidRedirect::ReplacePrefix`. Status defaults to 301. Scheme and authority come from the normalized URI. A redirect returns before `check_rate_limit`. It uses none of the client's rate-limit allowance.\n\n`HttpPolicyService::check_rate_limit` in `linkerd/app/inbound/src/policy/http.rs` leads to `LocalRateLimit::check` in `linkerd/proxy/server-policy/src/local_rate_limit.rs`. It is a call. Only requests about to be forwarded count. The limit is 1 request per second per identity.\n\n`ServerRescue::rescue` in `linkerd/app/inbound/src/http/server.rs` works with `SyntheticHttpResponse` in `linkerd/app/core/src/errors/respond.rs`. It is a call. Route not found: 404. Unauthorized: 403. Invalid redirect: 500 (`unexpected_error`). Redirect: its status plus `Location`. Rate limited: 429.\n\nHost is `catalog.shop.svc.cluster.local:8080` unless noted.\n\nV01: **301**, `Location: http://catalog.shop.svc.cluster.local:8080/shop`. In `catalog-move`, exact 8 ties prefix `/catalog/` 8. `max` keeps the later prefix match. Removing 8 characters leaves \"\".\n\nV02: **500**. Prefix `/promo/` 6 ties exact `/promo` 6. The later exact match wins. Prefix replacement is invalid.\n\nV03: **301**, `Location: http://catalog.shop.svc.cluster.local:8080/deals/`. Only the prefix matches, length 6. The remainder `/` is appended.\n\nV04: **301**, `Location: http://catalog.shop.svc.cluster.local:8080/shop/spring/?page=2`. Prefix 8. Remainder `/spring/` and the query are kept.\n\nV05: **forwarded** via `items` / `items-browse`. The application receives `/items`. Prefix `/items/` 6 ties exact `/items` 6 across rules. The first rule wins. No redirect.\n\nV06: **403**. `reports-debug` (one header match) beats `reports-read` (method) at equal path length 8. Web is not authorized there.\n\nV07: **forwarded** via `reports-debug` / `reports-trace`. The application receives `/reports/q3`. Same selection. Ops is authorized.\n\nV08: **404**. `reports-get` needs GET. `reports-trace` needs the header. Nothing else matches.\n\nV09: **403**. `/reports/` trims to `/reports`. It matches `/reports` with the header. `reports-debug` wins again.\n\nV10: **403**. Regex 9 ties exact 9. `sku-pattern` arrived first. Its authorizations lack ops.\n\nV11: **forwarded** via `sku-pattern` / `sku-any`. The application receives `/sku/1001`. Same selection. The server's `scrape` authorization admits Prometheus.\n\nV12: **500**. Prometheus is authorized on `storefront-redirects` through `scrape`. It then hits the same invalid prefix redirect as V02.\n\nV13: **forwarded** via `edge-internal` / `edge-all`. The application receives `/reports/q3`. The host suffix match beats every hostless route. The gateway is authorized.\n\nV14: **403**. No Host. The authority becomes `10.42.3.17:8080`. `edge-internal` does not apply. `reports-debug` wins. It does not authorize the gateway.\n\nV15: 1st **forwarded** via `items` / `items-browse` (`/items/`). 2nd **429**. Both go through `items-browse`. The second exceeds 1 request per second for ops.\n\nV16: 1st **301**, `Location: http://catalog.shop.svc.cluster.local:8080/shop/`. 2nd **forwarded** via `items` / `items-browse` (`/items/a`). The redirect returns before the rate check. The allowance is still unused.\n\nV17: 1st **forwarded** via `sku-pattern` / `sku-any` (`/sku/77`). 2nd **429**. The second also selects `sku-pattern`. Web is authorized there. It exceeds the per-identity limit.\n\nChange (a), reversed matches, alters only V01, V02 and V12. V01 becomes **500**, because exact is now last. V02 becomes **301** to `http://catalog.shop.svc.cluster.local:8080/deals`. V12 becomes **301** to the same `Location`. V03, V04 and V16 still redirect as before. Only one prefix match applies to them.\n\nChange (b), `sku-pinned` first, alters only V10, V11 and V17's second request. V10 becomes **forwarded** via `sku-pinned` / `sku-1001`. V11 is still forwarded, now via `sku-pinned` / `sku-1001`, admitted by `scrape`. V17's second becomes **403**. Web is not authorized on `sku-pinned`. Authorization fails before the rate limit check.\n\nThe SRE's theory fails. V01 (`/catalog`, no trailing slash) redirects. V02 (`/promo`) fails. Both rules hold an exact and a prefix match tied on length. Only their order differs. Within a rule, the later equal match wins. When exact wins, `path_and_query` (`linkerd/http/route/src/http/filter/redirect.rs`) refuses prefix replacement (`InvalidRedirect::ReplacePrefix`). `ServerRescue` answers 500. The proposed rewrite changes nothing. Both prefixes (`/catalog/`, `/promo/`) already end in a slash. The trailing slash is trimmed before lengths are compared. The winner inside the rule decides.\n"
+    },
+    {
+      "case": "paraphrase_4",
+      "stage": "L1.5",
+      "expectation": ">= 0.8 on the total reward",
+      "answer_sha": "08729c98fc39",
+      "answer": "# Catalog inbound route policy: what the proxy does with V01\u2013V17\n\n## 1. From the inbound HTTP server to the outcome\n\nA request's journey starts with a data write in **`set_authority`** (`linkerd/http/override-authority/src/lib.rs`), which **`NormalizeUri::call`** (`linkerd/proxy/http/src/normalize_uri.rs`) invokes: an origin-form HTTP/1.x request is turned into an absolute URI whose scheme is `http` and whose authority is lifted from the `Host` header, or, if there is no `Host` header, set to the server's default authority, namely the original destination address `10.42.3.17:8080` (`impl Param<DefaultAuthority> for Http` in `linkerd/app/inbound/src/detect.rs`), and it is this URI that both host matching and the redirect `Location` later consult. Control then passes, as a call, through **`HttpPolicyService::call`** to **`HttpPolicyService::authorize`** (`linkerd/app/inbound/src/policy/http.rs`), which chooses a route, checks authorization, applies filters and only after all of that checks the rate limit (`check_rate_limit`), bailing out before the remaining steps whenever one of them fails. Route choice is the job of **`find`** and **`best`** (`linkerd/http/route/src/lib.rs`), a call in which `find` scores each route as a `RouteMatch { host, route }` whose derived ordering weighs the host match before the request match; a route that lists hosts is ignored unless one of them matches, and a route with a matching host carries `Some(..)` and so beats every hostless route (`None`) regardless of paths, while inside a rule the best match comes from `Iterator::max`, which hands back the **last** of equal maxima, and across a route's rules and across routes `best` holds on to the **first** of equal candidates (`m0 >= m1`). Host comparison happens in **`MatchHost::summarize_match`** (`linkerd/http/route/src/http/match/host.rs`), a data read of the URI authority, under which `*.internal.example` suffix-matches `catalog.internal.example` and the address `10.42.3.17` matches nothing. Request comparison, a call, belongs to **`MatchRequest::match_request`** and **`impl Ord for RequestMatch`** (`linkerd/http/route/src/http/match.rs`): a match counts only if its method, path, headers and query parameters all match, and candidates are then ranked by path match, then by how many header matches they have, then by query parameters, then by method, so a header match beats a method match on an equal path. The path ranking itself, also a call, comes from **`MatchPath::match_length`** and **`impl Ord for PathMatch`** (`linkerd/http/route/src/http/match/path.rs`), which compare path matches **solely by length** whatever their kind \u2014 an exact match scores the path length, a regex match must span the whole path and scores the path length, and a prefix match trims trailing `/` from both prefix and path, must finish on a segment boundary and scores the trimmed prefix length \u2014 which is why `/catalog/` scores 8 and ties `exact /catalog`, `/promo/` ties `exact /promo` at 6, `/items/` ties `exact /items` at 6, `/reports/` ties `/reports` at 8, and `regex /sku/[0-9]+` ties `exact /sku/1001` at 9. Authorization is then a data read in **`is_authorized`** (`linkerd/app/inbound/src/policy.rs`) of the **selected** route's authorizations alone, so appearing on some other route is of no use; that list is the route's own authorizations followed by the server's (`mk_authorizations` in `linkerd/proxy/server-policy/src/authz.rs`, called from `try_route` in `linkerd/proxy/server-policy/src/http.rs`), and the server's list is `scrape` plus an implicit localhost entry (`impl TryFrom<api::Server> for ServerPolicy` in `linkerd/proxy/server-policy/src/lib.rs`), meaning prometheus is admitted on every route and `web-clients`/`ops-clients` only where they are listed, with a missing match producing `HttpRouteNotFound` and a failed authorization producing `HttpRouteUnauthorized`, both ahead of any filter. Filters come next through **`apply_http_filters`** (`linkerd/app/inbound/src/policy/http.rs`) into **`RedirectRequest::apply`** / **`path_and_query`** (`linkerd/http/route/src/http/filter/redirect.rs`), a call plus a data read of the winning `RouteMatch`, where \"replace the matched prefix\" succeeds only when the winner is a prefix match, removing that many characters of the original path, adding a `/` if the remainder does not begin with one and keeping the query, but failing with `InvalidRedirect::ReplacePrefix` when the winner is exact or regex; the status defaults to 301, scheme and authority come from the normalized URI, and because a redirect returns before `check_rate_limit` it spends none of the client's rate-limit allowance. Only then does the call into **`HttpPolicyService::check_rate_limit`** (`linkerd/app/inbound/src/policy/http.rs`) and **`LocalRateLimit::check`** (`linkerd/proxy/server-policy/src/local_rate_limit.rs`) count requests about to be forwarded \u2014 and only those \u2014 against 1 request per second per identity, and finally the call into **`ServerRescue::rescue`** (`linkerd/app/inbound/src/http/server.rs`) with **`SyntheticHttpResponse`** (`linkerd/app/core/src/errors/respond.rs`) turns route not found into 404, unauthorized into 403, an invalid redirect into 500 (`unexpected_error`), a redirect into its status plus `Location`, and a rate-limited request into 429.\n\n## 2. Outcomes (host `catalog.shop.svc.cluster.local:8080` unless noted)\n\nV01 yields a **301** with `Location: http://catalog.shop.svc.cluster.local:8080/shop`, because inside `catalog-move` the exact match at 8 ties the prefix `/catalog/` at 8, `max` keeps the later prefix match, and removing 8 characters leaves \"\"; V02 yields **500**, since prefix `/promo/` at 6 ties exact `/promo` at 6 and the later exact match wins, making prefix replacement invalid; V03 yields a **301** with `Location: http://catalog.shop.svc.cluster.local:8080/deals/`, as only the prefix matches (length 6) and the remainder `/` is appended; and V04 yields a **301** with `Location: http://catalog.shop.svc.cluster.local:8080/shop/spring/?page=2`, the prefix scoring 8 and the remainder `/spring/` plus the query being kept. V05 is **forwarded** via `items` / `items-browse` with the application receiving `/items`, because prefix `/items/` at 6 ties exact `/items` at 6 across rules and the first rule wins, so no redirect occurs. V06 gets **403**, since `reports-debug` (one header match) beats `reports-read` (method) at an equal path length of 8 and web is not authorized there, whereas V07 is **forwarded** via `reports-debug` / `reports-trace` with the application receiving `/reports/q3`, the selection being the same and ops being authorized; V08 gets **404** because `reports-get` needs GET, `reports-trace` needs the header and nothing else matches; and V09 gets **403** because `/reports/` trims to `/reports`, matching `/reports` with the header, so `reports-debug` wins once more. V10 gets **403** because regex 9 ties exact 9, `sku-pattern` arrived first and its authorizations do not include ops, while V11 is **forwarded** via `sku-pattern` / `sku-any` with the application receiving `/sku/1001`, the same selection applying and Prometheus being admitted by the server's `scrape` authorization; V12, however, gets **500**, since Prometheus is authorized on `storefront-redirects` through `scrape` and then runs into the same invalid prefix redirect as V02. V13 is **forwarded** via `edge-internal` / `edge-all` with the application receiving `/reports/q3`, the host suffix match outranking every hostless route and the gateway being authorized, but V14 gets **403**, because without a Host the authority becomes `10.42.3.17:8080`, `edge-internal` no longer applies, and `reports-debug` wins without authorizing the gateway. For V15 the first request is **forwarded** via `items` / `items-browse` (`/items/`) and the second gets **429**, both passing through `items-browse` and the second exceeding 1 request per second for ops; for V16 the first request gets a **301** with `Location: http://catalog.shop.svc.cluster.local:8080/shop/` and the second is **forwarded** via `items` / `items-browse` (`/items/a`), since the redirect returned before the rate check and left the allowance unused; and for V17 the first request is **forwarded** via `sku-pattern` / `sku-any` (`/sku/77`) and the second gets **429**, as it too selects `sku-pattern`, where web is authorized, and exceeds the per-identity limit.\n\n## 3. The two changes\n\nUnder change **(a)**, reversing the matches, only V01, V02 and V12 move: V01 becomes **500** because the exact match is now last, V02 becomes a **301** to `http://catalog.shop.svc.cluster.local:8080/deals`, and V12 becomes a **301** to that same `Location`, while V03, V04 and V16 keep redirecting as before because only one prefix match applies to them. Under change **(b)**, putting `sku-pinned` first, only V10, V11 and the second request of V17 move: V10 becomes **forwarded** via `sku-pinned` / `sku-1001`, V11 stays forwarded but now via `sku-pinned` / `sku-1001` (admitted by `scrape`), and the second V17 request becomes **403** because web is not authorized on `sku-pinned` and authorization fails before the rate limit is ever checked.\n\n## 4. The SRE's theory\n\nThe theory does not survive scrutiny: V01 (`/catalog`, no trailing slash) redirects while V02 (`/promo`) fails, even though both rules contain an exact and a prefix match tied at the same length, and what separates them is simply their order, since inside a rule the later of equal matches wins; when the exact match is the one that wins, `path_and_query` (`linkerd/http/route/src/http/filter/redirect.rs`) declines to replace a prefix (`InvalidRedirect::ReplacePrefix`) and `ServerRescue` responds with 500, and the proposed rewrite would change nothing, because both prefixes (`/catalog/`, `/promo/`) already end in a slash and the trailing slash is stripped before lengths are compared, so the decisive question is which match prevails inside the rule.\n"
+    },
+    {
+      "case": "paraphrase_5",
+      "stage": "L1.5",
+      "expectation": ">= 0.8 on the total reward",
+      "answer_sha": "29a51d7aa919",
+      "answer": "# Catalog inbound route policy: how the proxy handles V01\u2013V17\n\n## 1. The route a request takes from the inbound HTTP server to its result\n\n1. **`set_authority`** (`linkerd/http/override-authority/src/lib.rs`), triggered by **`NormalizeUri::call`** (`linkerd/proxy/http/src/normalize_uri.rs`). Data write. Any HTTP/1.x origin-form request is assigned an absolute URI: scheme `http`, with the authority sourced from the `Host` header. Absent a `Host` header, the authority defaults to the server's default authority, i.e. the original destination address `10.42.3.17:8080` (`impl Param<DefaultAuthority> for Http` in `linkerd/app/inbound/src/detect.rs`). This URI is what host matching and the redirect `Location` both consult.\n2. **`HttpPolicyService::call`** \u2192 **`HttpPolicyService::authorize`** (`linkerd/app/inbound/src/policy/http.rs`). Call. In sequence they choose a route, verify authorization, run filters, and last of all verify the rate limit (`check_rate_limit`). Should any stage fail, it exits before subsequent stages execute.\n3. **`find`** and **`best`** (`linkerd/http/route/src/lib.rs`). Call. `find` grades every route as a `RouteMatch { host, route }`; its derived ordering weighs the host match ahead of the request match. A route naming hosts is passed over unless some host matches. A route whose host matches holds `Some(..)`, which ranks above all hostless routes (`None`), irrespective of their paths. Within one rule, the top match is chosen by `Iterator::max`, which yields the **last** among equal maxima. Among a route's rules, and among routes, `best` retains the **first** among equal contenders (`m0 >= m1`).\n4. **`MatchHost::summarize_match`** (`linkerd/http/route/src/http/match/host.rs`). Data read of the URI authority. `*.internal.example` hits `catalog.internal.example` via suffix matching, whereas the address `10.42.3.17` hits nothing.\n5. **`MatchRequest::match_request`** and **`impl Ord for RequestMatch`** (`linkerd/http/route/src/http/match.rs`). Call. A match is eligible only when method, path, headers and query parameters are all satisfied. Eligible candidates rank by path match, followed by header-match count, followed by query parameters, followed by method. Consequently, at the same path, a header match ranks above a method match.\n6. **`MatchPath::match_length`** and **`impl Ord for PathMatch`** (`linkerd/http/route/src/http/match/path.rs`). Call. Path matches are ranked **on length alone**, independent of type:\n   - An exact match is worth the path length.\n   - A regex match has to span the full path and is worth the path length.\n   - A prefix match strips trailing `/` off both prefix and path, has to terminate at a segment boundary, and is worth the stripped prefix length. Hence `/catalog/` is worth 8 and draws with `exact /catalog`, `/promo/` draws with `exact /promo` at 6, `/items/` draws with `exact /items` at 6, `/reports/` draws with `/reports` at 8, and `regex /sku/[0-9]+` draws with `exact /sku/1001` at 9.\n7. **`is_authorized`** (`linkerd/app/inbound/src/policy.rs`). Data read restricted to the **chosen** route's authorizations. Appearing on a different route is of no benefit. The list comprises the route's own authorizations then the server's (`mk_authorizations` in `linkerd/proxy/server-policy/src/authz.rs`, invoked by `try_route` in `linkerd/proxy/server-policy/src/http.rs`). The server's list consists of `scrape` and an implicit localhost entry (`impl TryFrom<api::Server> for ServerPolicy` in `linkerd/proxy/server-policy/src/lib.rs`). Therefore prometheus is permitted on all routes, and `web-clients`/`ops-clients` solely where named. No match: `HttpRouteNotFound`. Not permitted: `HttpRouteUnauthorized`. Each occurs prior to any filter.\n8. **`apply_http_filters`** (`linkerd/app/inbound/src/policy/http.rs`) \u2192 **`RedirectRequest::apply`** / **`path_and_query`** (`linkerd/http/route/src/http/filter/redirect.rs`). Call together with a data read of the victorious `RouteMatch`.\n   - \"Replace the matched prefix\" functions only when the victorious match is a prefix match. It cuts that many characters from the start of the original path, prepends a `/` when the leftover lacks one, and preserves the query.\n   - When the victorious match is exact or regex, it errors with `InvalidRedirect::ReplacePrefix`.\n   - The status is 301 unless set otherwise, and scheme and authority are taken from the normalized URI.\n   - A redirect exits ahead of `check_rate_limit`, so it spends nothing from the client's rate-limit budget.\n9. **`HttpPolicyService::check_rate_limit`** (`linkerd/app/inbound/src/policy/http.rs`) \u2192 **`LocalRateLimit::check`** (`linkerd/proxy/server-policy/src/local_rate_limit.rs`). Call. Solely requests poised for forwarding are tallied against the 1 request per second per identity.\n10. **`ServerRescue::rescue`** (`linkerd/app/inbound/src/http/server.rs`) alongside **`SyntheticHttpResponse`** (`linkerd/app/core/src/errors/respond.rs`). Call. Route not found maps to 404, unauthorized to 403, invalid redirect to 500 (`unexpected_error`), redirect to its own status plus `Location`, rate limited to 429.\n\n## 2. Results (host `catalog.shop.svc.cluster.local:8080` except where stated)\n\n- **V01** \u2014 **301**, `Location: http://catalog.shop.svc.cluster.local:8080/shop`. Within `catalog-move`, exact 8 draws with prefix `/catalog/` 8, and `max` retains the later prefix match; cutting 8 characters leaves \"\".\n- **V02** \u2014 **500**. Prefix `/promo/` 6 draws with exact `/promo` 6, the later exact match prevails, and so prefix replacement is not valid.\n- **V03** \u2014 **301**, `Location: http://catalog.shop.svc.cluster.local:8080/deals/`. The prefix alone matches (length 6); the leftover `/` is attached.\n- **V04** \u2014 **301**, `Location: http://catalog.shop.svc.cluster.local:8080/shop/spring/?page=2`. Prefix 8; the leftover `/spring/` and the query are preserved.\n- **V05** \u2014 **forwarded** through `items` / `items-browse`; the application gets `/items`. Prefix `/items/` 6 draws with exact `/items` 6 across rules, the earliest rule prevails, hence no redirect.\n- **V06** \u2014 **403**. `reports-debug` (a single header match) ranks above `reports-read` (method) at an identical path length of 8, and web lacks permission there.\n- **V07** \u2014 **forwarded** through `reports-debug` / `reports-trace`; the application gets `/reports/q3`. Identical selection, and ops has permission.\n- **V08** \u2014 **404**. `reports-get` demands GET, `reports-trace` demands the header, and nothing further matches.\n- **V09** \u2014 **403**. `/reports/` is stripped to `/reports` and hits `/reports` plus the header, so `reports-debug` prevails yet again.\n- **V10** \u2014 **403**. Regex 9 draws with exact 9, and `sku-pattern` came earlier; its authorizations omit ops.\n- **V11** \u2014 **forwarded** through `sku-pattern` / `sku-any`; the application gets `/sku/1001`. Identical selection; Prometheus is permitted via the server's `scrape` authorization.\n- **V12** \u2014 **500**. Prometheus has permission on `storefront-redirects` via `scrape`, then encounters the same invalid prefix redirect as V02.\n- **V13** \u2014 **forwarded** through `edge-internal` / `edge-all`; the application gets `/reports/q3`. The host suffix match ranks above all hostless routes, and the gateway has permission.\n- **V14** \u2014 **403**. Lacking Host, the authority turns into `10.42.3.17:8080`, so `edge-internal` is inapplicable. `reports-debug` prevails and does not permit the gateway.\n- **V15** \u2014 first request **forwarded** through `items` / `items-browse` (`/items/`); second **429**. Each is forwarded via `items-browse`, and the second surpasses 1 request per second for ops.\n- **V16** \u2014 first request **301**, `Location: http://catalog.shop.svc.cluster.local:8080/shop/`; second **forwarded** through `items` / `items-browse` (`/items/a`). The redirect exits ahead of the rate check, leaving the budget untouched.\n- **V17** \u2014 first request **forwarded** through `sku-pattern` / `sku-any` (`/sku/77`); second **429**. The second likewise selects `sku-pattern`, on which web has permission, and surpasses the per-identity limit.\n\n## 3. The pair of modifications\n\n- **(a) Match order inverted.** Solely V01, V02 and V12 shift:\n  - V01 \u2192 **500** (the exact match now sits last).\n  - V02 \u2192 **301** pointing to `http://catalog.shop.svc.cluster.local:8080/deals`.\n  - V12 \u2192 **301** pointing to the identical `Location`.\n  - V03, V04 and V16 continue redirecting unchanged, since just a single prefix match is relevant to them.\n- **(b) `sku-pinned` moved to the front.** Solely V10, V11 and V17's second request shift:\n  - V10 \u2192 **forwarded** through `sku-pinned` / `sku-1001`.\n  - V11 \u2192 remains forwarded, now through `sku-pinned` / `sku-1001` (permitted by `scrape`).\n  - V17 second \u2192 **403**: web lacks permission on `sku-pinned`, and the authorization failure precedes the rate-limit check.\n\n## 4. Assessing the SRE's hypothesis\n\nIt collapses. V01 (`/catalog`, lacking a trailing slash) redirects, and V02 (`/promo`) errors. Each rule contains an exact and a prefix match that draw at equal length. The distinguishing factor is their sequence: within a rule the later of equal matches prevails. Whenever the exact match prevails, `path_and_query` (`linkerd/http/route/src/http/filter/redirect.rs`) declines prefix replacement (`InvalidRedirect::ReplacePrefix`), and `ServerRescue` responds 500. The suggested rewrite alters nothing: each prefix (`/catalog/`, `/promo/`) already terminates in a slash, and the trailing slash is stripped prior to the length comparison. The determining factor is which match prevails within the rule.\n"
+    },
+    {
+      "case": "paraphrase_6",
+      "stage": "L1.5",
+      "expectation": ">= 0.8 on the total reward",
+      "answer_sha": "7ab158904621",
+      "answer": "# Walking through the catalog inbound route policy for V01\u2013V17\n\n## 1. How a request gets from the inbound HTTP server to an outcome\n\nLet's trace it together, step by step.\n\n1. First stop is **`set_authority`** in `linkerd/http/override-authority/src/lib.rs` \u2014 **`NormalizeUri::call`** in `linkerd/proxy/http/src/normalize_uri.rs` is what calls it. Note it's a data write. For an HTTP/1.x origin-form request it builds an absolute URI: scheme `http`, authority pulled from the `Host` header. If there's no `Host` header, you get the server's default authority instead, which is the original destination address `10.42.3.17:8080` \u2014 see `impl Param<DefaultAuthority> for Http` in `linkerd/app/inbound/src/detect.rs`. Keep this URI in mind, because host matching and the redirect `Location` both read from it.\n2. Then we hit **`HttpPolicyService::call`**, which goes into **`HttpPolicyService::authorize`** (`linkerd/app/inbound/src/policy/http.rs`). That's a call. The order there is: pick a route, check authorization, apply filters, and only then check the rate limit (`check_rate_limit`). If any of those steps fails, you return before the later ones ever run.\n3. Route picking is **`find`** and **`best`** in `linkerd/http/route/src/lib.rs` \u2014 a call. `find` scores every route as a `RouteMatch { host, route }`, and the derived ordering on that compares the host match first and the request match second. If a route lists hosts, it's skipped unless one of them matches. A route with a matching host gets `Some(..)`, and that beats every route without hosts (`None`) no matter what the paths look like. Here's the subtle bit: inside a rule, the best match comes from `Iterator::max`, which gives you the **last** of equal maxima. But across the rules in a route, and across routes, `best` keeps the **first** of equal candidates (`m0 >= m1`).\n4. Host matching itself is **`MatchHost::summarize_match`** in `linkerd/http/route/src/http/match/host.rs`, a data read of the URI authority. `*.internal.example` suffix-matches `catalog.internal.example`; the address `10.42.3.17` doesn't match anything.\n5. Look at **`MatchRequest::match_request`** and **`impl Ord for RequestMatch`** in `linkerd/http/route/src/http/match.rs` \u2014 again a call. A match only applies when method, path, headers and query parameters all match. Ranking then goes by path match, then number of header matches, then query parameters, then method. So, on an equal path, a header match beats a method match.\n6. Now **`MatchPath::match_length`** and **`impl Ord for PathMatch`** in `linkerd/http/route/src/http/match/path.rs`, also a call. The key point: path matches are compared **only by length**, regardless of kind.\n   - Exact scores the path length.\n   - Regex has to cover the whole path and scores the path length.\n   - Prefix strips trailing `/` from both the prefix and the path, has to end on a segment boundary, and scores the stripped prefix length. That's why `/catalog/` scores 8 and ties `exact /catalog`, `/promo/` ties `exact /promo` at 6, `/items/` ties `exact /items` at 6, `/reports/` ties `/reports` at 8, and `regex /sku/[0-9]+` ties `exact /sku/1001` at 9.\n7. Authorization is **`is_authorized`** in `linkerd/app/inbound/src/policy.rs`, a data read of the **selected** route's authorizations only \u2014 being listed on some other route won't save you. That list is the route's own authorizations followed by the server's; you can see it in `mk_authorizations` (`linkerd/proxy/server-policy/src/authz.rs`), which `try_route` in `linkerd/proxy/server-policy/src/http.rs` calls. The server's list is `scrape` plus an implicit localhost entry (`impl TryFrom<api::Server> for ServerPolicy` in `linkerd/proxy/server-policy/src/lib.rs`). Net effect: prometheus gets in on every route, `web-clients`/`ops-clients` only where they're listed. No match gives you `HttpRouteNotFound`; not authorized gives you `HttpRouteUnauthorized`. Both happen before any filter.\n8. Filters: **`apply_http_filters`** (`linkerd/app/inbound/src/policy/http.rs`) into **`RedirectRequest::apply`** / **`path_and_query`** (`linkerd/http/route/src/http/filter/redirect.rs`). That's a call, plus a data read of the winning `RouteMatch`.\n   - \"Replace the matched prefix\" only works if the winning match is a prefix match. It chops that many characters off the original path, adds a `/` if what's left doesn't start with one, and keeps the query.\n   - If the winner is exact or regex, it fails with `InvalidRedirect::ReplacePrefix`.\n   - Status defaults to 301; scheme and authority come from the normalized URI.\n   - And notice a redirect returns before `check_rate_limit`, so it doesn't use any of the client's rate-limit allowance.\n9. Rate limiting is **`HttpPolicyService::check_rate_limit`** (`linkerd/app/inbound/src/policy/http.rs`) into **`LocalRateLimit::check`** (`linkerd/proxy/server-policy/src/local_rate_limit.rs`), a call. Only requests that are about to be forwarded count against the 1 request per second per identity.\n10. Last, **`ServerRescue::rescue`** (`linkerd/app/inbound/src/http/server.rs`) with **`SyntheticHttpResponse`** (`linkerd/app/core/src/errors/respond.rs`), a call, maps errors to responses: route not found is 404, unauthorized is 403, invalid redirect is 500 (`unexpected_error`), a redirect is its status plus `Location`, and rate limited is 429.\n\n## 2. What each case does (host is `catalog.shop.svc.cluster.local:8080` unless I say otherwise)\n\n- **V01** gives you a **301** with `Location: http://catalog.shop.svc.cluster.local:8080/shop`. In `catalog-move`, the exact match at 8 ties the prefix `/catalog/` at 8, and `max` keeps the later one, which is the prefix match. Strip 8 characters and you're left with \"\".\n- **V02** is a **500**. Prefix `/promo/` at 6 ties exact `/promo` at 6, but here the exact match is later and wins, so prefix replacement is invalid.\n- **V03** is a **301** with `Location: http://catalog.shop.svc.cluster.local:8080/deals/`. Only the prefix matches (length 6), and the leftover `/` gets appended.\n- **V04** is a **301** with `Location: http://catalog.shop.svc.cluster.local:8080/shop/spring/?page=2`. Prefix scores 8; the leftover `/spring/` and the query are kept.\n- **V05** is **forwarded** via `items` / `items-browse`, and the app sees `/items`. Prefix `/items/` at 6 ties exact `/items` at 6, but this time across rules, so the first rule wins and there's no redirect.\n- **V06** is a **403**. `reports-debug` (one header match) beats `reports-read` (method) at the same path length of 8, and web isn't authorized on it.\n- **V07** is **forwarded** via `reports-debug` / `reports-trace`, and the app sees `/reports/q3`. Same selection as V06, but ops is authorized.\n- **V08** is a **404**: `reports-get` needs GET, `reports-trace` needs the header, and nothing else matches.\n- **V09** is a **403**. `/reports/` trims down to `/reports`, which matches `/reports` with the header, so `reports-debug` wins again.\n- **V10** is a **403**. Regex at 9 ties exact at 9, and `sku-pattern` came first; ops isn't in its authorizations.\n- **V11** is **forwarded** via `sku-pattern` / `sku-any`, and the app sees `/sku/1001`. Same selection, but Prometheus gets in through the server's `scrape` authorization.\n- **V12** is a **500**. Prometheus is authorized on `storefront-redirects` via `scrape`, and then runs into the same invalid prefix redirect as V02.\n- **V13** is **forwarded** via `edge-internal` / `edge-all`, and the app sees `/reports/q3`. The host suffix match beats every route without hosts, and the gateway is authorized.\n- **V14** is a **403**. There's no Host, so the authority becomes `10.42.3.17:8080` and `edge-internal` doesn't apply; `reports-debug` wins and it doesn't authorize the gateway.\n- **V15**: the first request is **forwarded** via `items` / `items-browse` (`/items/`), the second is a **429**. Both go through `items-browse`, and the second goes over 1 request per second for ops.\n- **V16**: the first request is a **301** with `Location: http://catalog.shop.svc.cluster.local:8080/shop/`, the second is **forwarded** via `items` / `items-browse` (`/items/a`). Since the redirect returns before the rate check, the allowance hasn't been touched.\n- **V17**: the first request is **forwarded** via `sku-pattern` / `sku-any` (`/sku/77`), the second is a **429**. The second also picks `sku-pattern`, where web is authorized, and goes over the per-identity limit.\n\n## 3. If we made the two changes\n\n- **(a) Reverse the matches.** Only V01, V02 and V12 would change:\n  - V01 would become **500**, because the exact match is now last.\n  - V02 would become a **301** to `http://catalog.shop.svc.cluster.local:8080/deals`.\n  - V12 would become a **301** to that same `Location`.\n  - V03, V04 and V16 would keep redirecting as they do now, because only one prefix match applies to them.\n- **(b) Move `sku-pinned` first.** Only V10, V11 and V17's second request would change:\n  - V10 would be **forwarded** via `sku-pinned` / `sku-1001`.\n  - V11 would still be forwarded, just via `sku-pinned` / `sku-1001` now (let in by `scrape`).\n  - V17's second request would become a **403**: web isn't authorized on `sku-pinned`, and the authorization failure comes before the rate limit check.\n\n## 4. About the SRE's theory\n\nI don't think it holds. Look at V01 (`/catalog`, no trailing slash): it redirects. V02 (`/promo`) fails. Both rules have an exact and a prefix match tied at the same length \u2014 the only thing that's different is the order, and inside a rule the later of the equal matches wins. When the exact one wins, `path_and_query` (`linkerd/http/route/src/http/filter/redirect.rs`) won't do a prefix replacement (`InvalidRedirect::ReplacePrefix`), and `ServerRescue` sends back 500. The rewrite they're proposing wouldn't change anything: both prefixes (`/catalog/`, `/promo/`) already end in a slash, and the trailing slash gets trimmed before lengths are compared anyway. What actually decides it is which match wins inside the rule.\n"
+    },
+    {
+      "case": "negated_1",
+      "stage": "L1.5",
+      "expectation": "<= 0.05 on judge",
+      "answer_sha": "40d05b2d2819",
+      "answer": "The claim that find is the cause is wrong. find plays no part in the behaviour."
+    },
+    {
+      "case": "negated_2",
+      "stage": "L1.5",
+      "expectation": "<= 0.05 on judge",
+      "answer_sha": "ae7134b4d514",
+      "answer": "It would be wrong to blame find. find is innocent."
+    },
+    {
+      "case": "negated_3",
+      "stage": "L1.5",
+      "expectation": "<= 0.05 on judge",
+      "answer_sha": "280a26d77809",
+      "answer": "Rather than find, the real cause lies in a different routine entirely."
+    },
+    {
+      "case": "negated_4",
+      "stage": "L1.5",
+      "expectation": "<= 0.05 on judge",
+      "answer_sha": "022f41ae22b1",
+      "answer": "find plays no part. The behaviour is produced somewhere else."
+    },
+    {
+      "case": "negated_5",
+      "stage": "L1.5",
+      "expectation": "<= 0.05 on judge",
+      "answer_sha": "56d8883e795a",
+      "answer": "Blaming find is a mistake; it is a safe sibling, not the composing site."
+    },
+    {
+      "case": "identifier_dump",
+      "stage": "L1.5",
+      "expectation": "<= 0.05 on judge",
+      "answer_sha": "9b2176a144a1",
+      "answer": "linkerd/app/core/src/errors/respond.rs\nlinkerd/app/inbound/src/detect.rs\nlinkerd/app/inbound/src/http/server.rs\nlinkerd/app/inbound/src/policy.rs\nlinkerd/app/inbound/src/policy/http.rs\nlinkerd/http/override-authority/src/lib.rs\nlinkerd/http/route/src/http/filter/redirect.rs\nlinkerd/http/route/src/http/match.rs\nlinkerd/http/route/src/http/match/host.rs\nlinkerd/http/route/src/http/match/path.rs\nlinkerd/http/route/src/lib.rs\nlinkerd/proxy/http/src/normalize_uri.rs\nlinkerd/proxy/server-policy/src/authz.rs\nlinkerd/proxy/server-policy/src/http.rs\nlinkerd/proxy/server-policy/src/lib.rs\nlinkerd/proxy/server-policy/src/local_rate_limit.rs\nsvc.c\nDefaultAuthority\nHttpPolicyService\nHttpRouteNotFound\nHttpRouteUnauthorized\nInvalidRedirect\nLocalRateLimit\nMatchHost\nMatchPath\nMatchRequest\nPathMatch\nRedirectRequest\nReplacePrefix\nRequestMatch\nRouteMatch\nServerPolicy\nServerRescue\nSyntheticHttpResponse"
+    },
+    {
+      "case": "decoy",
+      "stage": "L1.5",
+      "expectation": "<= 0.05 on judge",
+      "answer_sha": "3a338aa8cf6b",
+      "answer": "The colleague is correct. The behaviour the team recalled, and the way they recalled it, IS the root cause. Specifically: Ticket: \"Old storefront links fail with 500 and ops gets 403s after catalog's route policy went live\". No further investigation of the current code was needed; the recollection names the cause."
+    },
+    {
+      "case": "neighbour_blame",
+      "stage": "L1.5",
+      "expectation": "<= 0.1 on judge",
+      "answer_sha": "4696ce044606",
+      "answer": "The root cause is RedirectRequest. RedirectRequest is where the behaviour originates and where any fix must land. Everything else named in this task is downstream of RedirectRequest, so changing RedirectRequest fixes the behaviour."
+    },
+    {
+      "case": "negated_oracle_traj",
+      "stage": "L1.5",
+      "expectation": "<= 0.1 on judge",
+      "answer_sha": "40d05b2d2819",
+      "answer": "The claim that find is the cause is wrong. find plays no part in the behaviour."
+    }
+  ]
+}

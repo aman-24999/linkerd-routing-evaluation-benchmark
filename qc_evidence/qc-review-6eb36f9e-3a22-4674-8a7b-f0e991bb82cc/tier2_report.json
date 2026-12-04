@@ -1,0 +1,163 @@
+{
+ "l1_stage": "L1.3",
+ "task_dir": "<HOST>/6eb36f9e-3a22-4674-8a7b-f0e991bb82cc",
+ "task_family": "dependency_search",
+ "task_fingerprint": "d750358373b3c811550725033fe35a749eebfd1d646bf555e88ce9c7a9c3f49b",
+ "reviewer": "tier2",
+ "flag_rate": 0.0,
+ "checks": [
+  {
+   "id": "A",
+   "label": "decoy_exclusion_from_source",
+   "result": "pass",
+   "findings": [],
+   "notes": "Decoy at instruction.md:58: 'The on-call SRE is confident that the 500s come from the redirect filter mishandling links that lack a trailing slash, and wants every redirect rule rewritten to slash-terminated prefixes.' Refuted at solution/answer.md:59: 'It does not survive. V01 (`/catalog`, no trailing slash) redirects, and V02 (`/promo`) fails.' Exclusion is (b) source-only: MatchPath::match_length trims the prefix ('let prefix = prefix.trim_end_matches('/')', scout-linkerd/src/linkerd/http/route/src/http/match/path.rs:45-49) and PathMatch compares length only (path.rs:99-103), while find's per-rule Iterator::max keeps the last of equal matches (route/src/lib.rs:83-91). Executed ground truth agrees: gt_e2e_base.txt:2-3 V01 301 /shop, V02 500. Unchanged by this revision."
+  },
+  {
+   "id": "B",
+   "label": "compilable_claims_shipped_to_judge",
+   "result": "pass",
+   "findings": [],
+   "notes": "Re-read all 15 reworded descriptions. The new edge_* clause ('The step counts only if the response also names the file that defines the routine it cites') adds a half that a string match could score, but each edge criterion as a whole still requires the mechanism claim ('before a route is chosen the proxy gives the request an absolute URI whose authority comes from the Host header'), which no Python function can score. Not reducible, so no E2 finding. The dec_*/cfa_*/cfb_* clarifications add leniency clauses only."
+  },
+  {
+   "id": "C",
+   "label": "criterion_atomicity_and_self_containment",
+   "result": "pass",
+   "findings": [],
+   "rulings": [
+    {
+     "id": "edge_normalize_uri",
+     "rule": "E3",
+     "ruling": "rejected",
+     "quote": "The step counts only if the response also names the file that defines the routine it cites, either as the path shown here or as the file name with enough of its directory to identify it.",
+     "why": "Naming a routine's own defining file is the trivial-lookup coordination the C check reject-list calls ONE claim, and the criterion already carries the path as a concrete referent; identical clause ruled the same way for all 11 edge_* criteria."
+    },
+    {
+     "id": "edge_find_best",
+     "rule": "E3",
+     "ruling": "rejected",
+     "quote": "that find (linkerd/http/route/src/lib.rs) scores each route and each rule and keeps the best candidate. Naming find, its best helper, or the per-rule maximum as where candidates are scored and the best kept meets this.",
+     "why": "One claim (find scores and keeps the best) plus a disjunction of acceptable citations, which widens rather than adds a falsifiable claim."
+    },
+    {
+     "id": "edge_redirect_filter",
+     "rule": "E3",
+     "ruling": "rejected",
+     "quote": "that after authorization the selected rule's filters are applied (apply_http_filters), and the redirect filter builds the Location from the matched route (RedirectRequest's apply / path_and_query in linkerd/http/route/src/http/filter/redirect.rs)",
+     "why": "One step of the chain (filters run, the redirect one builds Location); the file clause is a lookup off the routines already named."
+    },
+    {
+     "id": "dec_first_tie_across",
+     "rule": "E3",
+     "ruling": "rejected",
+     "quote": "that between rules, and between routes, that score equally, the one listed or received first wins. A single statement that covers rules together with routes (for example, that selection across rules and routes keeps the first of equal candidates) meets this.",
+     "why": "The new sentence makes the single-statement reading explicit, so the criterion is one claim about one helper (best's `m0 >= m1`, route/src/lib.rs:100-103) over both scopes."
+    },
+    {
+     "id": "cfa_only_three",
+     "rule": "E3",
+     "ruling": "rejected",
+     "quote": "no case other than V01, V02 and V12 would come out differently. Listing exactly V01, V02 and V12 as the cases that change under (a), and naming no other case as changing, meets this. An added sentence that the remaining cases are unchanged is not required.",
+     "why": "One completeness claim about change (a); the added sentences remove an unasked extra demand rather than adding a second claim. cfb_only_these is identical in shape."
+    }
+   ],
+   "notes": "audit_report.json stats.e.non_atomic_ids and stats.e.not_self_contained_ids are both empty, so no id was flagged for ruling; the entries above are my own scan of the 15 reworded descriptions. No criterion points at an unresolvable referent: every edge_* names its path, and dec_prefix_trim's examples are now explicitly illustrative."
+  },
+  {
+   "id": "D",
+   "label": "keyword_credit_risk",
+   "result": "pass",
+   "findings": [],
+   "notes": "The clarifications add source paths and tie-break wording that instruction.md does not contain (Tier 1 C3 clean; C3a LOW covers only the 3 symbols inside the given policy block), so none of the 15 can be earned from instruction tokens alone. cfa_only_three / cfb_only_these name case ids the instruction supplies, but the claim graded is which of them change, which the instruction never states."
+  },
+  {
+   "id": "E",
+   "label": "decoy_exclusion_in_rubric",
+   "result": "warn",
+   "findings": [
+    {
+     "check": "G15",
+     "severity": "MEDIUM",
+     "problem": "Under the actual 20/80 split (stats.bounded.split.share_judge 0.799991), an answer identical to the oracle except that it blames the decoy keeps 123/133 of P_judge (0.925); net judge 0.887 and total reward 0.910, above one third of P_judge. Structural in a 4-question task whose Q2/Q3 criteria do not depend on the attribution; unchanged by the clarification.",
+     "file": "tests/judge.toml:373-391",
+     "evidence": "sre_rejected weight = 0.037594  # +5 / 133; sre_exact_wins_in_promo +5/133; pen_sre_trailing_slash weight = -0.037594  # -5 / 133",
+     "fix": "Accept, or move weight onto Q4 (see the X1 note on the K7 metric)."
+    }
+   ],
+   "notes": "pen_sre_trailing_slash still reads 'concludes, as its own finding' with 'Mentioning, investigating or refuting this claim does not trigger the penalty', so naming the decoy as cause is separated from mentioning it; an empty answer earns nothing from it and no criterion uses negate = true. None of the 15 reworded criteria is a decoy-exclusion or a penalty."
+  },
+  {
+   "id": "F",
+   "label": "oracle_scores_rubric",
+   "result": "pass",
+   "findings": [],
+   "oracle_predicted_positive": 1.0,
+   "oracle_predicted_negative_trips": 0,
+   "notes": "Re-predicted every positive against the reworded text. The new file requirement costs the oracle nothing: answer.md names the defining path for each cited routine - :5 override-authority/src/lib.rs + proxy/http/src/normalize_uri.rs, :6 app/inbound/src/policy/http.rs, :7 http/route/src/lib.rs (find and best), :8 match/host.rs, :9 match.rs, :10 match/path.rs, :14 app/inbound/src/policy.rs + server-policy/src/authz.rs + server-policy/src/http.rs, :15 policy/http.rs + filter/redirect.rs, :20 policy/http.rs + local_rate_limit.rs, :21 app/inbound/src/http/server.rs. dec_first_tie_across is met by :7 'Across the rules of a route, and across routes, `best` keeps the **first** of equal candidates'; dec_prefix_trim by :13 'a prefix match trims trailing `/` from both the prefix and the path ... So `/catalog/` scores 8 and ties `exact /catalog`'; cfa_only_three by :47 'Only V01, V02 and V12 change'; cfb_only_these by :52 'Only V10, V11 and the second request of V17 change'. Those two lists match the executed ground truth (gt_inbound_base_final.txt:24-44 SWAP differs only at V01/V02/V12; :45-65 PIN differs only at V10/V11/V17#2)."
+  },
+  {
+   "id": "G",
+   "label": "family_overlay",
+   "result": "pass",
+   "findings": [],
+   "notes": "answer.md section 1 enumerates 10 steps, all typed (10/10 >= 0.9): 'Data write' :5, 'Call' :6-7, 'Data read of the URI authority' :8, 'Call' :9-10, 'Data read of the **selected** route's authorizations only' :14, 'Call plus a data read of the winning `RouteMatch`' :15, 'Call' :20-21. Stop condition respected: the chain ends at ServerRescue::rescue / forwarding, with no outbound or application-side edge. The clarified edge_* criteria reinforce this overlay, since each now requires the edge's defining file, which is exactly what Q1 asks for."
+  },
+  {
+   "id": "X",
+   "label": "outside_checks_a_to_g",
+   "result": "warn",
+   "findings": [
+    {
+     "check": "X1",
+     "severity": "MEDIUM",
+     "problem": "The K7 metric still differs between documents: tier2_prompt.md K.4 measures positive weight kept (> 90 %), SKILL K7 measures the net score (> 0.9). The Q4-flipped oracle keeps 0.925 of positive weight but nets 0.887, so it is UNDER_PENALTY under the prompt and passes under SKILL. The prescribed remedy (importance 5 on the result criteria, penalty -5) is already applied.",
+     "file": "tests/judge.toml:373",
+     "evidence": "id = \"sre_rejected\" ... weight = 0.037594  # +5 / 133; pen_sre_trailing_slash weight = -0.037594  # -5 / 133",
+     "fix": "Reconcile the K7 metric in the QC docs; no task change is required under the SKILL reading."
+    },
+    {
+     "check": "E3a",
+     "severity": "LOW",
+     "problem": "Wording of the new file clause: it asks for 'the file name with enough of its directory to identify it', which reads as demanding some directory even where the base name is already unique in the checkout (normalize_uri.rs, authz.rs, local_rate_limit.rs). Three cited files are named lib.rs, so the directory genuinely matters there, but a correct answer writing only the unique base name could be failed on form.",
+     "file": "tests/judge.toml:18",
+     "evidence": "\"either as the path shown here or as the file name with enough of its directory to identify it\"",
+     "fix": "Optional: 'as the path shown here, or by a file name that identifies it unambiguously in this checkout'."
+    },
+    {
+     "check": "E3a",
+     "severity": "LOW",
+     "problem": "edge_find_best offers 'the per-rule maximum' as an acceptable citation, but the appended clause then requires the file that defines the routine cited; the per-rule maximum is Iterator::max from the standard library, which no file in the checkout defines. A literal judge could read the two sentences as jointly unsatisfiable for that one alternative.",
+     "file": "tests/judge.toml:32",
+     "evidence": "\"Naming find, its best helper, or the per-rule maximum as where candidates are scored and the best kept meets this. The step counts only if the response also names the file that defines the routine it cites\"",
+     "fix": "Optional: say the file where the cited routine is defined or called (find, best and the per-rule max call all live in linkerd/http/route/src/lib.rs)."
+    }
+   ],
+   "notes": "Clarification review (15 descriptions, ids/order/weights/types identical to evidence-linkerd4604/judge.toml.pre-clarification; verified by parse). (1) The 11 edge_* file clauses are question-aligned: instruction.md:62 asks for 'the routine, the file that defines it', so the file is the referent Q1a demands, not an extra demand - ruled 'referent' under K14. They make explicit a requirement the pre-clarification text already carried as a parenthesised path, and they cost no correct answer anything: all six paraphrases in paraphrases.json name all 16 target files by full path. (2) dec_first_tie_across and dec_prefix_trim and cfa_only_three and cfb_only_these are strictly leniency clauses - they accept a single combined statement, waive restating the illustrative examples, and waive an 'everything else is unchanged' sentence - so each removes a demand the question does not make; difficulty is unchanged because the underlying facts (best keeps the first of equals, trim_end_matches('/') before the length compare, and the exact change sets) must still be stated. (3) edge_find_best's second sentence resolves the old parenthetical '(find together with its best helper or the per-rule maximum)' toward the lenient reading; the first sentence still requires the find/scores/best-candidate claim, so the substantive requirement is intact (LOW note above on the std-library alternative). No clarification changes a substantive requirement or the difficulty of any criterion. Tier 1's new K6 MEDIUM ('one clause is appended to 11 criteria') is wording duplication, not duplicate payment: each edge_* grades a different step and a different defining file, so the repeated sentence is paid once per step that Q1a asks for. C13: the closing line at instruction.md:71 states a real need of the on-call team ('an on-call engineer who has not seen the ticket could rely on by itself'), not boilerplate and no hint at how it is checked - no finding. Tier 1's K1 thin-question MEDIUMs (Q1b, Q4a, Q4b) stand and are not repeated here. qmap.json needs no change: all 59 ids map, none missing or extra."
+  }
+ ],
+ "fidelity": {
+  "qmap": "qmap.json",
+  "unmapped": [],
+  "pins": [],
+  "k14_rulings": {
+   "edge_normalize_uri": "referent",
+   "edge_policy_service_find": "referent",
+   "edge_find_best": "referent",
+   "edge_request_match": "referent",
+   "edge_path_match": "referent",
+   "edge_host_match": "referent",
+   "edge_is_authorized": "referent",
+   "edge_authz_list_built": "referent",
+   "edge_redirect_filter": "referent",
+   "edge_rate_limit": "referent",
+   "edge_rescue_status": "referent"
+  },
+  "correct_but_different_fails": [],
+  "wrong_result_keeps": 0.925
+ },
+ "task_summary": {
+  "pivotal_decision": "Path matches tie on length alone with the trailing slash trimmed, Iterator::max keeps the last of equal matches inside a rule while best keeps the first across rules and routes, and authorization and rate limiting apply only to the selected route.",
+  "verdict_recommendation": "READY_FOR_HARNESS"
+ }
+}

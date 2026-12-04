@@ -1,0 +1,479 @@
+{
+  "base_commit_checked": true,
+  "findings": [
+    {
+      "check": "C3a",
+      "evidence": "observed: 3 token(s) in fenced/indented blocks only",
+      "file": "instruction.md",
+      "fix": "confirm the fenced block is the intended start surface and names no symbol the agent is supposed to discover",
+      "problem": "3 answer symbol(s) appear only inside the instruction's given code block, read as the start surface rather than a leak",
+      "severity": "LOW"
+    },
+    {
+      "check": "C10",
+      "evidence": "observed: no '<!-- harbor-canary ... -->' in first 200 chars",
+      "file": "instruction.md",
+      "fix": "prepend a leading comment with a canary GUID",
+      "problem": "no leading canary comment in instruction.md",
+      "severity": "LOW"
+    },
+    {
+      "check": "K1",
+      "evidence": "observed: Q1b: for each step, whether it is a call, a data read or a data write",
+      "file": "tests/judge.toml",
+      "fix": "raise the importance of the criterion that decides this question (its headline result), or move weight to it from criteria that pay twice for one fact",
+      "problem": "question Q1b carries 3.8% of the positive weight (30% of a fair share), so an answer that gets it wrong loses almost nothing",
+      "severity": "MEDIUM"
+    },
+    {
+      "check": "K1",
+      "evidence": "observed: Q4a: does the SRE's trailing-slash explanation survive the source",
+      "file": "tests/judge.toml",
+      "fix": "raise the importance of the criterion that decides this question (its headline result), or move weight to it from criteria that pay twice for one fact",
+      "problem": "question Q4a carries 3.8% of the positive weight (30% of a fair share), so an answer that gets it wrong loses almost nothing",
+      "severity": "MEDIUM"
+    },
+    {
+      "check": "K1",
+      "evidence": "observed: Q4b: if not, what decides whether a storefront link redirects or fails",
+      "file": "tests/judge.toml",
+      "fix": "raise the importance of the criterion that decides this question (its headline result), or move weight to it from criteria that pay twice for one fact",
+      "problem": "question Q4b carries 4.9% of the positive weight (39% of a fair share), so an answer that gets it wrong loses almost nothing",
+      "severity": "MEDIUM"
+    },
+    {
+      "check": "K6",
+      "evidence": "observed: 'either as the path shown here or as the file name with enough of its directory to identify it. Equivalent wording is acc' x11",
+      "file": "tests/judge.toml",
+      "fix": "grade that fact once, in the criterion for the question that asks it; strip it from the others",
+      "problem": "one clause is appended to 11 criteria, so a single fact is paid 11 times and each criterion fails on it",
+      "severity": "MEDIUM"
+    }
+  ],
+  "l1_stage": "L1.2",
+  "qc_prompt_revision": "2026-10-27/harbor-0.24.0+rewardkit-0.2.x",
+  "repo_source": "cached linkerd/linkerd2-proxy@69fc5fdf8aa9",
+  "severity_counts": {
+    "BLOCKING": 0,
+    "HIGH": 0,
+    "LOW": 2,
+    "MEDIUM": 4
+  },
+  "stats": {
+    "bounded": {
+      "bounded_sum": false,
+      "split": {
+        "correct_reward": 0.999991,
+        "correct_score_judge": 0.999989,
+        "correct_score_test_output": 1.0,
+        "p_judge": 0.999989,
+        "p_test_output": 1.0,
+        "share_judge": 0.799991,
+        "share_test_output": 0.2,
+        "test_output_process_paid": [
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "answer_grounded"
+        ],
+        "test_unit_reward": 0.2
+      }
+    },
+    "c": {
+      "answer_leak_tokens": 67,
+      "closing_account_lines": [
+        "End with one finished write-up that covers all of this and that an on-call engineer who has not seen the ticket could rely on by itself."
+      ],
+      "instruction_artifact_asks": 0,
+      "leak_tokens_in_given_snippet": 3,
+      "paraphrase_containment": 0.0
+    },
+    "c5": {
+      "dead_path_literal_count": 0,
+      "hidden_literal_count": 0
+    },
+    "c6": {
+      "statement_only_criteria": [],
+      "statement_only_share": 0.0,
+      "statement_only_weight": 0.0,
+      "total_positive_weight": 0.9999890000000008
+    },
+    "d2": {
+      "pairs_checked": 16,
+      "pairs_missing_symbol": 0,
+      "pairs_total": 16,
+      "pairs_unresolved": 0,
+      "skipped": false
+    },
+    "d3": {
+      "compiled_files_targeted": [
+        "linkerd/app/inbound/src/http/server.rs",
+        "linkerd/app/inbound/src/policy.rs",
+        "linkerd/app/inbound/src/policy/http.rs",
+        "linkerd/http/override-authority/src/lib.rs",
+        "linkerd/http/route/src/http/filter/redirect.rs",
+        "linkerd/http/route/src/http/match.rs",
+        "linkerd/http/route/src/http/match/host.rs",
+        "linkerd/http/route/src/http/match/path.rs",
+        "linkerd/http/route/src/lib.rs",
+        "linkerd/proxy/server-policy/src/authz.rs",
+        "linkerd/proxy/server-policy/src/lib.rs"
+      ],
+      "essential_file_count": 15,
+      "judged_files_cited": [
+        "linkerd/app/inbound/src/http/server.rs",
+        "linkerd/app/inbound/src/policy.rs",
+        "linkerd/app/inbound/src/policy/http.rs",
+        "linkerd/app/outbound/src/http/logical/policy/router.rs",
+        "linkerd/http/override-authority/src/lib.rs",
+        "linkerd/http/route/src/http/filter/redirect.rs",
+        "linkerd/http/route/src/http/match.rs",
+        "linkerd/http/route/src/http/match/host.rs",
+        "linkerd/http/route/src/http/match/path.rs",
+        "linkerd/http/route/src/lib.rs",
+        "linkerd/proxy/http/src/normalize_uri.rs",
+        "linkerd/proxy/server-policy/src/authz.rs",
+        "linkerd/proxy/server-policy/src/http.rs",
+        "linkerd/proxy/server-policy/src/local_rate_limit.rs"
+      ]
+    },
+    "dh": {
+      "behavioural_negative_count": 0,
+      "decoy_vocabulary_hits": 0,
+      "exclusion_criterion_count": 0,
+      "negate_true_count": 0,
+      "penalty_count": 6,
+      "unrefutable_negative_count": 0
+    },
+    "discrimination_static": {
+      "covers": "rubric-side discrimination that is decidable from text: whether positives demand undisclosed tokens, whether any criterion can be lost, and whether negatives name a refutable target",
+      "does_not_cover": "actual scored discrimination. No judge model is invoked, so judge stability, prompt sensitivity, and the real oracle-vs-empty reward gap stay for L1.4 / L1.5. A static pass is NOT an executed pass.",
+      "negated_total": 6,
+      "parrot_criterion_ids": [
+        "dec_prefix_trim",
+        "v02_500",
+        "v05_forward_items_browse",
+        "v06_403",
+        "v07_forward_reports_trace",
+        "v08_404",
+        "v09_403",
+        "v10_403",
+        "v11_forward_sku_any",
+        "v12_500",
+        "v13_forward_edge_all",
+        "v14_403",
+        "v15_first_forward",
+        "v15_second_429",
+        "v16_second_forward",
+        "v17_first_forward",
+        "v17_second_429",
+        "sre_rejected",
+        "sre_exact_wins_in_promo"
+      ],
+      "parrot_earnable": 19,
+      "positive_total": 53,
+      "probes": {
+        "negative_names_a_target": {
+          "detail": "5 penalty or decoy-exclusion criteria name a concrete symbol or path a wrong answer could be refuted against",
+          "passed": true
+        },
+        "positive_requires_discovery": {
+          "detail": "19 of 53 positive criteria are earnable by quoting instruction.md: dec_prefix_trim, v02_500, v05_forward_items_browse, v06_403, v07_forward_reports_trace, v08_404",
+          "passed": false
+        },
+        "wrong_answer_can_lose": {
+          "detail": "6 penalty or decoy-exclusion criteria (negative weight, or 'does not attribute it to ...'; negate = true does not count, G7); with none, every answer scores alike",
+          "passed": true
+        }
+      },
+      "probes_passed": 2,
+      "probes_total": 3,
+      "ran": true,
+      "rubric_source": "tests/judge.toml"
+    },
+    "e": {
+      "criteria_count": 59,
+      "declared_edge_count": 3,
+      "declared_edges": [
+        "V11->still",
+        "apply.->does",
+        "redirect->its"
+      ],
+      "exclusion_criteria": 0,
+      "floor_basis": "edge-derived (answer.md declares 3 edges; QC prompt E7 requires >= 1 positive criterion per edge)",
+      "floor_negative": 2,
+      "floor_positive": 3,
+      "integer_judge_weights": 0,
+      "judge_model_overridden_in_test_sh": true,
+      "judge_positive_total": 133,
+      "judge_reads_history": false,
+      "judge_samples": 1,
+      "judge_weight_scale": {
+        "importances": [
+          -5,
+          -3,
+          -1,
+          1,
+          3,
+          5
+        ],
+        "ok": true,
+        "positive_sum": 0.999989,
+        "problems": [],
+        "total": 133
+      },
+      "max_criterion_jaccard": 0.0,
+      "negative_count": 6,
+      "negative_count_by_flag": 0,
+      "negative_weight_values": 6,
+      "negative_weight_without_negate": 6,
+      "non_atomic_count": 0,
+      "non_atomic_ids": [],
+      "non_atomic_share": 0.0,
+      "not_self_contained_count": 0,
+      "not_self_contained_ids": [],
+      "positive_count": 53,
+      "process_criteria": [],
+      "rubric_source": "tests/judge.toml"
+    },
+    "e2": {
+      "compiled_positive_share": 0.9706,
+      "compiled_positive_weight": 33.0,
+      "judged_positive_weight": 0.9999890000000008
+    },
+    "e_overlap": {
+      "deterministic_penalty": -5.0,
+      "id_overlap_count": 0,
+      "read_only_share": 0.0,
+      "target_overlap_count": 0
+    },
+    "f": {
+      "blind_criteria": [],
+      "criteria_registered_total": 34,
+      "hardcoded_criteria": [],
+      "integer_test_output_weights": 0,
+      "positive_polarity_patch_checks": [],
+      "rk_calls_explicit": 18,
+      "targets_rows": 16,
+      "test_output_positive_total": 33,
+      "test_output_top_share": 0.0909,
+      "test_output_unweighted": [],
+      "test_output_weight_scale": {
+        "importances": [
+          -5,
+          1,
+          3
+        ],
+        "ok": true,
+        "positive_sum": 1.0,
+        "problems": [],
+        "total": 33
+      }
+    },
+    "g": {
+      "answer_sources": {
+        "assignments": [
+          "\"\\n\".join(dict.fromkeys(p for p in (_last_step_message(doc), _finish_message(doc)) if p.st",
+          "p.read_text(encoding=\"utf-8\", errors=\"replace\") if p.is_file() else \"\""
+        ],
+        "combined": true,
+        "finish_readers": [
+          "_finish_message"
+        ],
+        "guarded_cascade": true,
+        "join_covers_both": true,
+        "joined": true,
+        "or_chained": false,
+        "readable": true,
+        "reads_finish_message": true,
+        "reads_last_step_message": true,
+        "staged_var": "answer",
+        "step_readers": [
+          "_last_step_message"
+        ]
+      },
+      "exposed_dimensions": [
+        "test_output",
+        "judge"
+      ],
+      "reward_out": {
+        "cleared_before_scoring": false,
+        "grader_exit_propagated": "exec: the grader becomes the process, so its exit code is the verifier's",
+        "reward_out": "/logs/verifier/reward.json",
+        "workspace": "/app"
+      },
+      "rewardkit_baked_in": true,
+      "rewardkit_prefers_local": false,
+      "test_output_has_negative_weight": true
+    },
+    "i": {
+      "base_commit_paths_ambiguous": 0,
+      "base_commit_paths_checked": 16,
+      "base_commit_paths_resolved_by_build": 0,
+      "base_commit_paths_resolved_by_tail": 0,
+      "base_commit_paths_unresolved": 0
+    },
+    "k": {
+      "k1": {
+        "evaluated": true,
+        "share": {
+          "Q1a": 0.1128,
+          "Q1b": 0.0376,
+          "Q1c": 0.1917,
+          "Q2": 0.421,
+          "Q3a": 0.0752,
+          "Q3b": 0.0752,
+          "Q4a": 0.0376,
+          "Q4b": 0.0489
+        },
+        "thin_questions": {
+          "Q1b": 0.301,
+          "Q4a": 0.301,
+          "Q4b": 0.391
+        },
+        "uncovered": [],
+        "unmapped": []
+      },
+      "k10": {
+        "contradictions": [],
+        "criteria": 59
+      },
+      "k11": {
+        "session_criteria": []
+      },
+      "k12": {
+        "absent": {},
+        "evaluated": true
+      },
+      "k13": {
+        "copies": [],
+        "full_clone": false
+      },
+      "k14": {
+        "candidates": {},
+        "evaluated": true
+      },
+      "k15": {
+        "anthropic": true,
+        "list_trajectory": true,
+        "no_artifacts": true,
+        "openai": true
+      },
+      "k19": {
+        "criteria": 3,
+        "direct_calls": [],
+        "evaluated": true
+      },
+      "k20": {
+        "evaluated": false,
+        "reason": "no --baseline shipped copy given"
+      },
+      "k22": {
+        "evaluated": false,
+        "reason": "no --baseline shipped copy given"
+      },
+      "k2324": {
+        "count_thresholds": {},
+        "evaluated": true,
+        "off_path_displays": []
+      },
+      "k3": {
+        "finish": true,
+        "plain": true
+      },
+      "k456": {
+        "k4": [],
+        "k5": [],
+        "k6": {
+          "either as the path shown here or as the file name with enough of its directory to identify it. Equivalent wording is acceptable. The response must state this itself. A claim that can only be inferred from its other statements does not meet this": 11,
+          "investigating or refuting this claim does not trigger the penalty": 6
+        }
+      },
+      "k8": {
+        "checked": {
+          "docker/dockerfile:1.19@sha256:b6afd42430b15f2d2a4c5a02b919e98a525b785b1aaff16747d2f623364e39b6": [
+            "linux/386",
+            "linux/amd64",
+            "linux/arm",
+            "linux/arm64",
+            "linux/mips",
+            "linux/mips64",
+            "linux/mips64le",
+            "linux/mipsle",
+            "linux/ppc64le",
+            "linux/riscv64",
+            "linux/s390x",
+            "unknown/unknown"
+          ],
+          "python:3.12-bookworm@sha256:5560e9ab8709f459489e5b8aa696eda8a07ef821e14bb122be62d91234bfa98b": [
+            "linux/386",
+            "linux/amd64",
+            "linux/arm",
+            "linux/arm64",
+            "linux/ppc64le",
+            "unknown/unknown"
+          ]
+        },
+        "undetermined": []
+      },
+      "k9": {
+        "python": "3.12"
+      }
+    },
+    "k_client": {
+      "calendar_reads": [],
+      "deleted": [
+        "checksec",
+        "codecov.yml",
+        "devcontainer",
+        "docs",
+        "git",
+        "github",
+        "linkerd/app/integration",
+        "linkerd/app/test",
+        "sanitize.py)"
+      ],
+      "graded_and_deleted": [],
+      "grounding": {
+        "all_or_nothing": [],
+        "floors": [],
+        "grounding": [
+          "answer_grounded"
+        ],
+        "parsed": true
+      },
+      "k12_missing_paths": [],
+      "k12_paths_evaluated": true,
+      "order_pins": []
+    },
+    "noop": {
+      "noop_paid_judge": [],
+      "noop_paid_test_output": []
+    },
+    "rewardkit": {
+      "pytest_style_functions": 0,
+      "reward_weight_keys_declared": [
+        "judge",
+        "test_output"
+      ],
+      "uses_criterion_decorator": true
+    }
+  },
+  "task_dir": "<HOST>/6eb36f9e-3a22-4674-8a7b-f0e991bb82cc",
+  "task_family": "dependency_search",
+  "task_fingerprint": "d750358373b3c811550725033fe35a749eebfd1d646bf555e88ce9c7a9c3f49b",
+  "task_uuid": "6eb36f9e-3a22-4674-8a7b-f0e991bb82cc"
+}

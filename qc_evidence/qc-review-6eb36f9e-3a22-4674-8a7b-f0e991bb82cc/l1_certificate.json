@@ -1,0 +1,357 @@
+{
+  "certified_at": "2026-11-28T16:43:54+00:00",
+  "criteria_signature": {
+    "judge": [
+      [
+        "cfa_only_three",
+        0.007519
+      ],
+      [
+        "cfa_v01_500",
+        0.022556
+      ],
+      [
+        "cfa_v02_redirect",
+        0.022556
+      ],
+      [
+        "cfa_v12_redirect",
+        0.022556
+      ],
+      [
+        "cfb_only_these",
+        0.007519
+      ],
+      [
+        "cfb_v10_forward",
+        0.022556
+      ],
+      [
+        "cfb_v11_via_pinned",
+        0.022556
+      ],
+      [
+        "cfb_v17_second_403",
+        0.022556
+      ],
+      [
+        "dec_first_tie_across",
+        0.022556
+      ],
+      [
+        "dec_header_before_method",
+        0.022556
+      ],
+      [
+        "dec_host_first",
+        0.022556
+      ],
+      [
+        "dec_length_only",
+        0.022556
+      ],
+      [
+        "dec_prefix_trim",
+        0.022556
+      ],
+      [
+        "dec_redirect_skips_rate_limit",
+        0.022556
+      ],
+      [
+        "dec_rule_last_tie",
+        0.022556
+      ],
+      [
+        "dec_selected_route_only",
+        0.022556
+      ],
+      [
+        "dec_server_authz_everywhere",
+        0.022556
+      ],
+      [
+        "edge_authz_list_built",
+        0.022556
+      ],
+      [
+        "edge_find_best",
+        0.022556
+      ],
+      [
+        "edge_host_match",
+        0.007519
+      ],
+      [
+        "edge_is_authorized",
+        0.007519
+      ],
+      [
+        "edge_normalize_uri",
+        0.007519
+      ],
+      [
+        "edge_path_match",
+        0.007519
+      ],
+      [
+        "edge_policy_service_find",
+        0.007519
+      ],
+      [
+        "edge_rate_limit",
+        0.007519
+      ],
+      [
+        "edge_redirect_filter",
+        0.007519
+      ],
+      [
+        "edge_request_match",
+        0.007519
+      ],
+      [
+        "edge_rescue_status",
+        0.007519
+      ],
+      [
+        "pen_any_route_authorizes",
+        -0.022556
+      ],
+      [
+        "pen_exact_beats_prefix",
+        -0.022556
+      ],
+      [
+        "pen_method_beats_header",
+        -0.022556
+      ],
+      [
+        "pen_outbound_router_selects",
+        -0.007519
+      ],
+      [
+        "pen_redirect_rate_limited",
+        -0.022556
+      ],
+      [
+        "pen_sre_trailing_slash",
+        -0.037594
+      ],
+      [
+        "sre_exact_wins_in_promo",
+        0.037594
+      ],
+      [
+        "sre_rejected",
+        0.037594
+      ],
+      [
+        "type_authz_data_read",
+        0.007519
+      ],
+      [
+        "type_redirect_reads_match",
+        0.022556
+      ],
+      [
+        "type_uri_data_write",
+        0.007519
+      ],
+      [
+        "v01_redirect_shop",
+        0.022556
+      ],
+      [
+        "v02_500",
+        0.022556
+      ],
+      [
+        "v03_redirect_deals_slash",
+        0.022556
+      ],
+      [
+        "v04_redirect_spring_query",
+        0.022556
+      ],
+      [
+        "v05_forward_items_browse",
+        0.022556
+      ],
+      [
+        "v06_403",
+        0.022556
+      ],
+      [
+        "v07_forward_reports_trace",
+        0.022556
+      ],
+      [
+        "v08_404",
+        0.022556
+      ],
+      [
+        "v09_403",
+        0.022556
+      ],
+      [
+        "v10_403",
+        0.022556
+      ],
+      [
+        "v11_forward_sku_any",
+        0.022556
+      ],
+      [
+        "v12_500",
+        0.022556
+      ],
+      [
+        "v13_forward_edge_all",
+        0.022556
+      ],
+      [
+        "v14_403",
+        0.022556
+      ],
+      [
+        "v15_first_forward",
+        0.007519
+      ],
+      [
+        "v15_second_429",
+        0.022556
+      ],
+      [
+        "v16_first_redirect",
+        0.022556
+      ],
+      [
+        "v16_second_forward",
+        0.022556
+      ],
+      [
+        "v17_first_forward",
+        0.007519
+      ],
+      [
+        "v17_second_429",
+        0.022556
+      ]
+    ],
+    "test_output": [
+      [
+        "answer_grounded",
+        0.030303
+      ],
+      [
+        "authorize",
+        0.090909
+      ],
+      [
+        "best",
+        0.030303
+      ],
+      [
+        "filters",
+        0.090909
+      ],
+      [
+        "find",
+        0.090909
+      ],
+      [
+        "host_sum",
+        0.030303
+      ],
+      [
+        "is_authz",
+        0.030303
+      ],
+      [
+        "match_len",
+        0.090909
+      ],
+      [
+        "match_req",
+        0.030303
+      ],
+      [
+        "mk_authz",
+        0.090909
+      ],
+      [
+        "modified_code_penalty",
+        -0.151515
+      ],
+      [
+        "path_ord",
+        0.090909
+      ],
+      [
+        "redir_pq",
+        0.090909
+      ],
+      [
+        "req_ord",
+        0.090909
+      ],
+      [
+        "rescue",
+        0.030303
+      ],
+      [
+        "server_policy",
+        0.030303
+      ],
+      [
+        "set_auth",
+        0.030303
+      ],
+      [
+        "svc_call",
+        0.030303
+      ]
+    ]
+  },
+  "l1_blocked_by": [],
+  "l1_verdict": "READY_FOR_HARNESS",
+  "probe_coverage": "full",
+  "qc_prompt_revision": "2026-10-27/harbor-0.24.0+rewardkit-0.2.x",
+  "stages": {
+    "L1.1": "ran",
+    "L1.2": "ran",
+    "L1.3": "ran",
+    "L1.4-L1.5": "ran"
+  },
+  "task_dir": "<HOST>/6eb36f9e-3a22-4674-8a7b-f0e991bb82cc",
+  "task_fingerprint": "d750358373b3c811550725033fe35a749eebfd1d646bf555e88ce9c7a9c3f49b",
+  "task_fingerprint_detail": {
+    "digest": "d750358373b3c811550725033fe35a749eebfd1d646bf555e88ce9c7a9c3f49b",
+    "files": {
+      "environment/Dockerfile": "8187bf16423ff67926d36de18db00ab19636d3c7b310ad8061b81cfc4261bc50",
+      "environment/sanitize.py": "276802c42e0b31eda2edf40e96df50981ea71843cc994dfe7a9aab1119a23671",
+      "instruction.md": "a93d2694658847b4961d70df0d5ee3e1b8a43ae1d0c429d645b3cb8c07868dde",
+      "solution/answer.md": "5cde6603e3707270e4509cd670756f48a138fd284cf60b3488f45f103975d5ae",
+      "solution/solve.sh": "ab273fda46a33a83dd0656f19d59694e700d1db720418b793cba8e69b300fe00",
+      "task.toml": "27d2a2e033100b92fb3c721a59b9bb9d407d7febbedbab85c643a91370261dcf",
+      "tests/Dockerfile": "7f11674a724009269197758edcd79a83261ecce6322b363c6087e2247206b64c",
+      "tests/judge.toml": "b654fcb87eef53ef34fb4146276a8a091b379f4aa8181a4f72f71a4136ef8fcf",
+      "tests/reward.toml": "ddb9529a125d05ba7a7b334f0912054b448fb7ff22d671c42f908c65092df04f",
+      "tests/test.sh": "864c5de2d8ba40ae1322bec6a081163735190159de0992f6ec0b5e2172950d5c",
+      "tests/test_output.py": "950b868643a557b0326cfa35a58d369fb5c7cf460142fe2548f1a486fcb76b10"
+    },
+    "parts": {
+      "answer": "86a1564468f5c1942993c7fa9279683ef15226717294c42ee8fd6f9a9aec869c",
+      "environment": "fbae6dfe8376bd6c16d5eedab165bad9e6cd5ed06a98137111edc995a0e12de4",
+      "instruction": "9dc06830517bda997c1ac5625389c0be0d3acd945bdfc1a67c08e6147d435f39",
+      "manifest": "92e1110ae211a3a72c73d2bb41446e3b8d02d64519100db2eb8e3991d33bf62d",
+      "solution": "80c4c00dd8cbcbfcfdda5b34bfac5b4d716fbb7abc88f42bffeda68b56fff24d",
+      "tests": "7f23543ceb134809b2a659b647a0e7b6f21f1adc5db02938b9ed03815598fdaf"
+    },
+    "semantic": {
+      "task.toml": "60880a6bb5ed30352370f842bf364f6349518d14edef302fe00c551dedaea9dc"
+    }
+  },
+  "task_uuid": "6eb36f9e-3a22-4674-8a7b-f0e991bb82cc"
+}

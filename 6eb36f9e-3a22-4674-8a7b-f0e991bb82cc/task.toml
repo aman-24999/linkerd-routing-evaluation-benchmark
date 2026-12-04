@@ -1,0 +1,72 @@
+schema_version = "1.4"
+
+# agent.patch MUST be declared. Under environment_mode "separate" the verifier
+# sees only what is listed here, and the edit penalty reads this patch.
+artifacts = [
+    { source = "/logs/agent/trajectory.json" },
+    { source = "/logs/agent/answer.md" },
+    { source = "/logs/agent/sessions", destination = "agent-sessions" },
+    { source = "/logs/agent/completions", destination = "agent-completions" },
+    { source = "/logs/artifacts/agent.patch" },
+]
+
+[task]
+name = "teresa/6eb36f9e-3a22-4674-8a7b-f0e991bb82cc"
+description = "Read-only dependency search with output prediction in the Linkerd proxy: trace an inbound HTTP request from the inbound server through route selection, authorization, filters and the rate limit to the response, and predict the exact outcome of seventeen requests and two policy-order changes, without running or modifying the code."
+authors = [{ name = "Aman Kumar", email = "amansv007@gmail.com" }]
+keywords = ["rust", "dependency_search", "output_prediction"]
+
+[metadata]
+instance_id = "6eb36f9e-3a22-4674-8a7b-f0e991bb82cc"
+repo = "linkerd/linkerd2-proxy"
+base_commit = "69fc5fdf8aa92cbb991989070318da10842cda1e"
+language = "rust"
+family = "dependency_search"
+pr_number = 4604
+fix_commit_merge = "60dca355ff5252f8389c3345592f1dae33acb5bc"
+harbor_version = "0.24.0"
+harbor_commit = "b53b8134e1241686dca7759af188f987ecc48e8b"
+difficulty_explanation = "Licence: Apache-2.0. Story: PR #4604 (squash-merged 2026-08-28) changed inbound/outbound HTTP route precedence in linkerd/http/route (lib.rs find/best, http/match.rs RequestMatch ordering, http/match/path.rs PathMatch ordering). The task asks for the base behaviour of the inbound path for a fixed policy and 17 requests (all outcomes executed at base through HttpPolicyService in linkerd/app/inbound/src/policy/http.rs on rust 1.90.0, and at the fix to confirm which differ). Correct predictions need these interacting rules: Iterator::max keeps the LAST equal match inside a rule, while best keeps the FIRST equal rule or route; PathMatch compares length only, across exact, prefix and regex; prefix trailing slashes are trimmed (match_length); header count is compared before method; the derived RouteMatch ordering puts a host match before any hostless route; HTTP/1 authority comes from Host or the original destination (NormalizeUri, set_authority, detect.rs DefaultAuthority); authorization uses only the selected route's list, which mk_authorizations extends with the server's authorizations; authorization runs before filters, and filters before the per-identity rate limit; replace-prefix redirects fail with 500 unless the winning match is a prefix match (redirect.rs path_and_query); ServerRescue maps the errors to 404/403/500/301/429. Gateway API precedence priors (exact over prefix, method over header) mislead. Decoy: the on-call SRE's trailing-slash theory. Removed from the image: comments, tests (tests.rs, tests/, benches, fuzz, the integration and test-support crates), Markdown, docs, CI and git history."
+
+[verifier]
+timeout_sec = 1800
+# "separate" keeps the judge credentials out of the agent's container.
+environment_mode = "separate"
+network_mode = "allowlist"
+allowed_hosts = ["192.168.65.0/24", "172.16.0.0/12"]
+
+[verifier.env]
+HG_INSTANCE_ID = "6eb36f9e-3a22-4674-8a7b-f0e991bb82cc"
+JUDGE_MODEL = "${JUDGE_MODEL}"
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_BASE_URL = "${JUDGE_BASE_URL}"
+
+# No docker_image here: Harbor builds tests/Dockerfile.
+[verifier.environment]
+network_mode = "allowlist"
+allowed_hosts = ["192.168.65.0/24", "172.16.0.0/12"]
+cpus = 2
+memory_mb = 4096
+
+[[verifier.collect]]
+command = "git -C /workspace/linkerd__linkerd2-proxy add -A && git -C /workspace/linkerd__linkerd2-proxy diff --cached > /logs/artifacts/agent.patch"
+
+[agent]
+timeout_sec = 14400
+# Matches the image user, so the agent install can write its own files.
+user = "10001:10001"
+network_mode = "allowlist"
+allowed_hosts = ["api.anthropic.com"]
+
+# Deliberately no docker_image. A prebuilt image would let Harbor skip
+# environment/Dockerfile, and with it the sanitise step.
+[environment]
+workdir = "/workspace/linkerd__linkerd2-proxy"
+# Only the agent install uses this; the [agent] allowlist applies while it runs.
+network_mode = "public"
+build_timeout_sec = 3600
+cpus = 2
+memory_mb = 4096
+storage_mb = 20480
+gpus = 0
+os = "linux"

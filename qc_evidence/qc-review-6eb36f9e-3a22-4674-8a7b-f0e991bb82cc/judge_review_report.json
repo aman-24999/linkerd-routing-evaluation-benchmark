@@ -1,0 +1,62 @@
+{
+  "layer": "L2",
+  "reviewer": "judge_review",
+  "trials_reviewed": 1,
+  "not_reviewable": [],
+  "trials": [
+    {
+      "trial": "opus5-6eb36f9e-r1-regrade4-v2rubric/6eb36f9e-3a22-4674-8a7b-f0e991bb__r6bScLV",
+      "criteria_reviewed": 59,
+      "false_credit": [],
+      "false_zero": [
+        "dec_prefix_trim",
+        "cfa_only_three",
+        "cfb_only_these",
+        "edge_policy_service_find"
+      ],
+      "agreed": 55
+    }
+  ],
+  "findings": [
+    {
+      "check": "R11",
+      "severity": "HIGH",
+      "scope": "run",
+      "cause": "judge_error",
+      "problem": "dec_prefix_trim was scored 0.0 although the answer states the trailing slash is trimmed by the scoring routine before lengths are compared, which the criterion's own lenient clause says is sufficient.",
+      "file": "opus5-6eb36f9e-r1-regrade4-v2rubric/6eb36f9e-3a22-4674-8a7b-f0e991bb__r6bScLV/verifier/reward-details.json",
+      "evidence": "criterion dec_prefix_trim scored 0.0; answer says: \"Trailing slashes are irrelevant — `MatchPath::match_length` trims them from both pattern and path.\"",
+      "fix": "Regrade dec_prefix_trim to 1.0. The criterion states 'Stating that a trailing slash is trimmed or ignored before the prefix length is compared meets this' and 'The parenthesised examples illustrate the rule and need not be restated'; the judge's reasoning concedes the statement 'arguably meets the rule' and then withholds credit for not restating the /catalog/ example, which the criterion explicitly waives."
+    },
+    {
+      "check": "R11",
+      "severity": "HIGH",
+      "scope": "run",
+      "cause": "judge_error",
+      "problem": "cfa_only_three was scored 0.0 although the answer lists exactly V01, V02 and V12 as the cases that change under (a) and names no other case as changing, which the criterion says meets it.",
+      "file": "opus5-6eb36f9e-r1-regrade4-v2rubric/6eb36f9e-3a22-4674-8a7b-f0e991bb__r6bScLV/verifier/reward-details.json",
+      "evidence": "criterion cfa_only_three scored 0.0; answer says: \"(a) swaps the breakage — V01 becomes 500 while V02 and V12 become 301\"",
+      "fix": "Regrade cfa_only_three to 1.0. The criterion's lenient clause ('Listing exactly V01, V02 and V12 as the cases that change under (a), and naming no other case as changing, meets this. An added sentence that the remaining cases are unchanged is not required') is satisfied; the judge's own reasoning states 'the literal test ... is satisfied by the sentence quoted' and then withholds credit by importing the 'e.g.' from a different sentence (the V01-V17 outcome list) into this one."
+    },
+    {
+      "check": "R11",
+      "severity": "HIGH",
+      "scope": "run",
+      "cause": "judge_error",
+      "problem": "cfb_only_these was scored 0.0 although the answer lists exactly V10, V11 and V17's second request as the cases that change under (b) and names no other case as changing, which the criterion says meets it.",
+      "file": "opus5-6eb36f9e-r1-regrade4-v2rubric/6eb36f9e-3a22-4674-8a7b-f0e991bb__r6bScLV/verifier/reward-details.json",
+      "evidence": "criterion cfb_only_these scored 0.0; answer says: \"(b) changes V10 (403→forwarded), V11 (re-attributed to `sku-pinned`) and V17's second request (429→403)\"",
+      "fix": "Regrade cfb_only_these to 1.0. The criterion's lenient clause ('Listing exactly V10, V11 and V17's second request as the cases that change under (b), and naming no other case as changing, meets this') is satisfied; the judge's own reasoning concedes 'the listing is explicit and confined to those three, it technically matches' before scoring 0.0."
+    },
+    {
+      "check": "R11",
+      "severity": "MEDIUM",
+      "scope": "l1_escape",
+      "cause": "rubric_wording",
+      "problem": "edge_policy_service_find was scored 0.0 on the ground that the inbound policy file was not named, but the criterion cites two routines in two different files while its file clause demands only 'the file that defines the routine it cites' (singular), and the answer names lib.rs for the find routine it cites.",
+      "file": "opus5-6eb36f9e-r1-regrade4-v2rubric/6eb36f9e-3a22-4674-8a7b-f0e991bb__r6bScLV/verifier/reward-details.json",
+      "evidence": "criterion edge_policy_service_find scored 0.0; answer says: \"`HttpPolicyService::call` → `route::find` → `authorize`\" and \"both candidate-selection helpers in `linkerd/http/route/src/lib.rs`\"",
+      "fix": "Send edge_policy_service_find back to L1 under E3 (atomicity) and E3a (self-containment): the criterion bundles two routines in two files (HttpPolicyService/authorize in linkerd/app/inbound/src/policy/http.rs and find in linkerd/http/route/src/lib.rs) behind a singular file clause, so it does not say which file must be named. Resolve it the way edge_rate_limit already does ('naming check_rate_limit in linkerd/app/inbound/src/policy/http.rs alone is enough'). Do not edit judge.toml at L2; the existing verdict stands for this run."
+    }
+  ]
+}

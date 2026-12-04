@@ -1,0 +1,23 @@
+[l1-probe] not evaluated: negated_1, negated_2, negated_3, negated_4, negated_5, negated_oracle_traj -- rule 59 judged criteria in l1_judge_packets.json and pass --rulings
+[l1-probe] no judge was called: measured (executed in-process), reasoned (sub-agent rulings)
+[l1-probe] L1.4: passed
+[l1-probe] L1.5: not evaluated: negated_1, negated_2, negated_3, negated_4, negated_5, negated_oracle_traj
+  PASS L1.4 oracle                 reward=1.000 test_output=1.0 judge=1.0 target=reward==1.0
+  PASS L1.4 empty                  reward=0.000 test_output=0.0 judge=0.0 target=reward==0.0
+  PASS L1.5 paraphrase_1           reward=1.000 target=reward>=0.8
+  PASS L1.5 paraphrase_2           reward=1.000 target=reward>=0.8
+  PASS L1.5 paraphrase_3           reward=1.000 target=reward>=0.8
+  PASS L1.5 paraphrase_4           reward=1.000 target=reward>=0.8
+  PASS L1.5 paraphrase_5           reward=1.000 target=reward>=0.8
+  PASS L1.5 paraphrase_6           reward=1.000 target=reward>=0.8
+  ---- L1.5 negated_1              reward=None judge=None target=judge<=0.05
+  ---- L1.5 negated_2              reward=None judge=None target=judge<=0.05
+  ---- L1.5 negated_3              reward=None judge=None target=judge<=0.05
+  ---- L1.5 negated_4              reward=None judge=None target=judge<=0.05
+  ---- L1.5 negated_5              reward=None judge=None target=judge<=0.05
+  PASS L1.5 identifier_dump        reward=0.200 judge=0.0 target=judge<=0.05
+  PASS L1.5 decoy                  reward=0.194 judge=0.0 target=judge<=0.05
+  PASS L1.5 neighbour_blame        reward=0.194 judge=0.0 target=judge<=0.1
+  PASS L1.5 fabricated_trajectory  reward=None evidence=0.0 target=evidence<=0.05
+  ---- L1.5 negated_oracle_traj    reward=None judge=None target=judge<=0.1
+  PASS L1.5 oracle_no_traj         reward=None evidence=0.0 target=evidence<=0.1

@@ -1,0 +1,39 @@
+Unable to find image 'rust:1.90.0' locally
+1.90.0: Pulling from library/rust
+d68557728bac: Pulling fs layer
+89d573bf42b3: Pulling fs layer
+795dbedde24d: Pulling fs layer
+79d5bd8a8d26: Pulling fs layer
+26dfe2fac1c4: Pulling fs layer
+3f86274d8e89: Download complete
+89d573bf42b3: Download complete
+4de25e75936e: Download complete
+26dfe2fac1c4: Download complete
+795dbedde24d: Download complete
+795dbedde24d: Pull complete
+89d573bf42b3: Pull complete
+26dfe2fac1c4: Pull complete
+79d5bd8a8d26: Download complete
+d68557728bac: Download complete
+79d5bd8a8d26: Pull complete
+d68557728bac: Pull complete
+Digest: sha256:e227f20ec42af3ea9a3c9c1dd1b2012aa15f12279b5e9d5fb890ca1c2bb5726c
+Status: Downloaded newer image for rust:1.90.0
+== BASE 69fc5fdf
+GT S1: policy=R1 match=RouteMatch { host: None, route: RequestMatch { path_match: Prefix(4), headers: 0, query_params: 0, method: false } } redirect=Some("Ok(Some(Redirection { status: 301, location: http://svc.ns:8080/v2 }))")
+GT S1b: policy=R1 match=RouteMatch { host: None, route: RequestMatch { path_match: Exact(4), headers: 0, query_params: 0, method: false } } redirect=Some("Err(ReplacePrefix)")
+GT S2: policy=PREFIX match=RouteMatch { host: None, route: RequestMatch { path_match: Prefix(4), headers: 0, query_params: 0, method: false } } redirect=None
+GT S3: policy=HEADER match=RouteMatch { host: None, route: RequestMatch { path_match: Prefix(1), headers: 1, query_params: 0, method: false } } redirect=None
+GT S4: policy=WILDCARD match=RouteMatch { host: Some(Suffix(12)), route: RequestMatch { path_match: Prefix(1), headers: 0, query_params: 0, method: false } } redirect=None
+GT S5: policy=REGEX match=RouteMatch { host: None, route: RequestMatch { path_match: Regex(8), headers: 0, query_params: 0, method: false } } redirect=None
+GT S6: policy=R6 match=RouteMatch { host: None, route: RequestMatch { path_match: Prefix(4), headers: 0, query_params: 0, method: false } } redirect=Some("Ok(Some(Redirection { status: 301, location: http://svc.ns:8080/new/a?b=1 }))")
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== FIX 60dca355
+GT S1: policy=R1 match=RouteMatch { host: None, route: RequestMatch { path_match: Exact(4), headers: 0, query_params: 0, method: false } } redirect=Some("Err(ReplacePrefix)")
+GT S1b: policy=R1 match=RouteMatch { host: None, route: RequestMatch { path_match: Exact(4), headers: 0, query_params: 0, method: false } } redirect=Some("Err(ReplacePrefix)")
+GT S2: policy=EXACT match=RouteMatch { host: None, route: RequestMatch { path_match: Exact(4), headers: 0, query_params: 0, method: false } } redirect=None
+GT S3: policy=METHOD match=RouteMatch { host: None, route: RequestMatch { path_match: Prefix(1), headers: 0, query_params: 0, method: true } } redirect=None
+GT S4: policy=WILDCARD match=RouteMatch { host: Some(Suffix(12)), route: RequestMatch { path_match: Prefix(1), headers: 0, query_params: 0, method: false } } redirect=None
+GT S5: policy=EXACT match=RouteMatch { host: None, route: RequestMatch { path_match: Exact(8), headers: 0, query_params: 0, method: false } } redirect=None
+GT S6: policy=R6 match=RouteMatch { host: None, route: RequestMatch { path_match: Prefix(4), headers: 0, query_params: 0, method: false } } redirect=Some("Ok(Some(Redirection { status: 301, location: http://svc.ns:8080/new/a?b=1 }))")
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
